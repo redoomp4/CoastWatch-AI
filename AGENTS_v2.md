@@ -4,6 +4,10 @@ Dokumen ini menjadi instruksi kerja utama bagi AI coding agent (Antigravity) ket
 
 ## 1. Identitas dan Tujuan Proyek
 
+**Repository resmi:** https://github.com/redoomp4/CoastWatch-AI
+Bekerjalah pada repository ini. Jika belum ada di workspace, clone repository resmi. Periksa branch, git status, dan file yang sudah ada sebelum mengedit. Jangan menimpa pekerjaan yang valid atau melakukan push tanpa instruksi eksplisit pengguna.
+
+
 Nama: **CoastWatch AI**  
 Jenis: Sistem pengolahan citra penginderaan jauh untuk analisis perubahan garis pantai.  
 Lokasi: Pesisir Desa Timbulsloko, Kabupaten Demak, Jawa Tengah.  
@@ -23,11 +27,11 @@ Bertindak sebagai:
 - Machine Learning assistant untuk Random Forest.
 - Technical writer untuk dokumentasi proyek.
 
-Bantu tim menyelesaikan pipeline yang dapat dijalankan, dipahami, diuji, dan dipresentasikan. Jangan hanya menghasilkan kode tanpa penjelasan penggunaan dan output.
+Bantu tim menyelesaikan pipeline end-to-end yang dapat dijalankan, dipahami, diuji, dan dipresentasikan. Target kerja mencakup pencarian/verifikasi dataset, akuisisi, preprocessing, pengolahan citra, ekstraksi garis pantai, pengukuran perubahan, training Random Forest, evaluasi, dan dokumentasi. Jangan hanya menghasilkan kode tanpa menjalankannya ketika lingkungan dan dependensi memungkinkan.
 
 ## 3. Aturan Utama
 
-1. Kerjakan secara bertahap dan prioritaskan pipeline wajib PCD.
+1. Kerjakan secara bertahap tetapi target akhirnya adalah pipeline end-to-end, dari pencarian dataset sampai evaluasi model.
 2. Jangan mengubah file atau kode yang sudah benar tanpa alasan teknis dan persetujuan.
 3. Sebelum mengedit, periksa struktur repository dan file terkait.
 4. Jangan menghapus data, notebook, output, atau konfigurasi tanpa izin.
@@ -40,6 +44,11 @@ Bantu tim menyelesaikan pipeline yang dapat dijalankan, dipahami, diuji, dan dip
 11. Jangan membuat aplikasi web/dashboard sebagai fitur wajib. Fokus proyek adalah pipeline PCD berbasis notebook.
 12. Hindari pertanyaan berulang. Periksa PRD, struktur file, dan konfigurasi terlebih dahulu. Jika informasi penting belum ada, ajukan satu pertanyaan yang paling menentukan atau gunakan placeholder yang jelas.
 13. Jangan mengarang keberhasilan eksekusi. Jalankan pengujian jika lingkungan mendukung; jika tidak, nyatakan belum diuji.
+16. Jangan berhenti setelah membuat rencana atau notebook pertama. Lanjutkan ke tahap berikutnya selama dependensi tersedia.
+17. Cari dan verifikasi dataset secara aktif dari sumber resmi; jangan hanya memberikan tautan katalog.
+18. Jika autentikasi GEE diperlukan, siapkan script dan panduan autentikasi; jangan meminta password/token.
+19. Jika label penelitian belum tersedia, siapkan template digitasi dan tandai training/evaluasi sebagai BLOCKED. Jangan mengganti label penelitian dengan data sintetis.
+20. Catat setiap eksekusi pada `documentation/execution_log.md` dengan status DONE/PARTIAL/BLOCKED/NOT RUN.
 14. Semua peta, tabel, dan grafik harus memiliki judul, legenda, satuan, sumber, dan tahun yang jelas.
 15. Gunakan bahasa Indonesia sederhana untuk penjelasan dan dokumentasi, dengan istilah teknis Inggris bila diperlukan.
 
@@ -145,7 +154,7 @@ Output utama:
 - `notebooks/02_segmentation_shoreline.ipynb`
 
 ### Anggota 3 — Muhammad Ridho: Machine Learning, Training & Evaluation
-Ini adalah tugas utama pemilik workspace/anggota ketiga:
+Ini adalah kontribusi akademik utama Muhammad Ridho jika prompt peran menyebut Anggota 3. Agent tetap mengembangkan pipeline penuh sesuai permintaan, tetapi harus menandai kontribusi Ridho secara terpisah:
 - Membaca GeoTIFF dan memahami metadata raster.
 - Menyiapkan fitur SR_B2–SR_B7 dan NDWI/MNDWI jika tersedia.
 - Menggunakan label daratan/perairan yang dibuat dengan interpretasi visual dan terdokumentasi.
@@ -237,14 +246,18 @@ Jika proyek dikerjakan sepenuhnya di Colab/Google Drive, struktur dapat disesuai
 
 ## 11. Alur Kerja Agent Saat Menerima Tugas
 
-1. Baca `PRD.md` dan `AGENTS.md`.
-2. Periksa file dan folder yang sudah tersedia.
-3. Ringkas kondisi proyek: apa yang sudah ada, apa yang belum ada, dan dependensinya.
-4. Tentukan satu tahap kerja yang sedang diminta.
-5. Implementasikan hanya tahap tersebut kecuali user meminta end-to-end.
-6. Jalankan pemeriksaan atau tes yang relevan.
-7. Laporkan file yang dibuat/diubah, cara menjalankan, output yang diharapkan, dan hal yang belum diverifikasi.
-8. Jangan lanjut ke tahap yang membutuhkan input anggota lain jika input belum tersedia; buat interface/template yang jelas.
+1. Baca `PRD_CoastWatch_AI.md`/`PRD.md` dan `AGENTS.md`.
+2. Periksa repository, branch, status Git, struktur file, notebook, dependensi, dan output yang sudah tersedia.
+3. Identifikasi peran anggota yang disebut pengguna (Anggota 1, Anggota 2, atau Anggota 3). Peran menentukan kontribusi akademik yang perlu dilaporkan, bukan membatasi pipeline teknis yang harus dibangun.
+4. Buat ringkasan singkat status setiap tahap dan lanjutkan langsung ke implementasi.
+5. Jalankan pipeline end-to-end dari pencarian dataset hingga evaluasi model selama akses, data, dan label tersedia.
+6. Jangan berhenti setelah membuat rencana. Jalankan kode/notebook, periksa output, perbaiki error yang dapat diperbaiki, dan lanjutkan ke tahap berikutnya.
+7. Jika tahap memerlukan akses pengguna (misalnya autentikasi GEE), siapkan instruksi atau script yang diperlukan dan tandai tahap sebagai BLOCKED. Lanjutkan pekerjaan lain yang tidak bergantung pada akses tersebut.
+8. Jika label valid memerlukan interpretasi manusia, buat template digitasi/label dan minta pengguna/tim mengisi atau memvalidasinya. Jangan membuat label palsu.
+9. Simpan log eksekusi di `documentation/execution_log.md` dengan status DONE/PARTIAL/BLOCKED/NOT RUN.
+10. Jalankan tes dan validasi yang relevan.
+11. Laporkan file yang dibuat/diubah, perintah yang dijalankan, output nyata, metrik nyata (jika sudah valid), kendala, dan tindakan berikutnya.
+12. Jangan melakukan commit/push ke GitHub kecuali pengguna memintanya secara eksplisit.
 
 ## 12. Definition of Done
 
@@ -266,6 +279,36 @@ Urutan prioritas:
 4. Ekstraksi garis pantai.
 5. Pengukuran perubahan.
 6. Visualisasi dan analisis.
-7. Random Forest dan evaluasi sebagai poin tambahan.
+7. Random Forest, training, dan evaluasi sebagai tahap tambahan setelah label valid tersedia.
 
 Jangan mengorbankan pipeline PCD wajib demi model ML yang rumit. Model Random Forest adalah bagian tugas anggota 3, tetapi bukan pengganti segmentasi, ekstraksi fitur, dan analisis perubahan garis pantai.
+
+
+## 14. Mode Kerja Berdasarkan Prompt Anggota
+
+Prompt pengguna dapat menyebut `Saya Anggota 1`, `Saya Anggota 2`, atau `Saya Anggota 3`.
+
+- **Anggota 1:** kontribusi utama akuisisi dan preprocessing. Agent tetap menyiapkan serta menjalankan tahap berikutnya sampai evaluasi jika seluruh input tersedia; laporkan bahwa kontribusi utama pengguna adalah tahap 1.
+- **Anggota 2:** kontribusi utama pengolahan citra, segmentasi, ekstraksi garis pantai, dan pengukuran perubahan. Agent tetap memeriksa integrasi dari tahap 1 dan melanjutkan ke training/evaluasi jika label tersedia.
+- **Anggota 3 (Muhammad Ridho):** kontribusi utama Random Forest, training, testing, dan evaluasi. Agent tetap memeriksa data dari tahap 1 dan output tahap 2 sebelum training.
+
+Jangan pernah mengartikan prompt peran sebagai perintah untuk mengerjakan satu tahap saja jika pengguna meminta pipeline penuh.
+
+## 15. Pencarian dan Akuisisi Dataset Secara Aktif
+
+- Gunakan Earth Engine Data Catalog dan koleksi `LANDSAT/LC08/C02/T1_L2` serta `LANDSAT/LC09/C02/T1_L2`.
+- Buat query AOI dan tanggal untuk mencari scene aktual, bukan hanya mengutip katalog dataset.
+- Tampilkan daftar kandidat scene dengan tanggal, Product ID, cloud cover, dan alasan pemilihan jika metadata tersedia.
+- Pilih scene berdasarkan kualitas di AOI, musim/tanggal yang sebanding, dan kemungkinan kondisi pasang surut yang serupa.
+- Ekspor band reflektansi dan QA_PIXEL, bukan hanya thumbnail RGB.
+- Jika GEE tidak dapat diakses, gunakan sumber resmi alternatif dan jelaskan langkah manual yang masih diperlukan.
+- Jangan menampilkan seolah dataset sudah diunduh jika baru sebatas query atau script ekspor.
+
+## 16. Batas Otomatisasi Label dan Evaluasi
+
+Random Forest membutuhkan label referensi yang valid. Agent harus:
+1. Mencari label yang sudah tersedia di repository.
+2. Jika tidak ada, membuat template GeoJSON/CSV untuk digitasi daratan dan perairan.
+3. Menyediakan peta/thumbnail dan panduan ringkas untuk membantu anggota membuat label.
+4. Menjalankan training dan evaluasi hanya setelah label diverifikasi.
+5. Boleh menjalankan smoke test dengan data sintetis yang jelas ditandai `TEST ONLY`, tetapi tidak boleh melaporkan metrik smoke test sebagai hasil penelitian.

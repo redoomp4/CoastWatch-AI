@@ -7,12 +7,40 @@
 **Tema:** Abrasi dan rob pesisir Demak  
 **Lokasi studi awal:** Desa Timbulsloko dan area pesisir sekitarnya, Kabupaten Demak, Jawa Tengah  
 **Periode analisis:** 2016–2026  
-**Platform pengerjaan:** Google Earth Engine, Google Colab, Python  
+**Platform pengerjaan:** Google Earth Engine, Google Colab, Python, Antigravity
+**Repository utama:** https://github.com/redoomp4/CoastWatch-AI  
 **Tim:** 3 mahasiswa
 
 ---
 
-## 1. Ringkasan Produk
+### 0. Repository dan Cara Kerja Agent
+
+Repository resmi proyek:
+- GitHub: https://github.com/redoomp4/CoastWatch-AI
+- Branch kerja default: `main`, kecuali tim menentukan branch lain.
+- File instruksi agent: `AGENTS.md`.
+- Dokumen kebutuhan proyek: `PRD_CoastWatch_AI.md` (atau `PRD.md` jika nama file telah diseragamkan di repository).
+
+Antigravity harus bekerja langsung pada folder repository yang sedang dibuka. Jika repository belum tersedia secara lokal, clone repository resmi tersebut terlebih dahulu. Sebelum mengubah apa pun, periksa branch, status Git, seluruh file, notebook, konfigurasi, dan hasil kerja yang sudah ada. Jangan menimpa atau menghapus pekerjaan yang valid.
+
+**Target eksekusi agent adalah pipeline end-to-end**, mulai dari pemeriksaan repository dan pencarian/verifikasi dataset, akuisisi data, preprocessing, pengolahan citra, ekstraksi garis pantai, pengukuran perubahan, training Random Forest, sampai evaluasi dan visualisasi model. Pembagian tugas anggota adalah pembagian tanggung jawab akademik tim, bukan batas teknis yang membuat agent berhenti setelah satu notebook.
+
+Agent harus:
+1. Menemukan dan memverifikasi dataset yang benar-benar tersedia untuk AOI dan periode penelitian.
+2. Mengambil/mengunduh atau menyiapkan proses ekspor dataset melalui sumber resmi.
+3. Menjalankan seluruh tahapan yang dapat dijalankan dengan data dan akses yang tersedia.
+4. Membuat catatan tahap yang sudah selesai, belum selesai, dan alasan penghambatnya.
+5. Melanjutkan tahap berikutnya secara otomatis selama input dan dependensinya tersedia.
+6. Berhenti hanya pada hambatan nyata yang memerlukan tindakan pengguna, misalnya autentikasi Google Earth Engine, persetujuan AOI final, atau label referensi yang memerlukan interpretasi manusia.
+7. Tidak mengarang scene, label, hasil, metrik, atau menyatakan proses berhasil jika belum benar-benar dijalankan.
+
+**Catatan akses data:** Google Earth Engine mungkin memerlukan akun yang sudah terdaftar dan autentikasi pengguna. Agent harus memeriksa apakah akses tersedia. Jika tidak, siapkan script ekspor GEE dan instruksi autentikasi yang singkat; jangan meminta password/token pengguna dan jangan menaruh credential di repository. Jika GEE tidak dapat digunakan, cari alternatif unduh resmi USGS EarthExplorer dan dokumentasikan keterbatasannya.
+
+**Label referensi:** Random Forest memerlukan label daratan/perairan yang dapat dipertanggungjawabkan. Agent boleh menyiapkan alat/template digitasi, menampilkan sampel kandidat, dan menguji pipeline dengan data contoh sintetis yang diberi label jelas sebagai TEST ONLY. Namun, agent tidak boleh menganggap label sintetis sebagai label penelitian atau melaporkan metriknya sebagai hasil penelitian. Jika label valid belum tersedia, selesaikan seluruh tahap lain, siapkan template label, lalu minta pengguna/tim melakukan validasi visual.
+
+---
+
+# 1. Ringkasan Produk
 
 CoastWatch AI adalah sistem analisis perubahan garis pantai berbasis citra satelit yang membantu mengidentifikasi perubahan batas daratan dan perairan di pesisir Demak pada periode 2016–2026. Sistem menggunakan citra Landsat Collection 2 Level-2, teknik pengolahan citra digital seperti cloud masking, perhitungan NDWI/MNDWI, thresholding, segmentasi, ekstraksi garis pantai, serta pengukuran perubahan garis pantai dan luas area.
 
@@ -206,6 +234,8 @@ Tangani nilai NoData dan pembagi nol. Pilih indeks berdasarkan hasil eksplorasi 
 
 ## 9. Pembagian Tugas Tim
 
+**Penting:** Pembagian di bawah menunjukkan pemilik tanggung jawab dan kontribusi akademik masing-masing anggota. Agent tetap harus membangun dan menguji pipeline end-to-end, bukan berhenti setelah mengerjakan bagian anggota yang disebutkan dalam prompt. Setiap anggota dapat menjalankan atau memeriksa pipeline penuh, tetapi kontribusi utama dan hasil kerja masing-masing harus terdokumentasi.
+
 ### Anggota 1 – Data Acquisition & Preprocessing
 Tanggung jawab:
 1. Menentukan AOI dan membuat GeoJSON.
@@ -389,3 +419,40 @@ Agent/developer wajib meminta atau memverifikasi hal berikut sebelum menetapkan 
 - Apakah tahun 2021 akan digunakan sebagai tahun antara.
 
 Jangan mengisi bagian ini dengan data fiktif. Jika belum tersedia, buat daftar kebutuhan dan lanjutkan bagian yang tidak bergantung padanya.
+
+
+## 17. Runbook Eksekusi End-to-End oleh Antigravity
+
+Agent wajib menjalankan urutan berikut, bukan hanya membuat kerangka atau rencana:
+
+1. **Repository audit:** periksa isi repository, branch, status Git, dependensi, notebook, dan output yang sudah ada.
+2. **AOI finalisasi:** periksa AOI Timbulsloko yang tersedia. Jika belum ada, buat rancangan AOI yang jelas sebagai DRAFT dan minta konfirmasi sebelum menjadikannya AOI penelitian final.
+3. **Dataset discovery:** query katalog Landsat 8/9 Collection 2 Level-2 untuk AOI dan periode 2016–2026. Cari scene terbaik berdasarkan awan pada AOI, tanggal akuisisi, ketersediaan band, dan kesesuaian musim. Catat kandidat dan alasan pemilihan.
+4. **Dataset acquisition:** gunakan Earth Engine untuk ekspor jika autentikasi tersedia. Buat script GEE yang dapat dijalankan ulang. Alternatifnya gunakan unduhan resmi USGS. Simpan raster asli dan metadata.
+5. **Preprocessing:** QA_PIXEL cloud/shadow masking, scaling/offset Surface Reflectance, clipping, NoData handling, dan penyamaan grid/CRS bila perlu.
+6. **Image processing:** hitung NDWI/MNDWI, threshold/Otsu, mask darat-air, inspeksi visual, dan ekstraksi garis pantai.
+7. **Shoreline analysis:** bandingkan garis pantai dua tahun atau lebih, buat transek bila sesuai, hitung jarak dan luas perubahan dalam CRS meter, dan simpan tabel serta peta.
+8. **Reference labels:** periksa ketersediaan label valid. Jika belum ada, buat template/alat digitasi dan dokumentasikan bahwa training/evaluasi penelitian menunggu label manusia yang tervalidasi.
+9. **Random Forest:** siapkan fitur SR_B2–SR_B7 dan NDWI/MNDWI, pembagian train/test yang mengutamakan pemisahan spasial, training RandomForestClassifier, prediksi raster, dan simpan model.
+10. **Evaluation:** confusion matrix, accuracy, precision, recall, F1-score per kelas dan macro/weighted jika sesuai, classification report, serta visualisasi. Laporkan jumlah sampel, class balance, parameter model, random seed, dan strategi split.
+11. **Comparison:** bandingkan hasil Random Forest dengan segmentasi NDWI/MNDWI. Jelaskan perbedaan dan keterbatasan; jangan menyamakan akurasi klasifikasi dengan akurasi pengukuran abrasi.
+12. **Final integration:** perbarui README, methodology, metadata, daftar output, dan ringkasan hasil yang hanya berisi angka hasil eksekusi nyata.
+
+### Standar status setiap tahap
+
+Setiap tahap harus diberi salah satu status:
+- `DONE`: dijalankan dan output berhasil diperiksa.
+- `PARTIAL`: sebagian berjalan, ada kendala yang dijelaskan.
+- `BLOCKED`: membutuhkan input/akses pengguna.
+- `NOT RUN`: belum dijalankan.
+
+Agent harus menyimpan `documentation/execution_log.md` berisi tanggal eksekusi, tahap, status, perintah/notebook yang dijalankan, output, error/kendala, dan langkah berikutnya.
+
+### Kriteria keberhasilan tambahan
+
+- Pipeline dapat dijalankan ulang dari dokumentasi.
+- Dataset berasal dari sumber resmi dan metadata tercatat.
+- Semua output spasial mempertahankan georeferensi.
+- Evaluasi model menggunakan data uji yang tidak dipakai untuk training.
+- Tidak ada angka hasil atau metrik yang dibuat-buat.
+- Jika label valid belum tersedia, agent menyatakan evaluasi model penelitian `BLOCKED` dan menjelaskan tindakan yang diperlukan; jangan membuat klaim model sudah dievaluasi.
