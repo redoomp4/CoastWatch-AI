@@ -1,0 +1,72 @@
+{
+  "primary": "MNDWI zero",
+  "years": [
+    2016,
+    2026
+  ],
+  "baseline_length_m": 10282.5,
+  "baseline": "aoi/baseline_offshore_DRAFT.geojson",
+  "transects": {
+    "semua": {
+      "n_transects": 103,
+      "n_measured": 85,
+      "mean_m": 492.8,
+      "median_m": 300.0,
+      "min_m": -3835.0,
+      "max_m": 2990.0,
+      "n_retreat": 24,
+      "n_advance": 59,
+      "mean_retreat_m": -1167.9,
+      "mean_advance_m": 1185.0,
+      "mean_rate_m_per_yr": 49.28
+    },
+    "pesisir_alami": {
+      "n_transects": 60,
+      "n_measured": 42,
+      "mean_m": -276.0,
+      "median_m": -15.0,
+      "min_m": -3835.0,
+      "max_m": 1505.0,
+      "n_retreat": 21,
+      "n_advance": 19,
+      "mean_retreat_m": -1189.5,
+      "mean_advance_m": 704.7,
+      "mean_rate_m_per_yr": -27.6
+    },
+    "tanggul_laut_tol": {
+      "n_transects": 43,
+      "n_measured": 43,
+      "mean_m": 1243.6,
+      "median_m": 1570.0,
+      "min_m": -1470.0,
+      "max_m": 2990.0,
+      "n_retreat": 3,
+      "n_advance": 40,
+      "mean_retreat_m": -1016.7,
+      "mean_advance_m": 1413.1,
+      "mean_rate_m_per_yr": 124.36
+    }
+  },
+  "area_change_ha": {
+    "water": {
+      "stable_land_ha": 886.77,
+      "stable_water_ha": 8178.3,
+      "land_to_water_ha": 195.66,
+      "water_to_land_ha": 369.72,
+      "valid_area_ha": 9630.45,
+      "net_land_change_ha": 174.06
+    },
+    "sea": {
+      "stable_land_ha": 1034.73,
+      "stable_water_ha": 7355.88,
+      "land_to_water_ha": 152.01,
+      "water_to_land_ha": 1087.83,
+      "valid_area_ha": 9630.45,
+      "net_land_change_ha": 935.82
+    }
+  },
+  "shoreline_segments": {
+    "2016": 33,
+    "2026": 29
+  }
+}

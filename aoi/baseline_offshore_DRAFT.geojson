@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "name": "baseline_offshore_DRAFT",
+  "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::32649" } },
+  "features": [
+    { "type": "Feature",
+      "properties": { "name": "baseline lepas pantai", "status": "DRAFT - digambar manual sejajar tren garis pantai BD-TL (azimut ~49 derajat), sekitar 1-2 km di laut. Perlu disetujui tim.",
+                      "created": "2026-12-03" },
+      "geometry": { "type": "LineString", "coordinates": [ [438200, -765000], [446000, -758300] ] } }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "FeatureCollection",
+  "name": "zona_tanggul_tol_DRAFT",
+  "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::32649" } },
+  "features": [
+    { "type": "Feature",
+      "properties": { "zone": "tanggul_laut_tol", "status": "DRAFT - interpretasi visual komposit RGB 2026 (konstruksi tanggul/jalan tol pesisir), perlu verifikasi tim",
+                      "created": "2026-12-03" },
+      "geometry": { "type": "Polygon", "coordinates": [[
+        [438105, -768300], [444600, -768300], [444600, -764900], [438105, -764900], [438105, -768300]
+      ]] } }
+  ]
+}
