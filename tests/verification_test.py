@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 from src import ai_labeling as AI  # noqa: E402
 from src import classification as CL  # noqa: E402
 from src import config as C  # noqa: E402
-from src.verification_app import VerificationStore, make_server  # noqa: E402
+from src.verification_app import VerificationStore, make_server, record_human_decision  # noqa: E402
 
 LABEL_FILES = [
     "ai_label_recommendations.csv",
@@ -50,6 +50,13 @@ def new_workspace():
     labels.mkdir()
     for name in LABEL_FILES:
         shutil.copy2(PRODUCTION_LABELS / name, labels / name)
+    # Kosongkan label hanya pada salinan sementara agar pengujian blind review/sync independen dari progres produksi.
+    ref_tmp = pd.read_csv(labels / "reference_points.csv")
+    for col in ["label_2016", "label_2026"]:
+        ref_tmp[col] = pd.NA
+    for col in ["labeler", "confidence", "notes"]:
+        ref_tmp[col] = ""
+    ref_tmp.to_csv(labels / "reference_points.csv", index=False, na_rep="")
     store = VerificationStore(labels_dir=labels, db_path=tmp / "human_verification.sqlite",
                               export_csv=labels / "human_verification.csv",
                               outputs_dir=ROOT / "outputs")
@@ -102,8 +109,9 @@ def test_health_and_blind_review():
 
         health = store.health()
         assert health["status"] == "PASS" and health["n_pass"] == health["n_checks"], health
-        assert not (ROOT / "outputs" / "model" / "random_forest.joblib").exists()
-        assert not (ROOT / "outputs" / "metrics" / "rf_evaluation.json").exists()
+        if CL.validate_labels(pd.read_csv(PRODUCTION_LABELS / "reference_points.csv"))["status"] != "READY":
+            assert not (ROOT / "outputs" / "model" / "random_forest.joblib").exists()
+            assert not (ROOT / "outputs" / "metrics" / "rf_evaluation.json").exists()
 
         sample = store.get_sample(143, 2016)
         assert sample["blind"] is True
@@ -287,13 +295,16 @@ def test_holdout_plan_split():
     g = CL.spatial_groups(merged.x, merged.y)
     assert not (set(g[tr]) & set(g[te]))
 
+    store_tmp, tmp_dir, tmp_labels = new_workspace()
+    store_tmp.close()
     tmp_out = Path(tempfile.mkdtemp(prefix="cw_holdout_blocked_"))
-    blocked = CL.train_and_evaluate(PRODUCTION_LABELS / "reference_points.csv",
+    blocked = CL.train_and_evaluate(tmp_labels / "reference_points.csv",
                                     out_dir=tmp_out, predict_rasters=False,
                                     holdout_plan=PRODUCTION_LABELS / "verification_plan.csv")
     assert blocked["status"] == "BLOCKED", blocked
     assert not any(tmp_out.iterdir()), "Training BLOCKED tidak boleh menulis output"
     shutil.rmtree(tmp_out, ignore_errors=True)
+    shutil.rmtree(tmp_dir, ignore_errors=True)
     print("OK holdout plan: 25 blok uji, tanpa tumpang tindih, training tetap BLOCKED tanpa label")
 
 
@@ -316,6 +327,8 @@ def test_http_app():
 
         status, sample, _ = get_json(base, "/api/sample?point_id=1&year=2016")
         assert status == 200 and sample["blind"] is True and sample["ai"] is None
+        assert sample["images"]["main_rgb"].startswith("api/crop?")
+        assert sample["pair_url"].startswith("#p=")
         with urllib.request.urlopen(base + "/api/crop?point_id=1&year=2016&mode=rgb&size=main") as r:
             assert r.status == 200 and r.headers["Content-Type"] == "image/png"
             assert r.read().startswith(b"\x89PNG")
@@ -340,10 +353,14 @@ def test_http_app():
 
 
 if __name__ == "__main__":
+    ref_prod_before = (PRODUCTION_LABELS / "reference_points.csv").read_bytes()
+    ai_prod_before = (PRODUCTION_LABELS / "ai_label_recommendations.csv").read_bytes()
     test_health_and_blind_review()
     test_crop_and_marker_center()
     test_save_reveal_persistence_and_ai_integrity()
     test_conflict_protection()
     test_holdout_plan_split()
     test_http_app()
+    assert (PRODUCTION_LABELS / "reference_points.csv").read_bytes() == ref_prod_before
+    assert (PRODUCTION_LABELS / "ai_label_recommendations.csv").read_bytes() == ai_prod_before
     print("SEMUA TEST VERIFIKASI MANUSIA LULUS")

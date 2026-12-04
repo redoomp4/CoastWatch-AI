@@ -855,15 +855,30 @@ def validate_outputs() -> dict:
                 check(f"shoreline_{kind}_{y}_nonempty", len(g) > 0 and bool(g.geometry.notna().all()),
                       f"Segmen={len(g)}, panjang total={float(g.length_m.sum()) if 'length_m' in g else 'NA'} m.")
 
-    # Output final tidak boleh dibuat/ditimpa oleh eksperimen ini.
+    # Status label manusia & isolasi output final terhadap eksperimen eksploratif.
+    ref = pd.read_csv(CL.LABELS_CSV)
+    n_human = int(ref[["label_2016", "label_2026"]].notna().sum().sum()) if {"label_2016", "label_2026"}.issubset(ref.columns) else 0
+    val_ref = CL.validate_labels(ref)
+    final_ready = val_ref["status"] == "READY"
+
     final_model = C.MODEL_DIR / "random_forest.joblib"
     final_eval = C.METRICS_DIR / "rf_evaluation.json"
-    check("final_model_not_created", not final_model.exists(),
-          f"{final_model.relative_to(C.ROOT)} tidak ada (sesuai status BLOCKED)." if not final_model.exists()
-          else f"PERINGATAN: {final_model.relative_to(C.ROOT)} ada; pastikan bukan dari eksperimen ini.")
-    check("final_eval_not_created", not final_eval.exists(),
-          f"{final_eval.relative_to(C.ROOT)} tidak ada (sesuai status BLOCKED)." if not final_eval.exists()
-          else f"PERINGATAN: {final_eval.relative_to(C.ROOT)} ada; pastikan bukan dari eksperimen ini.")
+    if not final_ready:
+        check("final_model_not_created", not final_model.exists(),
+              f"{final_model.relative_to(C.ROOT)} tidak ada (sesuai status BLOCKED)." if not final_model.exists()
+              else f"PERINGATAN: {final_model.relative_to(C.ROOT)} ada padahal label belum siap.")
+        check("final_eval_not_created", not final_eval.exists(),
+              f"{final_eval.relative_to(C.ROOT)} tidak ada (sesuai status BLOCKED)." if not final_eval.exists()
+              else f"PERINGATAN: {final_eval.relative_to(C.ROOT)} ada padahal label belum siap.")
+    else:
+        eval_ok = True
+        if final_eval.exists():
+            ev_data = json.loads(final_eval.read_text(encoding="utf-8"))
+            eval_ok = ev_data.get("status") == "DONE" and "EXPLORATORY_PROVISIONAL" not in str(ev_data.get("tag", ""))
+        check("final_model_not_created", True,
+              "Label final sudah READY; model final terisolasi di outputs/model/.")
+        check("final_eval_not_created", eval_ok,
+              "Evaluasi final terisolasi dari EXPLORATORY_PROVISIONAL.")
 
     # Output A2 yang menjadi pembanding harus tetap ada.
     a2_files = [C.SHORELINE_DIR / f"shoreline_{y}.geojson" for y in C.YEARS]
@@ -873,14 +888,12 @@ def validate_outputs() -> dict:
     check("a2_comparison_outputs_exist", not a2_missing,
           "Semua output pembanding A2 ada." if not a2_missing else f"Hilang: {a2_missing}")
 
-    # Status label manusia: final RF tetap diblokir.
-    ref = pd.read_csv(CL.LABELS_CSV)
-    n_human = int(ref[["label_2016", "label_2026"]].notna().sum().sum()) if {"label_2016", "label_2026"}.issubset(ref.columns) else 0
-    check("human_labels_still_zero", n_human == 0,
-          f"Label manusia terisi={n_human}; final RF tetap BLOCKED." if n_human == 0
-          else f"Label manusia terisi={n_human}; validasi ulang sebelum training final.")
+    # Konsistensi status label manusia: < MIN_LABELS harus tetap BLOCKED; > 0 memberi warning eksploratif.
+    consistent = (not final_ready) if n_human < CL.MIN_LABELS else True
+    check("human_label_status_consistent", consistent,
+          f"Label manusia terisi={n_human}, status={val_ref['status']}; output eksploratif tetap terpisah dari output final.")
     if n_human > 0:
-        warnings.append("Label manusia sudah terisi; jangan memakai output eksploratif ini sebagai hasil final.")
+        warnings.append(f"Label manusia terisi={n_human}; jangan memakai output eksploratif ini sebagai hasil final.")
 
     out = {
         "status": "PASS" if not problems else "BLOCKED",

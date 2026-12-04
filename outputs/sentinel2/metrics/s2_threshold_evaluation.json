@@ -1,0 +1,63 @@
+{
+  "primary_index": "MNDWI",
+  "primary_method": "zero",
+  "primary_threshold": 0.0,
+  "morph_kernel": 3,
+  "min_object_pixels_10m": 90,
+  "min_object_pixels_20m": 23,
+  "decision_rationale": "Ambang tetap MNDWI > 0 (Xu, 2006) ditetapkan sebagai metode utama Sentinel-2 karena: (1) tidak bergeser antar-tahun akibat perbedaan kekeruhan air (drift=0,0 vs Otsu +0,0677 dan valley +0,240), (2) ketidakseimbangan kelas air ~87-88% menarik Otsu ke mode air (0,2359 pada 2016; 0,3036 pada 2026) sehingga memotong perairan pantai dangkal/keruh, (3) menjaga definisi fisik identik dengan baseline Landsat (MNDWI > 0) dengan kesesuaian sea_mask zona pantai 300 m sangat tinggi, dan (4) area-matched morphology (90 px @ 10 m = 0,90 ha) + sea_mask menjaga laut Jawa sebagai 1 komponen kontinu meski ada cirrus lepas pantai 2016.",
+  "method_comparison_MNDWI_10m": {
+    "zero": {
+      "threshold_2016": 0.0,
+      "threshold_2026": 0.0,
+      "interannual_threshold_drift": 0.0,
+      "common_sea_ha_2016": 7757.11,
+      "common_sea_ha_2026": 7479.57,
+      "common_land_ha_2016": 1108.08,
+      "common_land_ha_2026": 1204.16,
+      "agree_landsat_same_water_all_2016": 0.9748,
+      "agree_landsat_same_water_all_2026": 0.9835,
+      "agree_landsat_same_water_coast300m_2016": 0.9504,
+      "agree_landsat_same_water_coast300m_2026": 0.9601,
+      "agree_landsat_primary_sea_coast300m_2016": 0.9513,
+      "agree_landsat_primary_sea_coast300m_2026": 0.8463,
+      "largest_component_frac_2016": 0.9844,
+      "largest_component_frac_2026": 0.9605
+    },
+    "valley": {
+      "threshold_2016": 0.085,
+      "threshold_2026": 0.325,
+      "interannual_threshold_drift": 0.24,
+      "common_sea_ha_2016": 7667.83,
+      "common_sea_ha_2026": 6317.39,
+      "common_land_ha_2016": 1211.56,
+      "common_land_ha_2026": 1619.0,
+      "agree_landsat_same_water_all_2016": 0.9716,
+      "agree_landsat_same_water_all_2026": 0.9633,
+      "agree_landsat_same_water_coast300m_2016": 0.9427,
+      "agree_landsat_same_water_coast300m_2026": 0.9109,
+      "agree_landsat_primary_sea_coast300m_2016": 0.9431,
+      "agree_landsat_primary_sea_coast300m_2026": 0.8586,
+      "largest_component_frac_2016": 0.986,
+      "largest_component_frac_2026": 0.8661
+    },
+    "otsu": {
+      "threshold_2016": 0.235941,
+      "threshold_2026": 0.303637,
+      "interannual_threshold_drift": 0.067696,
+      "common_sea_ha_2016": 7448.84,
+      "common_sea_ha_2026": 6326.64,
+      "common_land_ha_2016": 1441.54,
+      "common_land_ha_2026": 1592.98,
+      "agree_landsat_same_water_all_2016": 0.9686,
+      "agree_landsat_same_water_all_2026": 0.8839,
+      "agree_landsat_same_water_coast300m_2016": 0.9364,
+      "agree_landsat_same_water_coast300m_2026": 0.9524,
+      "agree_landsat_primary_sea_coast300m_2016": 0.8951,
+      "agree_landsat_primary_sea_coast300m_2026": 0.8604,
+      "largest_component_frac_2016": 0.987,
+      "largest_component_frac_2026": 0.8644
+    }
+  },
+  "outputs_preserved": "s2_{year}_{index}_zero_water.tif Tahap 6 tidak disentuh."
+}

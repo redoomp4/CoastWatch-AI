@@ -187,13 +187,15 @@
       "pass": true,
       "detail": "Semua output pembanding A2 ada."
     },
-    "human_labels_still_zero": {
+    "human_label_status_consistent": {
       "pass": true,
-      "detail": "Label manusia terisi=0; final RF tetap BLOCKED."
+      "detail": "Label manusia terisi=1, status=BLOCKED; output eksploratif tetap terpisah dari output final."
     }
   },
   "problems": [],
-  "warnings": [],
+  "warnings": [
+    "Label manusia terisi=1; jangan memakai output eksploratif ini sebagai hasil final."
+  ],
   "n_checks": 47,
   "n_pass": 47
 }

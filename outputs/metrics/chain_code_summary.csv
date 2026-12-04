@@ -1,0 +1,5 @@
+sensor,year,pixel_size_m,n_segments,n_closed_segments,n_open_segments,total_steps,total_even_steps,total_odd_steps,total_freeman_length_m,longest_segment_m,directional_entropy_bits,max_reconstruction_pixel_error
+landsat,2016,30.0,35,27,8,2086,1462,624,70334.1,20767.71,2.7888,0
+landsat,2026,30.0,48,1,47,1105,796,309,36989.8,3577.65,2.7702,0
+sentinel2,2016,10.0,92,14,78,9340,7306,2034,101825.1,7806.05,2.7266,0
+sentinel2,2026,10.0,46,19,27,10242,8279,1963,110551.0,35672.56,2.6879,0

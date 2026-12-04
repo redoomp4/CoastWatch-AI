@@ -656,7 +656,7 @@
       "source": "Microsoft Planetary Computer STAC (landsat-c2-l2) - salinan USGS Landsat C2 L2",
       "asset_or_item_id": "planetarycomputer:landsat-c2-l2/LC08_L2SP_120065_20160904_02_T1",
       "raw_file": "dataset/landsat_2016/landsat_2016_raw_SR_QA.tif",
-      "tide_condition": "BELUM DIKETAHUI - perlu data pasang surut (BIG/ina-sealevel) untuk jam akuisisi",
+      "tide_condition": "Pasang tinggi (IOC/BIG sema prs: 1,0677 m; +0,211 m / 84,3% rentang harian; datum absolut belum terkalibrasi)",
       "selection_reason": "AOI bersih >= 90%; musim kemarau (Mei-Okt); fraksi AOI bersih tertinggi (tahun acuan)"
     },
     {
@@ -677,7 +677,7 @@
       "source": "Microsoft Planetary Computer STAC (landsat-c2-l2) - salinan USGS Landsat C2 L2",
       "asset_or_item_id": "planetarycomputer:landsat-c2-l2/LC08_L2SP_120065_20260831_02_T1",
       "raw_file": "dataset/landsat_2026/landsat_2026_raw_SR_QA.tif",
-      "tide_condition": "BELUM DIKETAHUI - perlu data pasang surut (BIG/ina-sealevel) untuk jam akuisisi",
+      "tide_condition": "Pasang tinggi (IOC/BIG sema prs: 1,6820 m; +0,309 m / 92,4% rentang harian; datum absolut belum terkalibrasi pasca re-instalasi 2022)",
       "selection_reason": "AOI bersih >= 90%; musim kemarau (Mei-Okt); day-of-year terdekat dengan tahun acuan (selisih 5 hari)"
     }
   ],

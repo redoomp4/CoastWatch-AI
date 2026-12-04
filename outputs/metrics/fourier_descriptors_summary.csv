@@ -1,0 +1,13 @@
+sensor,year,target,contour_mode,is_closed,n_points,raw_vertices,contour_length_m,scale_F1,fundamental_semi_major_m,fundamental_semi_minor_m,energy_ratio_K5,energy_ratio_K10,energy_ratio_K20,high_freq_roughness_gt10
+landsat,2016,closed_mainland_polygon,closed_polygon,True,512,1173,31170.8,710287.26,3320.89,546.33,0.987043,0.99726,0.999463,0.00274
+landsat,2016,closed_island_ring,closed_ring,True,512,185,4764.3,192871.0,381.79,371.61,0.985571,0.99747,0.999531,0.00253
+landsat,2016,open_main_shoreline_retraced,open_retraced,False,512,815,20852.6,841554.03,3287.32,0.0,0.965955,0.993625,0.998757,0.006375
+landsat,2026,closed_mainland_polygon,closed_polygon,True,512,1085,29075.6,740236.7,4247.92,1356.37,0.996081,0.999304,0.999841,0.000696
+landsat,2026,closed_island_ring,closed_ring,True,512,83,2178.8,134928.13,344.85,182.21,0.997916,0.999421,0.999908,0.000579
+landsat,2026,open_main_shoreline_retraced,open_retraced,False,512,140,3616.4,295156.19,1152.95,0.0,0.997,0.999439,0.999756,0.000561
+sentinel2,2016,closed_mainland_polygon,closed_polygon,True,512,5239,48092.0,638365.63,2960.73,467.11,0.965164,0.993326,0.998335,0.006674
+sentinel2,2016,closed_island_ring,closed_ring,True,512,577,5051.2,167257.93,419.84,233.51,0.991709,0.9965,0.999361,0.0035
+sentinel2,2016,open_main_shoreline_retraced,open_retraced,False,512,942,8584.0,157325.67,614.55,0.0,0.939408,0.982506,0.996881,0.017494
+sentinel2,2026,closed_mainland_polygon,closed_polygon,True,512,7699,70700.4,557875.06,2368.21,189.01,0.966372,0.989246,0.99659,0.010754
+sentinel2,2026,closed_island_ring,closed_ring,True,512,969,8678.3,269817.95,833.0,220.98,0.988599,0.99672,0.999135,0.00328
+sentinel2,2026,open_main_shoreline_retraced,open_retraced,False,512,2435,22184.3,453444.44,1771.27,0.0,0.931713,0.986029,0.995163,0.013971

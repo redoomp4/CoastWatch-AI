@@ -1,18 +1,44 @@
-"""Membuat notebook 01/02/03 dari modul src/ (logika tetap di src/, notebook = urutan eksekusi + penjelasan)."""
+"""Membuat notebook 01/02/02b/03 dari modul src/ (kompatibel lokal VS Code/Jupyter dan Google Colab)."""
 from pathlib import Path
 import nbformat as nbf
 
 ROOT = Path(__file__).resolve().parents[1]
-SETUP = """import sys, os
+
+SETUP = """import os, sys, subprocess
 from pathlib import Path
-ROOT = Path.cwd().parent if Path.cwd().name == 'notebooks' else Path.cwd()
+
+IN_COLAB = 'google.colab' in sys.modules
+REPO_URL = 'https://github.com/redoomp4/CoastWatch-AI.git'
+USE_GOOGLE_DRIVE = False  # Set True di Google Colab jika ingin menyimpan proyek & label di Google Drive
+
+if IN_COLAB:
+    for mod, pkg in [('rasterio', 'rasterio'), ('geopandas', 'geopandas'), ('pystac_client', 'pystac-client'),
+                     ('planetary_computer', 'planetary-computer'), ('skimage', 'scikit-image')]:
+        try:
+            __import__(mod)
+        except ImportError:
+            subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q', pkg])
+    if USE_GOOGLE_DRIVE:
+        from google.colab import drive
+        drive.mount('/content/drive')
+        ROOT = Path('/content/drive/MyDrive/CoastWatch-AI')
+    else:
+        ROOT = Path('/content/CoastWatch-AI')
+    if not (ROOT / 'src').exists():
+        ROOT.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.check_call(['git', 'clone', REPO_URL, str(ROOT)])
+else:
+    ROOT = Path.cwd().parent if Path.cwd().name == 'notebooks' else Path.cwd()
+
 sys.path.insert(0, str(ROOT))
-os.environ.setdefault('COASTWATCH_ROOT', str(ROOT))
+os.environ['COASTWATCH_ROOT'] = str(ROOT)
 import warnings; warnings.filterwarnings('ignore')
-import pandas as pd, json
+import json, pandas as pd
 from IPython.display import Image, display
 from src import config as C
-C.ensure_dirs(); print('ROOT =', C.ROOT)"""
+C.ensure_dirs()
+print('IN_COLAB =', IN_COLAB, '| ROOT =', C.ROOT)"""
+
 
 def nb(cells):
     n = nbf.v4.new_notebook()
@@ -20,115 +46,225 @@ def nb(cells):
     n.cells = [nbf.v4.new_markdown_cell(c[1]) if c[0] == "md" else nbf.v4.new_code_cell(c[1]) for c in cells]
     return n
 
+
 nb1 = nb([
- ("md", "# 01 - Akuisisi & Preprocessing (Anggota 1)\nCoastWatch AI - pesisir Timbulsloko, Demak. Landsat 8/9 Collection 2 Level-2.\n\n"
-        "**Kontribusi Anggota 1:** AOI GeoJSON, pencarian & verifikasi scene, metadata, cloud/shadow masking QA_PIXEL, "
-        "scaling Surface Reflectance, clipping AOI, ekspor GeoTIFF.\n\n"
-        "Sumber data: jalur utama Google Earth Engine (`src/gee_acquisition.py`, perlu autentikasi). "
-        "Jalur yang dijalankan saat ini: STAC Microsoft Planetary Computer (`src/stac_acquisition.py`), salinan produk USGS C2 L2 dengan Product ID sama."),
- ("code", SETUP),
- ("md", "## 1. AOI (DRAFT)\nKotak ~10 x 10 km (< batas brief 20 x 20 km)."),
- ("code", "import geopandas as gpd\naoi = gpd.read_file(C.AOI_PATH)\nprint(aoi.iloc[0]['status'])\nprint('Luas AOI (km2):', round(aoi.to_crs(C.TARGET_CRS).area.iloc[0]/1e6, 2))\naoi"),
- ("md", "## 2. Pencarian & pemilihan scene\nSet `RUN_ACQUISITION = True` untuk mengulang query + unduh (butuh internet, ~2-5 menit). "
-        "Fraksi awan dihitung **pada AOI** dari QA_PIXEL, bukan hanya CLOUD_COVER scene."),
- ("code", "RUN_ACQUISITION = False\nif RUN_ACQUISITION or not all(C.raw_path(y).exists() for y in C.YEARS):\n    from src import stac_acquisition\n    stac_acquisition.main()\ncand = pd.read_csv(C.CANDIDATES_CSV)\ncand[['year','stac_item_id','DATE_ACQUIRED','CLOUD_COVER','AOI_CLEAR_FRACTION']]"),
- ("code", "meta = pd.read_csv(C.METADATA_CSV)\nmeta.T"),
- ("md", "## 3. Masking, scaling, clipping, ekspor GeoTIFF\n- QA_PIXEL bit 0 fill, 1 dilated cloud, 2 cirrus, 3 cloud, 4 cloud shadow -> NoData\n"
-        "- SR = DN x 0.0000275 - 0.2 (C2 L2)\n- reflektansi > 1 -> NoData (non-fisik); nilai sedikit negatif di air dipertahankan & dicatat\n- clip ke poligon AOI; grid asli Landsat (EPSG:32649, 30 m), tanpa resampling"),
- ("code", "from src import preprocessing\nstats, align = preprocessing.run()\nprint(align)\nstats.T"),
- ("code", "from src import figures as F\ndisplay(Image(str(F.fig_rgb_pair())))"),
- ("md", "## 4. Serah terima ke Anggota 2 & 3\n- `outputs/preprocessed/landsat_<tahun>_SR_masked_clipped.tif`: 6 band float32 (SR_B2..SR_B7), NoData = NaN\n"
-        "- `outputs/preprocessed/landsat_<tahun>_valid_mask.tif`: 1 = piksel valid\n- `documentation/metadata.csv`, `aoi/timbulsloko.geojson`\n- Grid kedua tahun identik (lihat `align` di atas)."),
+    ("md", "# 01 - Akuisisi & Preprocessing (Anggota 1)\n"
+           "CoastWatch AI — pesisir Timbulsloko, Demak (2016–2026). Kompatibel di lokal & Google Colab.\n\n"
+           "**Kontribusi Anggota 1:** AOI GeoJSON, pencarian & verifikasi scene, metadata, cloud/shadow masking (`QA_PIXEL` & `SCL`), "
+           "scaling Surface Reflectance, clipping AOI, dan ekspor GeoTIFF.\n\n"
+           "Sumber data: Landsat 8 C2 L2 via Planetary Computer STAC (`src/stac_acquisition.py`, opsi GEE di `src/gee_acquisition.py`) "
+           "dan Sentinel-2 L2A via Planetary Computer STAC (`src/sentinel2_acquisition.py`)."),
+    ("code", SETUP),
+    ("md", "## 1. AOI (DRAFT)\nKotak ~10 × 10 km (< batas brief 20 × 20 km), proyeksi meter `EPSG:32649`."),
+    ("code", "import geopandas as gpd\n"
+             "aoi = gpd.read_file(C.AOI_PATH)\n"
+             "print('Status AOI:', aoi.iloc[0]['status'])\n"
+             "print('Luas AOI (km2):', round(aoi.to_crs(C.TARGET_CRS).area.iloc[0] / 1e6, 2))\n"
+             "aoi"),
+    ("md", "## 2. Pencarian & Pemilihan Scene Landsat 8\n"
+           "Set `RUN_ACQUISITION = True` untuk mengulang query + unduh (butuh internet). "
+           "Fraksi awan dihitung **pada AOI** dari `QA_PIXEL`, bukan hanya `CLOUD_COVER` satu scene."),
+    ("code", "RUN_ACQUISITION = False\n"
+             "if RUN_ACQUISITION or not all(C.raw_path(y).exists() for y in C.YEARS):\n"
+             "    from src import stac_acquisition\n"
+             "    stac_acquisition.main()\n"
+             "cand = pd.read_csv(C.CANDIDATES_CSV)\n"
+             "cand[['year', 'stac_item_id', 'DATE_ACQUIRED', 'CLOUD_COVER', 'AOI_CLEAR_FRACTION']].head(15)"),
+    ("code", "meta = pd.read_csv(C.METADATA_CSV)\nmeta.T"),
+    ("md", "## 3. Preprocessing Landsat 8 (Masking, Scaling, Clipping, Alignment)\n"
+           "- `QA_PIXEL` bit 0 fill, 1 dilated cloud, 2 cirrus, 3 cloud, 4 cloud shadow -> `NaN`\n"
+           "- `SR = DN × 0.0000275 - 0.2`; reflektansi > 1 -> `NaN`\n"
+           "- Clip ke AOI pada grid asli `EPSG:32649`, 30 m (`333 × 333` piksel)"),
+    ("code", "from src import preprocessing, figures as F\n"
+             "stats, align = preprocessing.run()\n"
+             "print('Alignment:', align)\n"
+             "stats.T"),
+    ("code", "display(Image(str(F.fig_rgb_pair())))"),
+    ("md", "## 4. Dataset & Validasi Sentinel-2 L2A (Tahap 5–6)\n"
+           "Sentinel-2A (2016-09-01, baseline `02.12`, offset `0`) & Sentinel-2B (2026-09-04, baseline `05.12`, offset `-1000`). "
+           "Harmonisasi `EPSG:32749 → EPSG:32649` dilakukan dengan translasi northing `-10.000.000 m` tanpa resampling."),
+    ("code", "from src import sentinel2_config as S2, sentinel2_validation as S2V\n"
+             "s2_meta = pd.read_csv(S2.S2_METADATA_CSV)\n"
+             "display(s2_meta[['year', 'sensor', 'date_acquired', 'processing_baseline', 'boa_add_offset', 'aoi_clear_fraction_scl', 'coastal_300m_clear_fraction']])\n"
+             "s2_chk = pd.read_csv(S2.S2_METRICS_DIR / 's2_validation_checks.csv') if (S2.S2_METRICS_DIR / 's2_validation_checks.csv').exists() else S2V.run()\n"
+             "print('Validasi Sentinel-2:', s2_chk.status.value_counts().to_dict())\n"
+             "display(Image(str(S2.S2_FIGURES_DIR / 's2_01_rgb_2016_2026.png')))\n"
+             "display(Image(str(S2.S2_FIGURES_DIR / 's2_03_scl_valid_mask.png')))"),
 ])
 
 nb2 = nb([
- ("md", "# 02 - Indeks Air, Segmentasi, Garis Pantai, Perubahan (Anggota 2)\n"
-        "Tahap Image Processing, Segmentation, Feature Extraction, dan Shoreline Change Analysis pada pesisir Timbulsloko–Sayung, Demak (2016–2026).\n\n"
-        "- NDWI = `(SR_B3 - SR_B5) / (SR_B3 + SR_B5)` (McFeeters 1996)\n"
-        "- MNDWI = `(SR_B3 - SR_B6) / (SR_B3 + SR_B6)` (Xu 2006)\n"
-        "- Metode utama: **MNDWI ambang tetap 0** (`MNDWI > 0`); Otsu dan NDWI dijalankan sebagai pembanding."),
- ("code", SETUP),
- ("md", "## 1. Audit Input Tahap 1 & Hitung Indeks / Segmentasi / Garis Pantai / Perubahan"),
- ("code", "from src import preprocessing, stage2, figures as F\nprint(preprocessing.check_alignment())\nseg, agree, summary = stage2.run()\nseg"),
- ("md", "### Mengapa MNDWI > 0 dipilih dibanding Otsu dan NDWI?\n"
-        "- Histogram MNDWI bersifat bimodal (puncak darat ~`-0.25`, puncak air ~`+0.75`) tetapi sangat tidak seimbang karena perairan menempati ~80 % AOI. "
-        "Akibatnya, metode Otsu bergeser ke dalam mode air (`0.270` pada 2016; `0.316` pada 2026) sehingga *plume* air keruh terklasifikasi sebagai daratan.\n"
-        "- Ambang tetap `0` (Xu 2006) berada di lembah antar-puncak (`histogram_valley`).\n"
-        "- NDWI mengalami kejenuhan di `+1` (~53–60 % piksel valid) karena reflektansi NIR air bernilai sedikit negatif setelah koreksi atmosfer."),
- ("code", "display(Image(str(F.fig_indices())))\ndisplay(Image(str(F.fig_histograms(seg))))"),
- ("code", "agree"),
- ("md", "## 2. Evaluasi Visual Sebelum & Sesudah Segmentasi (NDWI vs MNDWI)"),
- ("code", "display(Image(str(F.fig_before_after_comparison())))\ndisplay(Image(str(F.fig_masks('MNDWI','zero'))))\ndisplay(Image(str(F.fig_masks('MNDWI','otsu'))))\ndisplay(Image(str(F.fig_masks('NDWI','zero'))))"),
- ("md", "## 3. Ekstraksi Garis Pantai & Pengukuran Transek\n"
-        "Kontur iso-0.5 diekstrak dari mask laut (`sea`, komponen perairan terhubung terbesar) tanpa dilasi NoData berlebihan lalu dikonversi ke vektor GeoJSON (`EPSG:32649`). "
-        "Baseline lepas pantai DRAFT (`aoi/baseline_offshore_DRAFT.geojson`, panjang ~10,3 km, azimut ~49°) digunakan untuk membentuk 103 transek tegak lurus tiap 100 m ke arah darat. "
-        "Posisi garis pantai diukur langsung sebagai perpotongan pertama transek dengan vektor garis pantai terluar (`shoreline_<tahun>.geojson`). **NSM** = jarak 2016 − jarak 2026 (`+` maju ke laut, `−` mundur ke darat)."),
- ("code", "display(Image(str(F.fig_shorelines())))\ndisplay(Image(str(F.fig_transects())))\ndisplay(Image(str(F.fig_zone_baseline_validation())))\npd.DataFrame(summary['transects']).T"),
- ("md", "## 4. Estimasi Luas Perubahan & Grafik Ringkasan\n"
-        "Overlay perubahan daratan/perairan dihitung dari mask `water` (seluruh perairan, bukan hanya `sea`, karena pada 2026 tanggul laut/tol menutup laguna di belakangnya sehingga kolam retensi terputus dari laut terbuka)."),
- ("code", "display(Image(str(F.fig_change(kind='water'))))\ndisplay(Image(str(F.fig_change(kind='sea'))))\ndisplay(Image(str(F.fig_change_summary_chart())))\npd.read_csv(C.METRICS_DIR / 'area_change_2016_2026.csv')"),
- ("md", "## 5. Interpretasi & Keterbatasan (Anggota 2)\n"
-        "- **Tidak seluruh perubahan daratan→perairan adalah abrasi murni:** di pesisir Sayung–Timbulsloko terdapat pengaruh penurunan muka tanah (*land subsidence*), genangan rob/pasang surut, alih fungsi tambak, serta perbedaan muka air saat akuisisi.\n"
-        "- **Pasang surut belum tervalidasi:** kedua citra direkam sekitar pukul 02:48 UTC (~09:48 WIB). Tanpa data tinggi muka air stasiun pasang surut (BIG/Ina-Sealevel), pergeseran garis pantai puluhan meter pada pantai landai dapat dipengaruhi beda elevasi pasut.\n"
-        "- **Musim & waktu perekaman:** keduanya berada pada puncak musim kemarau yang berdekatan (4 Sep 2016 vs 31 Agu 2026, selisih 5 hari dalam kalender tahunan) sehingga perbedaan vegetasi musiman minim; namun dua titik waktu hanya memodelkan laju linier (EPR).\n"
-        "- **Sedimentasi & intervensi antropogenik:** penambahan daratan di barat daya (`+1.570 m` median pada zona tanggul/tol) didominasi konstruksi tanggul laut / jalan tol Semarang–Demak, sedangkan di timur laut terdapat rehabilitasi mangrove/sedimentasi lokal.\n"
-        "- **Resolusi 30 m & tutupan awan:** ketidakpastian posisi garis pantai minimal ±1 piksel (30 m) per citra; pada 2026 terdapat 2,64 % piksel tertutup awan/bayangan di bagian timur-tenggara sehingga 18 transek tidak terukur lengkap."),
+    ("md", "# 02 - Indeks Air, Segmentasi, Garis Pantai, Deteksi Tepi, Chain Code & Fourier (Anggota 2 + Tahap 7)\n"
+           "Menjalankan pipeline PCD penuh pada Landsat 8 (`30 m`) dan Sentinel-2 (`10 m` / `MNDWI` ef. `20 m`) dari modul `src/` yang sama.\n\n"
+           "- `NDWI = (Green - NIR) / (Green + NIR)` (McFeeters, 1996)\n"
+           "- `MNDWI = (Green - SWIR1) / (Green + SWIR1)` (Xu, 2006)\n"
+           "- Metode segmentasi utama: **`MNDWI > 0`** + morfologi + `sea_mask`."),
+    ("code", SETUP),
+    ("md", "## 1. Pipeline Landsat 8 (Indeks, Segmentasi, Garis Pantai, Transek, Luas)"),
+    ("code", "from src import preprocessing, stage2, figures as F\n"
+             "print(preprocessing.check_alignment())\n"
+             "seg, agree, summary = stage2.run()\n"
+             "seg"),
+    ("code", "display(Image(str(F.fig_indices())))\ndisplay(Image(str(F.fig_histograms(seg))))\nagree"),
+    ("md", "## 2. Visualisasi Segmentasi, Garis Pantai & Pengukuran Transek Landsat"),
+    ("code", "display(Image(str(F.fig_before_after_comparison())))\n"
+             "display(Image(str(F.fig_shorelines())))\n"
+             "display(Image(str(F.fig_transects())))\n"
+             "pd.DataFrame(summary['transects']).T"),
+    ("code", "display(Image(str(F.fig_change(kind='water'))))\n"
+             "display(Image(str(F.fig_change_summary_chart())))\n"
+             "pd.read_csv(C.METRICS_DIR / 'area_change_2016_2026.csv')"),
+    ("md", "## 3. Tahap 7 — Segmentasi Final Sentinel-2, Deteksi Tepi, Kontur, Chain Code & Fourier Descriptor\n"
+           "Menampilkan/memverifikasi hasil `src.stage7` pada Landsat 8 dan Sentinel-2 (2016 vs 2026)."),
+    ("code", "from src import sentinel2_config as S2, stage7\n"
+             "s7_chk_path = C.METRICS_DIR / 'stage7_validation_checks.csv'\n"
+             "if not s7_chk_path.exists():\n"
+             "    stage7.run()\n"
+             "s7_chk = pd.read_csv(s7_chk_path)\n"
+             "print('Validasi Tahap 7:', s7_chk.status.value_counts().to_dict())\n"
+             "display(pd.read_csv(S2.S2_METRICS_DIR / 's2_segmentation_thresholds.csv')[['year', 'index', 'method', 'threshold', 'common_sea_ha', 'agree_landsat_same_water_all']])\n"
+             "display(pd.read_csv(C.METRICS_DIR / 'edge_detection_evaluation.csv'))\n"
+             "display(pd.read_csv(C.METRICS_DIR / 'chain_code_summary.csv'))\n"
+             "display(pd.read_csv(C.METRICS_DIR / 'fourier_descriptors_summary.csv'))"),
+    ("code", "for fp in [\n"
+             "    S2.S2_FIGURES_DIR / 's2_07_threshold_morphology_sea.png',\n"
+             "    C.FIGURES_DIR / 'stage7' / '03_edge_vs_contour_overlay.png',\n"
+             "    C.FIGURES_DIR / 'stage7' / '04_shoreline_contours_landsat_vs_s2.png',\n"
+             "    C.FIGURES_DIR / 'stage7' / '05_chain_code_representation.png',\n"
+             "    C.FIGURES_DIR / 'stage7' / '06_fourier_descriptors_reconstruction.png',\n"
+             "    C.FIGURES_DIR / 'stage7' / '07_fourier_spectra_and_rmse.png',\n"
+             "]:\n"
+             "    display(Image(str(fp)))"),
+    ("md", "## 4. Interpretasi & Keterbatasan\n"
+           "- Perubahan daratan→perairan bukan abrasi tunggal (dipengaruhi penurunan muka tanah, rob, pasang surut, dan alih fungsi tambak).\n"
+           "- Penambahan daratan di barat daya didominasi konstruksi tanggul laut / jalan tol Semarang–Demak.\n"
+           "- Ketidakpastian posisi garis pantai ~±1 piksel (30 m Landsat; efektif 20 m MNDWI Sentinel-2) serta belum ada kalibrasi datum pasang surut."),
 ])
 
 nb2b = nb([
- ("md", "# 02b - Alat Bantu Pelabelan Visual Anggota 3\n"
-        "Notebook ini membantu Anggota 3 dan tim memeriksa **citra asli 2016 dan 2026** (True Color R-G-B dan False Color SWIR1-NIR-Red) "
-        "dalam jendela zoom 1,5 × 1,5 km untuk setiap `point_id` pada `dataset/labels/reference_points.csv`.\n\n"
-        "**Aturan wajib:** Jangan menampilkan mask NDWI/MNDWI saat melabeli dan jangan mengisi label otomatis. "
-        "Setelah mengisi `dataset/labels/reference_points.csv` (kolom `label_2016`, `label_2026`, `labeler`, `confidence`, `notes`), "
-        "jalankan sel validasi di bagian bawah."),
- ("code", SETUP),
- ("code", "from src import classification as CL\nimport numpy as np, rasterio, matplotlib.pyplot as plt\n"
-          "lab = pd.read_csv(CL.LABELS_CSV)\nprint('Total kandidat:', len(lab))\nlab.head(10)"),
- ("md", "## 1. Inspeksi Zoom Per Titik (2016 vs 2026)\nUbah `START_ID` dan `BATCH_SIZE` untuk menelusuri seluruh 200 titik."),
- ("code", "START_ID = 1\nBATCH_SIZE = 4\nHALF_WIN_M = 750\n\n"
-          "def show_point_zoom(point_ids):\n"
-          "    sub = lab[lab.point_id.isin(point_ids)]\n"
-          "    sr_map = {}\n"
-          "    for y in C.YEARS:\n"
-          "        with rasterio.open(C.preprocessed_path(y)) as s:\n"
-          "            sr_map[y] = (s.read(), s.transform)\n"
-          "    for _, r in sub.iterrows():\n"
-          "        fig, axs = plt.subplots(1, 4, figsize=(16, 4))\n"
-          "        col_i = 0\n"
-          "        for y in C.YEARS:\n"
-          "            sr, tr = sr_map[y]\n"
-          "            for bands, ttl in [((2, 1, 0), f'{y} RGB'), ((4, 3, 2), f'{y} SWIR1-NIR-Red')]:\n"
-          "                img = np.dstack([sr[b] for b in bands])\n"
-          "                lo, hi = np.nanpercentile(img, (2, 98))\n"
-          "                img = np.nan_to_num(np.clip((img - lo) / (hi - lo), 0, 1), nan=1)\n"
-          "                ext = [tr.c, tr.c + tr.a * sr.shape[2], tr.f + tr.e * sr.shape[1], tr.f]\n"
-          "                axs[col_i].imshow(img, extent=ext)\n"
-          "                axs[col_i].scatter([r.x], [r.y], s=70, facecolor='none', edgecolor='yellow', lw=1.6)\n"
-          "                axs[col_i].set_xlim(r.x - HALF_WIN_M, r.x + HALF_WIN_M)\n"
-          "                axs[col_i].set_ylim(r.y - HALF_WIN_M, r.y + HALF_WIN_M)\n"
-          "                axs[col_i].set_title(f'ID {int(r.point_id)} ({r.strata}) - {ttl}', fontsize=9)\n"
-          "                axs[col_i].tick_params(labelsize=7)\n"
-          "                col_i += 1\n"
-          "        fig.suptitle(f'point_id={int(r.point_id)} | UTM=({r.x:.1f}, {r.y:.1f}) | WGS84=({r.lon:.5f}, {r.lat:.5f}) | ' \n"
-          "                     f'label_2016={r.label_2016}, label_2026={r.label_2026}', fontsize=10)\n"
-          "        plt.tight_layout(); plt.show()\n\n"
-          "show_point_zoom(list(range(START_ID, START_ID + BATCH_SIZE)))"),
- ("md", "## 2. Validasi 8 Kriteria Label Referensi\nJalankan sel ini setelah mengisi `dataset/labels/reference_points.csv`."),
- ("code", "val = CL.validate_labels(pd.read_csv(CL.LABELS_CSV))\nprint(json.dumps(val, indent=2, default=float))"),
+    ("md", "# 02b - Alat Bantu Pelabelan Visual Anggota 3 (Lokal & Google Colab)\n"
+           "Notebook ini dipakai oleh **Anggota 3 (Muhammad Ridho)** dan tim untuk melakukan pelabelan visual "
+           "Land (`0`) vs Water (`1`) pada **200 titik kandidat** untuk tahun **2016 dan 2026**.\n\n"
+           "**Aturan wajib:** Jangan menampilkan mask NDWI/MNDWI saat melabeli, dan jangan pernah menyalin rekomendasi AI menjadi label manusia secara otomatis."),
+    ("code", SETUP),
+    ("md", "## 1. Jalankan UI Verifikasi Interaktif (Mendukung Proxy / Iframe Google Colab & Browser Lokal)\n"
+           "Jika iframe Colab memblokir cookie browser, buka tautan `proxyPort` di tab baru, atau gunakan sel Python `record_human_decision()` di bawah."),
+    ("code", "LAUNCH_WEB_UI = False  # Ubah menjadi True saat Anda ingin membuka antarmuka pelabelan interaktif\n"
+             "from src import verification_app as VA\n"
+             "if LAUNCH_WEB_UI:\n"
+             "    VA.start_background_server(port=8765, colab_iframe=True, height=820)\n"
+             "else:\n"
+             "    print('Set LAUNCH_WEB_UI = True untuk membuka Web UI di Colab/Lokal, atau jalankan: python -m src.verification_app')"),
+    ("md", "## 2. Inspeksi Zoom Citra Asli Per Titik (Landsat 30 m & Sentinel-2 10 m)\n"
+           "Ubah `START_ID` dan `BATCH_SIZE` untuk memeriksa citra asli 2016 dan 2026 tanpa bocoran mask indeks air."),
+    ("code", "from src import classification as CL, sentinel2_config as S2\n"
+             "import numpy as np, rasterio, matplotlib.pyplot as plt\n\n"
+             "lab = pd.read_csv(CL.LABELS_CSV)\n"
+             "print('Total kandidat:', len(lab), '| Terisi 2016:', int(lab.label_2016.notna().sum()), '| Terisi 2026:', int(lab.label_2026.notna().sum()))\n\n"
+             "START_ID = 1\n"
+             "BATCH_SIZE = 2\n"
+             "HALF_WIN_M = 750\n\n"
+             "def show_point_zoom(point_ids):\n"
+             "    sub = lab[lab.point_id.isin(point_ids)]\n"
+             "    ls_map, s2_map = {}, {}\n"
+             "    for y in C.YEARS:\n"
+             "        with rasterio.open(C.preprocessed_path(y)) as s:\n"
+             "            ls_map[y] = (s.read(), s.transform)\n"
+             "        s2_p = S2.preprocessed_10m_path(y)\n"
+             "        if s2_p.exists():\n"
+             "            with rasterio.open(s2_p) as s:\n"
+             "                s2_map[y] = (s.read(), s.transform)\n"
+             "    for _, r in sub.iterrows():\n"
+             "        fig, axs = plt.subplots(2, 3, figsize=(14, 8))\n"
+             "        for row_i, y in enumerate(C.YEARS):\n"
+             "            sr, tr = ls_map[y]\n"
+             "            panels = [((2, 1, 0), sr, tr, f'Landsat {y} RGB (30 m)'), ((4, 3, 2), sr, tr, f'Landsat {y} SWIR1-NIR-Red')]\n"
+             "            if y in s2_map:\n"
+             "                sr2, tr2 = s2_map[y]\n"
+             "                panels.append(((2, 1, 0), sr2, tr2, f'Sentinel-2 {y} RGB (10 m)'))\n"
+             "            for col_i, (bands, arr, t_arr, ttl) in enumerate(panels):\n"
+             "                img = np.dstack([arr[b] for b in bands])\n"
+             "                lo, hi = np.nanpercentile(img, (2, 98))\n"
+             "                img = np.nan_to_num(np.clip((img - lo) / (hi - lo), 0, 1), nan=1)\n"
+             "                ext = [t_arr.c, t_arr.c + t_arr.a * arr.shape[2], t_arr.f + t_arr.e * arr.shape[1], t_arr.f]\n"
+             "                axs[row_i, col_i].imshow(img, extent=ext)\n"
+             "                axs[row_i, col_i].scatter([r.x], [r.y], s=80, facecolor='none', edgecolor='yellow', lw=1.8)\n"
+             "                axs[row_i, col_i].set_xlim(r.x - HALF_WIN_M, r.x + HALF_WIN_M)\n"
+             "                axs[row_i, col_i].set_ylim(r.y - HALF_WIN_M, r.y + HALF_WIN_M)\n"
+             "                axs[row_i, col_i].set_title(f'ID {int(r.point_id)} ({r.strata}) - {ttl}', fontsize=9)\n"
+             "                axs[row_i, col_i].tick_params(labelsize=7)\n"
+             "        fig.suptitle(f'point_id={int(r.point_id)} | UTM=({r.x:.1f}, {r.y:.1f}) | label_2016={r.label_2016}, label_2026={r.label_2026}', fontsize=10)\n"
+             "        plt.tight_layout(); plt.show()\n\n"
+             "show_point_zoom(list(range(START_ID, START_ID + BATCH_SIZE)))"),
+    ("md", "## 3. Alternatif Simpan 1 Keputusan dari Python & Backup ke Google Drive\n"
+           "Gunakan hanya setelah Anda menginspeksi citra secara visual (bukan otomatis)."),
+    ("code", "# Contoh (uncomment setelah inspeksi visual):\n"
+             "# VA.record_human_decision(point_id=1, year=2016, decision='WATER', reviewer='Muhammad Ridho', confidence='tinggi')\n"
+             "val = CL.validate_labels(pd.read_csv(CL.LABELS_CSV))\n"
+             "print(json.dumps(val, indent=2, default=float))\n\n"
+             "if IN_COLAB and USE_GOOGLE_DRIVE:\n"
+             "    from src import colab_setup\n"
+             "    print('Backup Drive:', colab_setup.sync_to_drive(C.ROOT, subdirs=('dataset/labels',)))"),
 ])
 
 nb3 = nb([
- ("md", "# 03 - Random Forest Daratan/Perairan (Anggota 3)\nRF **hanya** mengklasifikasikan daratan (0) / perairan (1); bukan detektor abrasi.\n\n"
-        "Label referensi: `dataset/labels/reference_points.csv`, diisi tim lewat interpretasi visual (panduan: `documentation/labeling_guide.md`, alat bantu zoom: `notebooks/02b_labeling_interaktif.ipynb`)."),
- ("code", SETUP),
- ("code", "from src import classification as CL\nlab = pd.read_csv(CL.LABELS_CSV)\nval = CL.validate_labels(lab)\nprint(json.dumps(val, indent=2, default=float))"),
- ("md", "## Training & evaluasi\nSplit spasial (blok 1 km, GroupShuffleSplit) agar titik berdekatan tidak bocor antara train & test. "
-        "Metrik dihitung **hanya** pada data uji, dibandingkan pada titik uji yang sama terhadap `MNDWI > 0`, `NDWI > 0`, dan ambang Otsu. Jika label belum lengkap, status = BLOCKED (tidak ada metrik yang dikarang)."),
- ("code", "res = CL.train_and_evaluate()\nprint(json.dumps({k: v for k, v in res.items() if k != 'classification_report'}, indent=2, default=float))"),
- ("code", "if res['status'] == 'DONE':\n    display(Image(str(C.METRICS_DIR / 'rf_confusion_matrix.png')))\n    comp = {'RF': res['metrics_rf_test'], 'MNDWI>0': res['metrics_mndwi0_test'], 'NDWI>0': res['metrics_ndwi0_test']}\n    if res.get('metrics_mndwi_otsu_test'): comp['MNDWI_Otsu'] = res['metrics_mndwi_otsu_test']\n    if res.get('metrics_ndwi_otsu_test'): comp['NDWI_Otsu'] = res['metrics_ndwi_otsu_test']\n    display(pd.DataFrame(comp))\nelse:\n    print('BLOCKED - isi label lalu jalankan ulang notebook ini.')"),
+    ("md", "# 03 - Random Forest Daratan/Perairan (Anggota 3: Muhammad Ridho)\n"
+           "**Peran Anggota 3:**\n"
+           "1. **Audit dataset label** (200 titik kandidat, stack 8 fitur, 85 blok spasial 1 km)\n"
+           "2. **Pelabelan visual Land/Water** (2016 & 2026 di `dataset/labels/reference_points.csv`)\n"
+           "3. **Training Random Forest** (split spasial / holdout plan bebas leakage)\n"
+           "4. **Evaluasi & perbandingan** (confusion matrix, accuracy, precision, recall, F1-score vs `MNDWI > 0` & `Otsu`)\n\n"
+           "**Batas metodologi:** Random Forest **hanya** mengklasifikasikan daratan (`0`) vs perairan (`1`); model bukan detektor abrasi langsung."),
+    ("code", SETUP),
+    ("md", "## Bagian 1 — Audit Dataset Label & Feature Stack (`src.member3_audit`)"),
+    ("code", "from src import classification as CL, member3_audit as M3A\n"
+             "audit = M3A.audit()\n"
+             "print('Status audit fitur Anggota 3:', audit['status'])\n"
+             "print('Fitur:', audit['feature_order'])\n"
+             "print('Piksel valid 8-kanal:', audit['feature_stack_valid_pixels'])\n"
+             "plan = CL.load_holdout_plan(CL.DEFAULT_HOLDOUT_PLAN)\n"
+             "print('Holdout plan:', plan.split_role.value_counts().to_dict(), '| Blok TEST:', plan.loc[plan.split_role == 'TEST', 'block_1km'].nunique())"),
+    ("md", "## Bagian 2 — Pemeriksaan Kecukupan Label Manusia (`reference_points.csv`)\n"
+           "Jika status `BLOCKED`, lengkapi label visual terlebih dahulu melalui `notebooks/02b_labeling_interaktif.ipynb` atau `python -m src.verification_app`."),
+    ("code", "lab = pd.read_csv(CL.LABELS_CSV)\n"
+             "val = CL.validate_labels(lab)\n"
+             "print(json.dumps(val, indent=2, default=float))"),
+    ("md", "## Bagian 3 — Training Random Forest Final (Holdout Spasial 1 km)\n"
+           "Memakai `CL.DEFAULT_HOLDOUT_PLAN` (`verification_plan.csv`) agar 25 blok uji (106 baris) terpisah spasial dari data latih."),
+    ("code", "res = CL.train_and_evaluate(holdout_plan=CL.DEFAULT_HOLDOUT_PLAN)\n"
+             "print(json.dumps({k: v for k, v in res.items() if k != 'classification_report'}, indent=2, default=float))"),
+    ("md", "## Bagian 4 — Evaluasi Confusion Matrix, Feature Importance & Perbandingan dengan MNDWI serta Otsu\n"
+           "Jika training final berstatus `DONE`, tampilkan seluruh metrik, peta prediksi, dan tabel perbandingan metode."),
+    ("code", "if res['status'] == 'DONE':\n"
+             "    display(Image(str(C.METRICS_DIR / 'rf_confusion_matrix.png')))\n"
+             "    display(Image(str(C.METRICS_DIR / 'rf_feature_importance.png')))\n"
+             "    display(Image(str(C.FIGURES_DIR / '10_rf_prediction_comparison.png')))\n"
+             "    display(pd.read_csv(C.METRICS_DIR / 'rf_method_comparison.csv'))\n"
+             "    display(pd.read_csv(C.METRICS_DIR / 'rf_raster_comparison.csv'))\n"
+             "    if IN_COLAB and USE_GOOGLE_DRIVE:\n"
+             "        from src import colab_setup\n"
+             "        colab_setup.sync_to_drive(C.ROOT, subdirs=('dataset/labels', 'outputs'))\n"
+             "else:\n"
+             "    print('BLOCKED — lengkapi label manusia terlebih dahulu di 02b_labeling_interaktif.ipynb atau verification_app.')"),
+    ("md", "## Lampiran Eksploratif (PROVISIONAL — Bukan Hasil Penelitian Final)\n"
+           "Bagian di bawah hanya menampilkan hasil eksperimen eksploratif berbasis rekomendasi AI (`AI_PROVISIONAL`) untuk audit teknis pipeline dan verifikasi QA."),
+    ("code", "from src import exploratory_rf as ER\n"
+             "exp_dir = C.METRICS_DIR / 'EXPLORATORY_PROVISIONAL'\n"
+             "summary_path = exp_dir / 'summary.json'\n"
+             "if summary_path.exists():\n"
+             "    summary = json.loads(summary_path.read_text(encoding='utf-8'))\n"
+             "    p = summary['primary_experiment']\n"
+             "    print('Status:', p['status'], '| not_final:', p['not_final'])\n"
+             "    print('Sampel:', p['n_samples'], '| train/test:', p['n_train'], '/', p['n_test'])\n"
+             "    display(pd.read_csv(exp_dir / 'method_comparison_test.csv').query(\"scope == 'all'\")[['method', 'n', 'accuracy', 'balanced_accuracy', 'f1_macro', 'mcc']])\n"
+             "qa = ER.validate_outputs()\n"
+             "print('QA eksploratif:', qa['status'], f\"{qa['n_pass']}/{qa['n_checks']} pass\")"),
 ])
 
-for name, n in [("01_acquisition_preprocessing", nb1), ("02_segmentation_shoreline", nb2), ("02b_labeling_interaktif", nb2b), ("03_random_forest_training", nb3)]:
+for name, n in [
+    ("01_acquisition_preprocessing", nb1),
+    ("02_segmentation_shoreline", nb2),
+    ("02b_labeling_interaktif", nb2b),
+    ("03_random_forest_training", nb3),
+]:
     nbf.write(n, ROOT / "notebooks" / f"{name}.ipynb")
     print("ditulis", name)

@@ -120,3 +120,30 @@ Lingkungan sama (Windows 11, Python 3.12.6). Tidak ada commit/push/merge/reset.
 2. **Target minimum 246, bukan 240.** 25 blok uji terpilih berisi 106 baris (53 titik × 2 tahun) + 140 latih. Disarankan tetap 400 baris karena hanya ada 70 baris AI-Land.
 3. **Blind review.** AI tidak dikirim ke UI sebelum keputusan pertama; setelah itu AI tampil sebagai pembanding dan koreksi tetap masuk riwayat.
 4. **Langkah berikutnya:** jalankan `python -m src.verification_app`, isi minimal 246 baris (disarankan 400), lalu `python -m src.classification validate` dan `train --holdout-plan dataset/labels/verification_plan.csv`.
+
+## 2026-12-04 — Sesi Tahap 6 (Sentinel-2 dataset & preprocessing, commit `94aa3fb`)
+
+| # | Tahap | Pemilik | Status | Perintah | Output | Catatan |
+|---|---|---|---|---|---|---|
+| 1 | Akuisisi & preprocessing Sentinel-2 | A2 | DONE | `python -m src.sentinel2_acquisition`, `src.sentinel2_preprocessing` | `dataset/sentinel2/raw/`, `outputs/sentinel2/`, `sentinel2_metadata.csv` | S2A 2016-09-01 (baseline 02.12, offset 0) & S2B 2026-09-04 (baseline 05.12, offset -1000); translasi 32749→32649 tanpa resampling |
+| 2 | Validasi & unit test Sentinel-2 | A2 | PASS | `python -m src.sentinel2_validation`, `tests/sentinel2_test.py` | `outputs/sentinel2/metrics/s2_validation_checks.csv` | 66/66 cek PASS; 6/6 unit test lulus; `smoke_test.py` lulus |
+
+## 2026-12-04 — Sesi Tahap 7 & Audit Anggota 3 (Windows 11, Python 3.14 `.venv`)
+
+| # | Tahap | Pemilik | Status | Perintah | Output | Catatan |
+|---|---|---|---|---|---|---|
+| 1 | Audit Tahap 1–6 & Anggota 3 | A3 + pipeline | PASS (dengan catatan) | `tests/smoke_test.py`, `tests/sentinel2_test.py`, `src.sentinel2_validation`, `src.member3_audit`, `src.classification validate` | `outputs/metrics/member3_feature_audit.json` | 66/66 S2 PASS; `smoke_test` PASS; `member3_audit` PASS; `reference_points.csv` baru terisi 1/200 (`point_id=152`, 2016 `LAND`) sehingga `classification train` tetap `BLOCKED` |
+| 2 | Finalisasi segmentasi Sentinel-2 | A2 / pipeline | DONE | `python -m src.sentinel2_segmentation` | `outputs/sentinel2/masks/*_{clean_water,sea}.tif`, `s2_segmentation_thresholds.csv`, `s2_07_threshold_morphology_sea.png` | `MNDWI > 0` + morfologi (`3×3`, `90 px` @ 10 m) + `sea_mask` ditetapkan sebagai metode utama S2 (kesesuaian air vs Landsat 97,48% & 98,35%); 6 mask mentah Tahap 6 tidak disentuh |
+| 3 | Kontur Sentinel-2 & deteksi tepi | A2 / pipeline | DONE | `python -m src.edge_detection` | `outputs/sentinel2/shoreline/s2_shoreline_*.geojson`, `outputs/edges/*.tif` (16 file), `edge_detection_evaluation.csv`, `shoreline_contour_comparison.csv` | Sobel, Canny, & batas morfologi aman NoData pada Landsat & Sentinel-2; median jarak kontur LS vs S2 ~15,0 m |
+| 4 | Chain Code & Fourier Descriptor | A2 / pipeline | DONE | `python -m src.contour_representations` | `outputs/contours/*_{chain_codes,fourier_descriptors}.json`, `chain_code_*.csv`, `fourier_*.csv` | Freeman 8-arah Moore-Neighbor lossless (`max_reconstruction_pixel_error = 0` di semua sensor); Fourier `N=512` (RMSE `0,000 m` pada `K=256`) |
+| 5 | Visualisasi & validasi Tahap 7 | A2 / pipeline | PASS | `python -m src.stage7`, `tests/stage7_test.py` | `outputs/figures/stage7/01..07_*.png`, `stage7_validation_checks.csv`, `stage7_summary.json` | **46/46 cek Tahap 7 PASS**; **4/4 unit test `stage7_test.py` lulus**; **73/73 file baseline SHA-256 utuh (0 berubah)** |
+| 6 | Dokumentasi Tahap 7 | A3 + pipeline | DONE | — | `stage_7_edge_contour_chain_fourier_report.md`, `progress_report_stage7.md`, pembaruan `stage_5_...md` & `execution_log.md` | Ketentuan 1–7 PCD kini berstatus `PASS`; siap lanjut ke Tahap 8 & pelabelan manusia Anggota 3 |
+
+## 2026-12-04 — Sesi Perbaikan Anggota 3, Kepatuhan PRD/AGENTS, & Integrasi Google Colab
+
+| # | Tahap | Pemilik | Status | Perintah | Output | Catatan |
+|---|---|---|---|---|---|---|
+| 1 | Perbaikan QA & test Anggota 3 | A3 | PASS | `python -m src.exploratory_rf qa`, `tests/member3_test.py`, `tests/verification_test.py` | `src/exploratory_rf.py`, `tests/verification_test.py` | QA 47/47 PASS (konsisten saat `reference_points.csv` sudah terisi 1 label manusia `point_id=152`); `verification_test` memakai salinan sementara bersih tanpa menyentuh file produksi |
+| 2 | Kelengkapan evaluasi Anggota 3 | A3 | DONE | `python tests/smoke_test.py` | `src/classification.py` | Tambah `DEFAULT_HOLDOUT_PLAN`, `rf_method_comparison.csv` (vs MNDWI>0, MNDWI Otsu, NDWI>0, NDWI Otsu), `rf_feature_importance.png`, `rf_raster_comparison.csv`, dan peta `10_rf_prediction_comparison.png`; training final tetap `BLOCKED` menunggu label manusia |
+| 3 | Integrasi Google Colab & UI proxy | semua | DONE | `python tools/build_notebooks.py`, `jupyter nbconvert --execute` | `requirements.txt`, `src/colab_setup.py`, `src/verification_app.py`, `src/verification_ui/*`, `notebooks/01..03.ipynb` | Path relatif `api/` & `static/` agar UI verifikasi bekerja di proxy Colab; `start_background_server()` & `record_human_decision()`; bootstrap Colab + opsi Google Drive di ke-4 notebook; ke-4 notebook dieksekusi penuh tanpa error |
+| 4 | Atribusi PRD §11 & sinkronisasi dok | semua | DONE | `python -m src.sentinel2_figures`, `python -m src.stage7` | `src/sentinel2_config.py`, `documentation/metadata.csv`, `documentation/methodology.md`, `README.md` | Atribusi Sentinel-2 sesuai PRD (`Contains modified Copernicus Sentinel data`); `tide_condition` di `metadata.csv` disinkronkan dengan `tidal_data_report.md`; angka `methodology.md` & `README.md` mutakhir |

@@ -1,0 +1,9 @@
+year,product,grid_px_m,n_segments,n_closed_rings,n_open_segments,total_length_m,max_segment_m,min_segment_m,s2_to_ls_samples,s2_to_ls_mean_m,s2_to_ls_median_m,s2_to_ls_p90_m,ls_to_s2_median_m,symmetric_mean_m,symmetric_median_m,symmetric_rmse_m
+2016,landsat_MNDWI_30m,30,35,27,8,73720.3,20852.6,102.4,,,,,,,,
+2016,sentinel2_MNDWI_10m_eff20m,10,80,14,66,105493.4,8584.0,61.2,10374.0,46.1,15.26,121.08,10.66,34.81,14.99,75.18
+2016,sentinel2_NDWI_10m,10,125,28,97,153998.1,12279.2,61.2,,,,,,,,
+2016,sentinel2_MNDWI_20m_native,20,74,17,57,78113.4,5180.3,68.3,,,,,,,,
+2026,landsat_MNDWI_30m,30,61,1,60,41260.8,3616.4,60.0,,,,,,,,
+2026,sentinel2_MNDWI_10m_eff20m,10,57,19,38,112877.2,22184.3,61.2,8257.0,469.71,35.0,1763.73,7.07,327.34,15.0,701.67
+2026,sentinel2_NDWI_10m,10,31,12,19,64508.3,27615.9,89.5,,,,,,,,
+2026,sentinel2_MNDWI_20m_native,20,39,15,24,82854.9,17889.6,62.4,,,,,,,,

@@ -1,0 +1,13 @@
+sensor,year,pixel_size_m,operator,parameters,edge_pixels,ref_shore_pixels,shore_to_edge_mean_m,shore_to_edge_median_m,shore_to_edge_p90_m,shore_recall_tol1px,shore_recall_tol2px,edge_precision_tol2px
+landsat,2016,30,sobel_otsu_thin,otsu_grad=0.1940,5188,2092,25.47,30.0,42.43,0.9469,0.9876,0.4678
+landsat,2016,30,canny,"sigma=1.0,low=0.08,high=0.20",9348,1975,23.31,30.0,42.43,0.9671,0.998,0.3005
+landsat,2016,30,morph_sea_boundary,4-conn sea-land interface,2092,2092,0.0,0.0,0.0,1.0,1.0,1.0
+landsat,2026,30,sobel_otsu_thin,otsu_grad=0.1789,4577,1112,24.83,30.0,42.43,0.9667,0.9991,0.2901
+landsat,2026,30,canny,"sigma=1.0,low=0.08,high=0.20",4423,709,27.38,30.0,42.43,0.9492,0.9845,0.1922
+landsat,2026,30,morph_sea_boundary,4-conn sea-land interface,1112,1112,0.0,0.0,0.0,1.0,1.0,1.0
+sentinel2,2016,10,sobel_otsu_thin,otsu_grad=0.1090,24546,9458,12.0,10.0,22.36,0.814,0.9434,0.3822
+sentinel2,2016,10,canny,"sigma=1.5,low=0.08,high=0.20",28039,6943,12.05,10.0,22.36,0.8027,0.9428,0.2665
+sentinel2,2016,10,morph_sea_boundary,4-conn sea-land interface,9458,9458,0.0,0.0,0.0,1.0,1.0,1.0
+sentinel2,2026,10,sobel_otsu_thin,otsu_grad=0.1210,24701,10335,12.07,10.0,22.36,0.787,0.9495,0.4256
+sentinel2,2026,10,canny,"sigma=1.5,low=0.08,high=0.20",30271,9829,11.88,10.0,22.36,0.7697,0.947,0.3395
+sentinel2,2026,10,morph_sea_boundary,4-conn sea-land interface,10335,10335,0.0,0.0,0.0,1.0,1.0,1.0

@@ -58,6 +58,8 @@ def test_rf_pipeline_TEST_ONLY():
     p = tmp / "labels_TEST_ONLY.csv"; lab.to_csv(p, index=False)
     res = classification.train_and_evaluate(p, out_dir=tmp, predict_rasters=False, tag="_TEST_ONLY")
     assert res["status"] == "DONE", res
+    assert (tmp / "rf_method_comparison_TEST_ONLY.csv").exists()
+    assert (tmp / "rf_feature_importance_TEST_ONLY.png").exists()
     print(f"OK RF pipeline berjalan (TEST ONLY, metrik tidak dilaporkan). n_train={res['n_train']} n_test={res['n_test']}; output di {tmp}")
 
 

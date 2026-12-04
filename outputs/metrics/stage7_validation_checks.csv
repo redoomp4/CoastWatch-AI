@@ -1,0 +1,47 @@
+scope,check,status,detail
+s2_2016,mask mentah Tahap 6 MNDWI tidak tertimpa,PASS,
+s2_2016,mask mentah Tahap 6 NDWI tidak tertimpa,PASS,
+s2_2016,mask mentah Tahap 6 MNDWI_20m tidak tertimpa,PASS,
+s2_2016,"clean_water & sea_mask kelas valid {0,1,255} dan sea subset clean_water",PASS,"sea_px=779177, water_px=791554"
+s2_2026,mask mentah Tahap 6 MNDWI tidak tertimpa,PASS,
+s2_2026,mask mentah Tahap 6 NDWI tidak tertimpa,PASS,
+s2_2026,mask mentah Tahap 6 MNDWI_20m tidak tertimpa,PASS,
+s2_2026,"clean_water & sea_mask kelas valid {0,1,255} dan sea subset clean_water",PASS,"sea_px=822603, water_px=856442"
+s2_2016,s2_shoreline GeoJSON non-kosong & EPSG:32649,PASS,"segments=80, total_len_m=105493.4"
+s2_2026,s2_shoreline GeoJSON non-kosong & EPSG:32649,PASS,"segments=57, total_len_m=112877.2"
+landsat_2016,edge sobel_bin CRS & NoData aman,PASS,edges=5188
+landsat_2016,edge canny CRS & NoData aman,PASS,edges=9348
+landsat_2016,edge morph_edge CRS & NoData aman,PASS,edges=2092
+landsat_2026,edge sobel_bin CRS & NoData aman,PASS,edges=4577
+landsat_2026,edge canny CRS & NoData aman,PASS,edges=4423
+landsat_2026,edge morph_edge CRS & NoData aman,PASS,edges=1112
+sentinel2_2016,edge sobel_bin CRS & NoData aman,PASS,edges=24546
+sentinel2_2016,edge canny CRS & NoData aman,PASS,edges=28039
+sentinel2_2016,edge morph_edge CRS & NoData aman,PASS,edges=9458
+sentinel2_2026,edge sobel_bin CRS & NoData aman,PASS,edges=24701
+sentinel2_2026,edge canny CRS & NoData aman,PASS,edges=30271
+sentinel2_2026,edge morph_edge CRS & NoData aman,PASS,edges=10335
+landsat_2016,Chain Code 8-arah & rekonstruksi lossless (err=0),PASS,"segs=35, steps=2086, len_m=70334.1"
+landsat_2026,Chain Code 8-arah & rekonstruksi lossless (err=0),PASS,"segs=48, steps=1105, len_m=36989.8"
+s2_2016,Chain Code 8-arah & rekonstruksi lossless (err=0),PASS,"segs=92, steps=9340, len_m=101825.1"
+s2_2026,Chain Code 8-arah & rekonstruksi lossless (err=0),PASS,"segs=46, steps=10242, len_m=110551.0"
+landsat_2016,Fourier closed_mainland_polygon: N=512 & rekonstruksi penuh K=256,PASS,"K10_E=0.9973, K256_rmse=0.0"
+landsat_2016,Fourier closed_island_ring: N=512 & rekonstruksi penuh K=256,PASS,"K10_E=0.9975, K256_rmse=0.0"
+landsat_2016,Fourier open_main_shoreline_retraced: N=512 & rekonstruksi penuh K=256,PASS,"K10_E=0.9936, K256_rmse=0.0"
+landsat_2026,Fourier closed_mainland_polygon: N=512 & rekonstruksi penuh K=256,PASS,"K10_E=0.9993, K256_rmse=0.0"
+landsat_2026,Fourier closed_island_ring: N=512 & rekonstruksi penuh K=256,PASS,"K10_E=0.9994, K256_rmse=0.0"
+landsat_2026,Fourier open_main_shoreline_retraced: N=512 & rekonstruksi penuh K=256,PASS,"K10_E=0.9994, K256_rmse=0.0"
+s2_2016,Fourier closed_mainland_polygon: N=512 & rekonstruksi penuh K=256,PASS,"K10_E=0.9933, K256_rmse=0.0"
+s2_2016,Fourier closed_island_ring: N=512 & rekonstruksi penuh K=256,PASS,"K10_E=0.9965, K256_rmse=0.0"
+s2_2016,Fourier open_main_shoreline_retraced: N=512 & rekonstruksi penuh K=256,PASS,"K10_E=0.9825, K256_rmse=0.0"
+s2_2026,Fourier closed_mainland_polygon: N=512 & rekonstruksi penuh K=256,PASS,"K10_E=0.9892, K256_rmse=0.0"
+s2_2026,Fourier closed_island_ring: N=512 & rekonstruksi penuh K=256,PASS,"K10_E=0.9967, K256_rmse=0.0"
+s2_2026,Fourier open_main_shoreline_retraced: N=512 & rekonstruksi penuh K=256,PASS,"K10_E=0.9860, K256_rmse=0.0"
+figures,figur s2_07_threshold_morphology_sea.png ada & tidak kosong,PASS,
+figures,figur 01_edge_detection_landsat.png ada & tidak kosong,PASS,
+figures,figur 02_edge_detection_sentinel2.png ada & tidak kosong,PASS,
+figures,figur 03_edge_vs_contour_overlay.png ada & tidak kosong,PASS,
+figures,figur 04_shoreline_contours_landsat_vs_s2.png ada & tidak kosong,PASS,
+figures,figur 05_chain_code_representation.png ada & tidak kosong,PASS,
+figures,figur 06_fourier_descriptors_reconstruction.png ada & tidak kosong,PASS,
+figures,figur 07_fourier_spectra_and_rmse.png ada & tidak kosong,PASS,

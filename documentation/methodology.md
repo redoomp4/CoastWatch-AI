@@ -2,7 +2,7 @@
 
 Analisis Perubahan Garis Pantai Akibat Abrasi di Pesisir Demak Periode 2016–2026 Menggunakan Citra Satelit Landsat dan Metode Random Forest.
 
-Semua angka di dokumen ini berasal dari eksekusi pipeline pada 2026-12-03. Angka yang belum tersedia ditandai BLOCKED.
+Semua angka di dokumen ini berasal dari eksekusi pipeline pada 2026-12-03 s.d. 2026-12-04. Angka yang belum tersedia ditandai BLOCKED.
 
 ## 1. Area studi (Anggota 1)
 - AOI: kotak 110,44–110,53 BT, 6,95–6,86 LS (sekitar 10 × 10 km, 109.958 piksel 30 m), mencakup pesisir Timbulsloko, Bedono, Surodadi (Sayung, Demak) dan perairan di depannya. **Status DRAFT.**
@@ -20,7 +20,7 @@ Semua angka di dokumen ini berasal dari eksekusi pipeline pada 2026-12-03. Angka
 - Produk: Landsat Collection 2 Level-2 Tier 1 (Surface Reflectance), diambil dari STAC Microsoft Planetary Computer `landsat-c2-l2`, yang merupakan salinan produk USGS dengan Product ID dari file MTL. Jalur GEE (`LANDSAT/LC08/C02/T1_L2`) sudah disiapkan tetapi belum dijalankan karena autentikasi belum ada.
 - Pemilihan scene (`src/gee_acquisition.select_scenes`): kandidat dengan CLOUD_COVER < 70 % diperiksa fraksi piksel bersihnya **di dalam AOI** dari QA_PIXEL. Syaratnya ≥ 90 %, diutamakan musim kemarau (Mei–Okt). Tahun 2016 memakai scene paling bersih. Tahun 2026 memakai scene dengan day-of-year terdekat (selisih 5 hari) dari scene yang bersihnya dalam 5 % dari yang terbaik. Kedua scene berasal dari sensor yang sama (Landsat 8), sehingga tidak perlu harmonisasi sensor.
 - Daftar seluruh kandidat ada di `documentation/scene_candidates.csv`.
-- **Pasang surut belum diketahui.** Kedua citra direkam sekitar 09:48 WIB. Selisih muka air laut dapat menggeser garis pantai puluhan meter pada pantai landai.
+- **Pasang surut (`documentation/tidal_data_report.md`):** Data observasi stasiun IOC Semarang (`sema`, operator BIG) tersedia untuk kedua citra Landsat (`2016-09-04`: `1,0677 m` atau `84,3%` rentang harian; `2026-08-31`: `1,6820 m` atau `92,4%` rentang harian — keduanya pada fase pasang tinggi). Namun datum absolut lintas tahun tidak terkalibrasi akibat re-instalasi stasiun pada 2022 dan penurunan muka tanah, sehingga koreksi elevasi garis pantai tidak diterapkan. Untuk Sentinel-2 (`2016-09-01` & `2026-09-04`), kondisi pasang surut juga dicatat sebagai ketidakpastian.
 
 ## 3. Preprocessing (Anggota 1, `src/preprocessing.py`)
 1. QA_PIXEL: piksel dengan bit 0 (fill), 1 (dilated cloud), 2 (cirrus), 3 (cloud), atau 4 (cloud shadow) diset NoData.
@@ -41,23 +41,23 @@ Hasil: piksel valid 99,95 % (2016) dan 97,36 % (2026). Piksel yang tidak valid d
 - "Laut" = komponen air terhubung terbesar (`sea`). Kolam atau tambak yang tersambung ke laut pada resolusi 30 m ikut terhitung sebagai laut; sebaliknya pada 2026, laguna/tambak yang terkurung di belakang tanggul laut/tol (~866 ha) terputus dari komponen laut terbuka sehingga tidak masuk mask `sea` (tetapi tetap terhitung air pada mask `water`). Karena itu, ekstraksi **garis pantai terluar** memakai mask `sea`, sedangkan **perhitungan luas perubahan daratan–perairan** memakai mask `water`.
 
 ## 5. Garis pantai dan perubahan (Anggota 2, `src/shoreline.py`, `src/measurement.py`)
-- Garis pantai = kontur iso-0,5 (marching squares) dari mask laut, dikonversi ke koordinat peta. Segmen yang menempel tepi AOI atau NoData dibuang, begitu juga garis < 300 m. Total segmen garis pantai yang terekstrak: **33 segmen (72.554,7 m)** pada 2016 dan **29 segmen (35.223,4 m)** pada 2026 (penurunan panjang total terutama karena garis pantai 2026 pada segmen tanggul laut menutup banyak lekukan tambak/pulau terfragmentasi tahun 2016).
-- Transek ala DSAS: baseline lepas pantai yang lurus (DRAFT, azimut sekitar 49°), transek tiap 100 m sepanjang 7 km ke arah darat. Posisi garis pantai pada suatu tahun = **piksel daratan pertama** yang ditemui dari laut, yaitu garis pantai terluar. NSM = jarak 2016 − jarak 2026: positif berarti maju ke laut, negatif berarti mundur ke darat. EPR = NSM / 10 tahun, dengan asumsi perubahannya linier.
-- Transek dikelompokkan berdasarkan zona hasil interpretasi visual (DRAFT). Transek yang garis pantai 2026-nya jatuh di zona tanggul laut/jalan tol dipisahkan karena perubahannya antropogenik.
+- Garis pantai = kontur iso-0,5 (marching squares) dari mask laut, dikonversi ke koordinat peta. Segmen yang menempel tepi AOI atau NoData dibuang menggunakan pemeriksaan dua piksel pengapit (`_edge_is_valid`), begitu juga garis `< 60 m` (`MIN_LINE_LENGTH_M = 60`). Total segmen garis pantai Landsat yang terekstrak: **35 segmen (73.720,3 m)** pada 2016 dan **61 segmen (41.260,8 m)** pada 2026 (fragmentasi 2026 disebabkan celah awan dan garis tanggul laut yang menutup lekukan tambak).
+- Transek ala DSAS: baseline lepas pantai yang lurus (DRAFT, azimut ~49,3°), 103 transek tiap 100 m sepanjang 7 km ke arah darat (`83` terukur pada kedua tahun, `20` `NaN` karena NoData/tanpa daratan). Posisi garis pantai pada suatu tahun = perpotongan pertama transek dengan vektor garis pantai terluar (`galat < 0,05 m`). NSM = jarak 2016 − jarak 2026: positif berarti maju ke laut, negatif berarti mundur ke darat. EPR = NSM / 10 tahun, dengan asumsi perubahannya linier.
+- Transek dikelompokkan berdasarkan zona hasil interpretasi visual (DRAFT): `58` transek `pesisir_alami` dan `45` transek `tanggul_laut_tol`. Transek zona tanggul/tol dipisahkan karena perubahannya antropogenik.
 
-**Hasil (MNDWI > 0):**
+**Hasil (MNDWI > 0, lihat `outputs/metrics/stage2_summary.json`):**
 
 | Kelompok | Transek terukur | Median NSM | Rata-rata NSM | Mundur / maju |
-|---|---|---|---|---|
-| Pesisir alami | 42 dari 60 | −15 m | −276 m | 21 / 19 |
-| Zona tanggul/tol | 43 dari 43 | +1.570 m | +1.244 m | 3 / 40 |
+|---|---:|---:|---:|---:|
+| Pesisir alami | 40 dari 58 | −14,0 m | −334,1 m | 21 / 17 (2 nol) |
+| Zona tanggul/tol | 43 dari 45 | +1.648,3 m | +1.281,2 m | 3 / 40 |
 
-Transek yang tidak terukur menyentuh NoData (awan 2026) atau tidak menemui daratan.
+Transek yang tidak terukur (`20` transek) menyentuh NoData/awan (`16`) atau tidak menemui daratan (`4`), dan ditandai eksplisit sebagai `NaN`.
 
 **Luas perubahan (overlay mask perairan MNDWI > 0, area valid 9.630 ha):**
 - Daratan 2016 → perairan 2026: **195,66 ha**
 - Perairan 2016 → daratan 2026: **369,72 ha** (sebagian besar berupa tanggul laut/jalan tol di barat daya)
-- Bersih: +174,06 ha daratan
+- Bersih: +174,06 ha daratan (`+210,51 ha` di zona tanggul/tol vs `−36,45 ha` di pesisir alami)
 
 ## 6. Interpretasi dan keterbatasan
 - **Perubahan daratan → perairan tidak otomatis berarti abrasi.** Di Sayung, penyebab lain yang mungkin adalah penurunan muka tanah (land subsidence), genangan rob, perubahan tambak, dan beda pasang surut saat perekaman. Contohnya, hilangnya "pulau" sisa daratan di sekitar (443,5 k; −764 k) membuat transek 48–55 mundur 2,7–3,8 km. Ini kehilangan daratan yang nyata, tetapi angkanya tidak bisa dibaca sebagai laju abrasi pantai yang merata.
@@ -71,7 +71,7 @@ Transek yang tidak terukur menyentuh NoData (awan 2026) atau tidak menemui darat
 ### 7.1 Label referensi
 - Kelas 0 = daratan, 1 = perairan. Fitur: SR_B2–SR_B7, NDWI, MNDWI (urutan tetap).
 - 200 titik kandidat (140 acak seragam + 60 dalam radius 300 m dari garis pantai), dipilih **tanpa** memakai hasil klasifikasi, lalu dilabeli manual per tahun.
-- `dataset/labels/reference_points.csv` masih berisi **0/200 label manusia**. Karena itu training/evaluasi final tetap **BLOCKED** dan output final tidak dibuat.
+- `dataset/labels/reference_points.csv` baru berisi **1 label manusia dari 400** observasi titik-tahun (`point_id=152`, tahun `2016`, kelas `0/LAND` oleh `Thopan`). Karena belum mencapai batas minimal `100` label (`MIN_LABELS`), training/evaluasi Random Forest final tetap **BLOCKED** dan output final belum dibuat.
 
 ### 7.2 Pelabelan berbantuan AI (provisional)
 - `src/ai_labeling.py` menghasilkan rekomendasi untuk 400 observasi (200 titik × 2 tahun) dari agregasi bukti: MNDWI/NDWI pusat & median 5×5, reflektansi NIR/SWIR1 relatif terhadap kuantil scene, NDVI, brightness, konsensus spasial 5×5, klaster spektral KMeans, dan cek kualitas piksel. Jarak ke garis pantai hanya dipakai untuk prioritas review.
@@ -106,6 +106,12 @@ Transek yang tidak terukur menyentuh NoData (awan 2026) atau tidak menemui darat
 Metrik tinggi di atas mengukur konsistensi RF terhadap rekomendasi AI, bukan akurasi terhadap kebenaran lapangan. Sampel daratan uji sangat kecil (16; 5 pada 2016), tidak ada holdout temporal, dan blok berdekatan masih dapat berkorelasi. Training final baru boleh dijalankan setelah label manusia terverifikasi tersedia. Detail lengkap: `documentation/member_3_random_forest_report.md`.
 
 - RF tidak mendeteksi abrasi. Kesimpulan perubahan garis pantai mengacu pada bagian 5.
+
+## 8. Sentinel-2 L2A, Deteksi Tepi, Chain Code, dan Fourier Descriptor (Tahap 6–7)
+
+- **Sentinel-2 L2A (`src/sentinel2_acquisition.py`, `src/sentinel2_preprocessing.py`, `src/sentinel2_segmentation.py`):** 2016-09-01 (S2A, baseline `02.12`, offset `0`) & 2026-09-04 (S2B, baseline `05.12`, offset `−1000`), translasi CRS `32749→32649` tanpa resampling, grid `10 m` (`998×998`, MNDWI efektif `20 m`). Validasi `66/66 PASS`. `MNDWI > 0` + morfologi (`3×3`, `90 px`) + `sea_mask` ditetapkan sebagai metode utama S2 (kesesuaian air vs Landsat `97,48%` & `98,35%`).
+- **Deteksi Tepi (`src/edge_detection.py`):** Sobel, Canny (`σ=1,0` Landsat; `σ=1,5` S2), dan batas morfologi 4-tetangga bebas bocoran NoData (`0` tepi palsu di batas awan). Kontur `s2_shoreline_{2016,2026}.geojson` memiliki median jarak simetris `~15,0 m` terhadap kontur Landsat.
+- **Chain Code & Fourier Descriptor (`src/contour_representations.py`):** Freeman Chain Code 8-arah Moore-Neighbor (`galat rekonstruksi = 0 piksel` di semua sensor-tahun) serta Fourier Descriptor kompleks (`N=512`, invarian translasi/skala/rotasi/titik awal, `RMSE = 0,000 m` pada `K=256`). Detail lengkap: `documentation/stage_6_sentinel2_dataset_validation_report.md` dan `documentation/stage_7_edge_contour_chain_fourier_report.md`.
 
 ## Referensi metode
 - McFeeters (1996), NDWI. Xu (2006), MNDWI. Otsu (1979).

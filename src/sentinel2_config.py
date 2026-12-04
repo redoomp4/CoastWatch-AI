@@ -21,6 +21,7 @@ S2_OUT_DIR = ROOT / "outputs" / "sentinel2"
 S2_PREPROCESSED_DIR = S2_OUT_DIR / "preprocessed"
 S2_INDICES_DIR = S2_OUT_DIR / "indices"
 S2_MASKS_DIR = S2_OUT_DIR / "masks"
+S2_SHORELINE_DIR = S2_OUT_DIR / "shoreline"
 S2_METRICS_DIR = S2_OUT_DIR / "metrics"
 S2_FIGURES_DIR = S2_OUT_DIR / "figures"
 
@@ -86,10 +87,12 @@ COAST_CLEAR_TOL = 0.005
 
 # Parameter segmentasi awal pembanding Landsat (MNDWI > 0 dan Otsu)
 MORPH_KERNEL = 3
-# Catatan: pada piksel 10 m (100 m2), 90 piksel = 0.90 ha (setara 10 piksel Landsat 30 m = 0.90 ha)
+# Catatan: pada piksel 10 m (100 m2), 90 piksel = 0.90 ha (setara 10 piksel Landsat 30 m = 0.90 ha);
+# pada piksel 20 m native (400 m2), 23 piksel = 0.92 ha.
 MIN_OBJECT_PIXELS_10M = 90
+MIN_OBJECT_PIXELS_20M = 23
 
-S2_ATTRIBUTION = "Copernicus Sentinel-2 L2A data via Microsoft Planetary Computer"
+S2_ATTRIBUTION = "Contains modified Copernicus Sentinel data 2016/2026 (via Microsoft Planetary Computer)"
 
 
 def ensure_s2_dirs() -> None:
@@ -98,6 +101,7 @@ def ensure_s2_dirs() -> None:
         S2_PREPROCESSED_DIR,
         S2_INDICES_DIR,
         S2_MASKS_DIR,
+        S2_SHORELINE_DIR,
         S2_METRICS_DIR,
         S2_FIGURES_DIR,
         DOC_DIR,

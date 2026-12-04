@@ -536,11 +536,11 @@ class VerificationStore:
         decision = self.decision_dict(point_id, year)
         other_year = [y for y in C.YEARS if y != year][0]
         images = {
-            "main_rgb": f"/api/crop?point_id={point_id}&year={year}&mode=rgb&size=main",
-            "main_falsecolor": f"/api/crop?point_id={point_id}&year={year}&mode=falsecolor&size=main",
-            "main_ndwi": f"/api/crop?point_id={point_id}&year={year}&mode=ndwi&size=main",
-            "main_mndwi": f"/api/crop?point_id={point_id}&year={year}&mode=mndwi&size=main",
-            "context_rgb": f"/api/crop?point_id={point_id}&year={year}&mode=rgb&size=context",
+            "main_rgb": f"api/crop?point_id={point_id}&year={year}&mode=rgb&size=main",
+            "main_falsecolor": f"api/crop?point_id={point_id}&year={year}&mode=falsecolor&size=main",
+            "main_ndwi": f"api/crop?point_id={point_id}&year={year}&mode=ndwi&size=main",
+            "main_mndwi": f"api/crop?point_id={point_id}&year={year}&mode=mndwi&size=main",
+            "context_rgb": f"api/crop?point_id={point_id}&year={year}&mode=rgb&size=context",
         }
         scene = self.scenes.get(year, {})
         out = {
@@ -552,7 +552,7 @@ class VerificationStore:
             "scene": scene,
             "images": images,
             "pair_year": other_year,
-            "pair_url": f"/#p={point_id}&y={other_year}",
+            "pair_url": f"#p={point_id}&y={other_year}",
             "spectral": self.spectral_values(point_id, year),
             "blind": decision is None,
             "human": decision,
@@ -1050,6 +1050,88 @@ def make_server(store: VerificationStore, host: str = "127.0.0.1", port: int = 8
     server = ThreadingHTTPServer((host, port), Handler)
     server.daemon_threads = True
     return server
+
+
+_BG_HANDLE: dict[str, Any] = {}
+
+
+def start_background_server(
+    port: int = 8765,
+    host: str = "127.0.0.1",
+    colab_iframe: bool = True,
+    height: int = 820,
+    labels_dir: Path = C.LABELS_DIR,
+    db_path: Path | None = None,
+    outputs_dir: Path = C.OUTPUTS_DIR,
+) -> dict[str, Any]:
+    """Jalankan server verifikasi di thread latar belakang (aman dipanggil berulang di Colab/Jupyter)."""
+    srv = _BG_HANDLE.get("server")
+    if srv is None:
+        store = VerificationStore(labels_dir=labels_dir, db_path=db_path, outputs_dir=outputs_dir)
+        try:
+            srv = make_server(store, host=host, port=port)
+        except OSError:
+            srv = make_server(store, host=host, port=0)
+        th = threading.Thread(target=srv.serve_forever, daemon=True)
+        th.start()
+        _BG_HANDLE["server"] = srv
+        _BG_HANDLE["store"] = store
+        _BG_HANDLE["thread"] = th
+
+    actual_port = int(srv.server_address[1])
+    info: dict[str, Any] = {"host": host, "port": actual_port, "local_url": f"http://{host}:{actual_port}"}
+    if "google.colab" in sys.modules:
+        try:
+            from google.colab import output as colab_output  # type: ignore
+
+            proxy_url = colab_output.eval_js(f"google.colab.kernel.proxyPort({actual_port})")
+            info["colab_proxy_url"] = proxy_url
+            print(f"Buka UI Verifikasi di tab baru Colab: {proxy_url}")
+            if colab_iframe:
+                colab_output.serve_kernel_port_as_iframe(actual_port, height=height)
+        except Exception as exc:  # noqa: BLE001
+            print(f"Server aktif di port {actual_port} ({exc}).")
+    else:
+        print(f"Server verifikasi aktif di {info['local_url']}")
+    return info
+
+
+def stop_background_server() -> None:
+    """Hentikan server latar belakang jika sedang berjalan."""
+    srv = _BG_HANDLE.pop("server", None)
+    store = _BG_HANDLE.pop("store", None)
+    _BG_HANDLE.pop("thread", None)
+    if srv is not None:
+        srv.shutdown()
+        srv.server_close()
+    if store is not None:
+        store.close()
+
+
+def record_human_decision(
+    point_id: int,
+    year: int,
+    decision: str,
+    reviewer: str,
+    confidence: str = "",
+    notes: str = "",
+    labels_dir: Path = C.LABELS_DIR,
+    db_path: Path | None = None,
+    outputs_dir: Path = C.OUTPUTS_DIR,
+) -> dict[str, Any]:
+    """Simpan 1 keputusan manusia langsung dari Python/Colab melalui VerificationStore yang sama."""
+    store = VerificationStore(labels_dir=labels_dir, db_path=db_path, outputs_dir=outputs_dir)
+    try:
+        return store.save_decision(
+            point_id=int(point_id),
+            year=int(year),
+            decision=decision,
+            reviewer=reviewer,
+            confidence=confidence,
+            notes=notes,
+        )
+    finally:
+        store.close()
 
 
 def main(argv=None) -> int:

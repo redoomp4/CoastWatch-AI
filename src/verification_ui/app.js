@@ -335,7 +335,7 @@
       notes: state.notes,
     };
     try {
-      const res = await fetchJSON("/api/decision", {
+      const res = await fetchJSON("api/decision", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -506,7 +506,7 @@
   async function selectSample(pointId, year) {
     if (state.dirty && !window.confirm("Ada perubahan yang belum disimpan. Tinggalkan sampel ini?")) return;
     try {
-      const data = await fetchJSON(`/api/sample?point_id=${encodeURIComponent(pointId)}&year=${encodeURIComponent(year)}`);
+      const data = await fetchJSON(`api/sample?point_id=${encodeURIComponent(pointId)}&year=${encodeURIComponent(year)}`);
       renderSample(data);
     } catch (err) {
       showToast(`Gagal membuka sampel: ${err.message}`, "error", 6000);
@@ -523,9 +523,9 @@
 
   async function loadInitialData() {
     try {
-      const meta = await fetchJSON("/api/meta");
+      const meta = await fetchJSON("api/meta");
       applyMeta(meta);
-      const data = await fetchJSON("/api/samples");
+      const data = await fetchJSON("api/samples");
       state.samples = data.samples || [];
       renderProgress(data.progress);
       renderSampleList();

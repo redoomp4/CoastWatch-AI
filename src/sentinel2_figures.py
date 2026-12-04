@@ -49,7 +49,8 @@ def fig_rgb():
         ax.imshow(rgb_stretch(sr, lo, hi), extent=plotting_extent(s)); _km(ax)
         ax.set_title(f"Sentinel-2 L2A {y} — RGB (B4,B3,B2) 10 m\n{meta.loc[str(y), 'date_acquired']} (baseline {meta.loc[str(y), 'processing_baseline']})")
     fig.suptitle(f"Komposit warna asli (stretch bersama 2–98%: {lo:.3f}–{hi:.3f}); abu-abu = NoData/termasking")
-    fig.tight_layout(rect=(0, 0, 1, 0.95)); fig.savefig(F / "s2_01_rgb_2016_2026.png", dpi=130); plt.close(fig)
+    fig.text(0.01, 0.008, f"Sumber: {S2.S2_ATTRIBUTION}. CRS {S2.TARGET_CRS}, piksel 10 m.", fontsize=7, color="0.35")
+    fig.tight_layout(rect=(0, 0.04, 1, 0.95)); fig.savefig(F / "s2_01_rgb_2016_2026.png", dpi=130); plt.close(fig)
 
 
 def fig_indices():
@@ -62,7 +63,8 @@ def fig_indices():
             res = "10 m" if name == "NDWI" else "grid 10 m (efektif 20 m)"
             axs[i, j].set_title(f"{name} S2 {y} — {res}", fontsize=10)
     fig.colorbar(im, ax=axs, shrink=0.6, label="nilai indeks (abu-abu = NoData)")
-    fig.savefig(F / "s2_02_ndwi_mndwi.png", dpi=120); plt.close(fig)
+    fig.text(0.01, 0.008, f"Sumber: {S2.S2_ATTRIBUTION}. CRS {S2.TARGET_CRS}.", fontsize=7, color="0.35")
+    fig.savefig(F / "s2_02_ndwi_mndwi.png", dpi=120, bbox_inches="tight"); plt.close(fig)
 
 
 SCL_COLORS = {0: "#000000", 1: "#ff0000", 2: "#404040", 3: "#7a4b00", 4: "#2ca02c", 5: "#d8b365", 6: "#1f78b4",
@@ -83,8 +85,9 @@ def fig_scl():
                          interpolation="nearest", extent=plotting_extent(s)); _km(axs[1, j])
         axs[1, j].set_title(f"Mask valid {y}: hijau = valid, merah = termasking ({(v[scl != 255] == 0).mean():.2%})")
     h = [Patch(color=SCL_COLORS[k], label=f"{k} {S2.SCL_CLASS_NAMES[k]}") for k in range(12)]
-    fig.legend(handles=h, loc="lower center", ncol=4, fontsize=8)
-    fig.tight_layout(rect=(0, 0.07, 1, 1)); fig.savefig(F / "s2_03_scl_valid_mask.png", dpi=110); plt.close(fig)
+    fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 0.03), ncol=4, fontsize=8)
+    fig.text(0.01, 0.006, f"Sumber: {S2.S2_ATTRIBUTION}. CRS {S2.TARGET_CRS}.", fontsize=7, color="0.35")
+    fig.tight_layout(rect=(0, 0.10, 1, 1)); fig.savefig(F / "s2_03_scl_valid_mask.png", dpi=110); plt.close(fig)
 
 
 def fig_classification():
@@ -112,7 +115,8 @@ def fig_classification():
          Patch(color="#33a02c", label=f"air→darat ({(ch == 3).sum() * px:.0f} ha)"),
          Patch(color="#9e9e9e", label="NoData salah satu tahun")]
     axs[2].legend(handles=h, loc="lower left", fontsize=8)
-    fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(F / "s2_04_classification_2016_2026.png", dpi=120); plt.close(fig)
+    fig.text(0.01, 0.008, f"Sumber: {S2.S2_ATTRIBUTION}. CRS {S2.TARGET_CRS}.", fontsize=7, color="0.35")
+    fig.tight_layout(rect=(0, 0.04, 1, 0.97)); fig.savefig(F / "s2_04_classification_2016_2026.png", dpi=120); plt.close(fig)
 
 
 def fig_hist():
@@ -127,7 +131,8 @@ def fig_hist():
         ax.axvline(0, color="k", ls="--", label="threshold 0")
         ax.set_title(f"Histogram indeks Sentinel-2 {y}"); ax.set_xlabel("nilai indeks"); ax.legend(fontsize=8)
     axs[0].set_ylabel("densitas")
-    fig.tight_layout(); fig.savefig(F / "s2_05_histogram_threshold.png", dpi=120); plt.close(fig)
+    fig.text(0.01, 0.008, f"Sumber: {S2.S2_ATTRIBUTION}. CRS {S2.TARGET_CRS}.", fontsize=7, color="0.35")
+    fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig(F / "s2_05_histogram_threshold.png", dpi=120); plt.close(fig)
 
 
 def fig_landsat_compare():
@@ -155,8 +160,9 @@ def fig_landsat_compare():
     h = [Patch(color="#e8d9b5", label="darat (keduanya)"), Patch(color="#a6cee3", label="air (keduanya)"),
          Patch(color="#e31a1c", label="air hanya di S2"), Patch(color="#ff7f00", label="air hanya di Landsat"),
          Patch(color="#9e9e9e", label="NoData")]
-    fig.legend(handles=h, loc="lower center", ncol=5)
-    fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig(F / "s2_06_vs_landsat_mndwi.png", dpi=110); plt.close(fig)
+    fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 0.03), ncol=5)
+    fig.text(0.01, 0.006, f"Sumber: {S2.S2_ATTRIBUTION}; {C.ATTRIBUTION}. CRS {S2.TARGET_CRS}.", fontsize=7, color="0.35")
+    fig.tight_layout(rect=(0, 0.07, 1, 1)); fig.savefig(F / "s2_06_vs_landsat_mndwi.png", dpi=110); plt.close(fig)
 
 
 def run():

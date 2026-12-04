@@ -344,3 +344,35 @@ Alasan keputusan:
 **Langkah berikutnya:**
 1. Tetapkan threshold air–darat untuk Sentinel-2, lalu terapkan morfologi dan `sea_mask` hanya pada piksel yang valid di kedua tahun.
 2. Lanjutkan Tahap 7 (deteksi tepi → kontur → Chain Code → Fourier Descriptor) untuk Landsat dan Sentinel-2.
+
+---
+
+## Pembaruan Status Setelah Tahap 7 — 2026-12-04
+
+> Bagian ini **menambah**, tidak mengganti, hasil audit di atas. Rincian lengkap: `documentation/stage_7_edge_contour_chain_fourier_report.md`.
+
+### Perubahan status 8 ketentuan tugas PCD
+
+| Ketentuan | Status sebelum (Tahap 6) | **Status kini (Tahap 7)** | Bukti baru | Yang masih kurang |
+|---|---|---|---|---|
+| 1. Citra Landsat 8/9 dan Sentinel-2 | PASS (dengan catatan) | **PASS** (dengan catatan) | Tetap terverifikasi (`sentinel2_validation` 66/66 PASS; `smoke_test` PASS; 73 file baseline SHA-256 utuh) | `tide_condition` di `metadata.csv` & kalibrasi datum pasut; AOI masih `DRAFT` |
+| 2. NDWI atau MNDWI | PASS | **PASS** | Sama seperti Tahap 6 | — |
+| 3. Thresholding | PARTIAL | **PASS** | `src/sentinel2_segmentation.py`, `s2_{2016,2026}_{MNDWI,NDWI,MNDWI_20m}_{zero,valley,otsu}_{clean_water,sea}.tif`, `s2_segmentation_thresholds.csv`, `s2_threshold_evaluation.json`, `s2_07_threshold_morphology_sea.png`; `MNDWI > 0` + morfologi + `sea_mask` ditetapkan sebagai metode utama S2 (kesesuaian air vs Landsat 97,48% & 98,35%) | Evaluasi akurasi berbasis label manusia menunggu pelabelan Anggota 3 |
+| 4. Deteksi tepi | FAIL | **PASS** | `src/edge_detection.py`, `outputs/edges/{landsat,s2}_{2016,2026}_{sobel_mag,sobel_bin,canny,morph_edge}.tif` (16 raster), `outputs/metrics/edge_detection_evaluation.csv`, figur `stage7/01–03_*.png`; bebas bocor NoData (uji sintetis 0 tepi palsu) | — |
+| 5. Garis pantai sebagai kontur | PARTIAL | **PASS** | `outputs/sentinel2/shoreline/s2_shoreline_{2016,2026}.geojson` (+ sensitivitas `NDWI_10m` & `MNDWI_20m`), `outputs/metrics/shoreline_contour_comparison.csv`, figur `stage7/04_*.png`; median jarak antar-sensor ~15,0 m | Validasi posisi absolut GNSS/orthophoto (keterbatasan data lapangan) |
+| 6. Chain Code | FAIL | **PASS** | `src/contour_representations.py`, `outputs/contours/{landsat,s2}_{2016,2026}_chain_codes.json`, `outputs/metrics/chain_code_{summary,direction_histograms}.csv`, figur `stage7/05_*.png`; Freeman 8-arah Moore-Neighbor lossless (`max_reconstruction_pixel_error = 0` di semua sensor) | — |
+| 7. Fourier Descriptor | FAIL | **PASS** | `src/contour_representations.py`, `outputs/contours/{landsat,s2}_{2016,2026}_fourier_descriptors.json`, `outputs/metrics/fourier_{descriptors_summary,reconstruction_errors}.csv`, figur `stage7/06–07_*.png`; N=512, invarian translasi/skala/rotasi/titik awal, RMSE K=256 = `0,000 m` | — |
+| 8. Pengukuran jarak antargaris | PARTIAL | **PARTIAL** | Perbandingan kontur & overlap air sudah ada; Landsat 103 transek siap | Pengukuran transek `T000–T102` pada garis pantai Sentinel-2 & perbandingan NSM/EPR lintas sensor (Tahap 8) |
+
+### Pembaruan tabel progres tim
+
+| Tahap (rencana tim) | Status kini | Catatan |
+|---|---|---|
+| 1–6 | **DONE** (terverifikasi) | Seluruh pipeline & uji regresi lulus; catatan terbuka hanya pada AOI/baseline/zona `DRAFT`, datum pasut, dan label manusia |
+| 7. Deteksi tepi, Chain Code, Fourier | **DONE** | 46/46 cek validasi Tahap 7 PASS + 4/4 unit test `tests/stage7_test.py` lulus + 7 figur di `outputs/figures/stage7/` |
+| 8. Pengukuran & evaluasi | PARTIAL | Siap dilanjutkan untuk pengukuran transek Sentinel-2 vs Landsat |
+| 9–10. Validasi manusia & Random Forest | BLOCKED (siap) | Audit dataset label Anggota 3 PASS (`200` titik, `85` blok); baru `1` label manusia terisi; menunggu pelabelan via `src.verification_app` |
+
+**Langkah berikutnya:**
+1. Lanjutkan **Tahap 8**: pengukuran jarak transek Sentinel-2, perbandingan luas daratan valid-bersama, serta perbandingan NSM/EPR Landsat vs Sentinel-2.
+2. Untuk **Anggota 3 (Muhammad Ridho)**: lengkapi label manusia via `python -m src.verification_app`, lalu jalankan `python -m src.classification validate` dan `train --holdout-plan dataset/labels/verification_plan.csv`.

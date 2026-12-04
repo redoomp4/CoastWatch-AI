@@ -9,18 +9,18 @@ Tugas Besar Pengolahan Citra Digital, Kelompok 4, Informatika ITK, Gasal 2026/20
 > - Semua angka jarak transek dan luas perubahan (mis. 195,66 ha daratan→perairan, 369,72 ha perairan→daratan) **belum divalidasi**: belum ada label referensi manusia, data pasang surut, maupun pemeriksaan lapangan. Angka ini juga akan berubah jika AOI, baseline, atau zona dikoreksi. Jangan dikutip sebagai hasil final.
 > - Random Forest **final** belum dilatih karena label manusia belum ada. Eksperimen RF eksploratif dengan label AI provisional sudah dijalankan, tetapi hasilnya **bukan** metrik penelitian dan tidak boleh dikutip sebagai hasil final. Lihat `documentation/member_3_random_forest_report.md`.
 
-## Status singkat (2026-12-03)
+## Status singkat (2026-12-04)
 | Tahap | Status |
 |---|---|
-| AOI, akuisisi Landsat 8 2016 & 2026, preprocessing | DONE (AOI masih DRAFT) |
-| NDWI/MNDWI, segmentasi, garis pantai | DONE |
-| Pengukuran perubahan (transek, luas) | PARTIAL (baseline dan zona masih DRAFT) |
-| Rekomendasi label AI (200 titik × 2 tahun) | DONE — provisional; 395 `AI_PROVISIONAL` + 5 `UNCERTAIN`, 0 `HUMAN_VERIFIED` |
-| Rencana sampel verifikasi (400 baris, minimum 246) | DONE — `dataset/labels/verification_plan.csv` |
-| Aplikasi verifikasi manusia (browser lokal) | SIAP — `python -m src.verification_app`; menunggu keputusan manusia |
-| Random Forest final | **BLOCKED**: 0/200 label manusia (`documentation/verification_guide.md`) |
-| Random Forest eksploratif | DONE — `EXPLORATORY_PROVISIONAL`, bukan hasil penelitian |
-| Audit fitur, QA output, test A3 | PASS (QA 47/47; `tests/member3_test.py`) |
+| Tahap 1–4: AOI, Landsat 8, preprocessing, NDWI/MNDWI, garis pantai, transek | DONE (AOI/baseline/zona masih DRAFT) |
+| Tahap 5–6: Dataset & preprocessing Sentinel-2 L2A (2016 & 2026) | DONE (`66/66 PASS`, selisih 3–4 hari dari Landsat) |
+| Tahap 7: Segmentasi final S2, Deteksi Tepi, Kontur S2, Chain Code, Fourier | DONE (`46/46 PASS`, `tests/stage7_test.py` LULUS) |
+| Tahap 8: Pengukuran jarak transek Sentinel-2 & evaluasi lintas sensor | PARTIAL (Landsat selesai; S2 selanjutnya) |
+| Rekomendasi label AI (200 titik × 2 tahun) & Rencana Verifikasi (`400` baris) | DONE — provisional (`395 AI_PROVISIONAL + 5 UNCERTAIN`) |
+| Aplikasi verifikasi manusia (`src.verification_app`, lokal & Colab) | SIAP — terisi **1 / 400** keputusan manusia |
+| Random Forest final (Anggota 3) | **BLOCKED**: menunggu minimal 100–246 label manusia |
+| Random Forest eksploratif | DONE — `EXPLORATORY_PROVISIONAL`, QA `47/47 PASS` |
+| Google Colab & Notebook (`01`, `02`, `02b`, `03`) | DONE — dieksekusi penuh (`colab_setup.py` + `verification_app` proxy/iframe) |
 
 Rincian lengkap ada di `documentation/execution_log.md`. Metode dan hasil ada di `documentation/methodology.md`.
 
@@ -32,20 +32,28 @@ py -3.11 -m venv .venv
 .venv\Scripts\python -m src.stac_acquisition      # 1. cari, pilih, unduh scene (sekitar 3 menit)
 .venv\Scripts\python -m src.preprocessing         # 2. masking, scaling, clipping, GeoTIFF
 .venv\Scripts\python -m src.stage2                # 3. NDWI/MNDWI, segmentasi, garis pantai, perubahan
-.venv\Scripts\python -m src.classification template  # 4. template label (sekali saja; tidak menimpa label terisi)
-.venv\Scripts\python -m src.member3_audit          # 5. audit fitur/dataset A3
-.venv\Scripts\python -m src.ai_labeling build      # 6. rekomendasi label AI (provisional)
-.venv\Scripts\python -m src.ai_labeling validate   # 7. validasi skema rekomendasi AI
-.venv\Scripts\python -m src.exploratory_rf all     # 8. RF eksploratif (BUKAN final)
-.venv\Scripts\python -m src.exploratory_rf qa      # 9. QA output eksploratif
-.venv\Scripts\python -m src.verification_app       # 10. aplikasi verifikasi manusia (browser lokal)
-.venv\Scripts\python -m src.classification validate  # 11. validasi label manusia
-.venv\Scripts\python -m src.classification train --holdout-plan dataset/labels/verification_plan.csv  # 12. RF final (setelah label cukup)
-.venv\Scripts\python tests\verification_test.py    # test aplikasi verifikasi
-.venv\Scripts\python tests\smoke_test.py           # uji cepat
-.venv\Scripts\python tests\member3_test.py         # test integrasi A3
+.venv\Scripts\python -m src.sentinel2_acquisition     # 4a. dataset Sentinel-2 (opsional bila sudah ada)
+.venv\Scripts\python -m src.sentinel2_preprocessing   # 4b. preprocessing & indeks Sentinel-2
+.venv\Scripts\python -m src.stage7                    # 4c. segmentasi S2, deteksi tepi, chain code, fourier
+.venv\Scripts\python -m src.classification template   # 5. template label (sekali saja; tidak menimpa label terisi)
+.venv\Scripts\python -m src.member3_audit             # 6. audit fitur/dataset A3
+.venv\Scripts\python -m src.ai_labeling build         # 7. rekomendasi label AI (provisional)
+.venv\Scripts\python -m src.ai_labeling validate      # 8. validasi skema rekomendasi AI
+.venv\Scripts\python -m src.exploratory_rf all        # 9. RF eksploratif (BUKAN final)
+.venv\Scripts\python -m src.exploratory_rf qa         # 10. QA output eksploratif
+.venv\Scripts\python -m src.verification_app          # 11. aplikasi verifikasi manusia (browser lokal)
+.venv\Scripts\python -m src.classification validate   # 12. validasi label manusia
+.venv\Scripts\python -m src.classification train --holdout-plan dataset/labels/verification_plan.csv  # 13. RF final (setelah label cukup)
+.venv\Scripts\python tests\verification_test.py       # test aplikasi verifikasi
+.venv\Scripts\python tests\smoke_test.py              # uji cepat
+.venv\Scripts\python tests\member3_test.py            # test integrasi A3
+.venv\Scripts\python tests\sentinel2_test.py          # test Sentinel-2
+.venv\Scripts\python tests\stage7_test.py             # test Tahap 7 (edge, chain code, fourier)
 ```
-Bisa juga lewat notebook `notebooks/01…03` (jalankan dari folder `notebooks/` atau root). Jalur GEE: `documentation/gee_auth.md`. Untuk Colab/Drive, set environment variable `COASTWATCH_ROOT` ke folder proyek.
+### Menjalankan di Google Colab
+Seluruh notebook (`notebooks/01_acquisition_preprocessing.ipynb`, `02_segmentation_shoreline.ipynb`, `02b_labeling_interaktif.ipynb`, `03_random_forest_training.ipynb`) sudah dilengkapi bootstrap otomatis di sel pertama (`src/colab_setup.py`) yang memasang paket geospasial yang belum ada, meng-clone repository (atau membaca dari Google Drive bila `USE_GOOGLE_DRIVE = True`), dan menyetel `COASTWATCH_ROOT`.
+- Untuk **pelabelan Anggota 3 di Google Colab**, buka `notebooks/02b_labeling_interaktif.ipynb`, set `LAUNCH_WEB_UI = True` (otomatis memakai `proxyPort` / iframe Colab), lalu lanjutkan ke `notebooks/03_random_forest_training.ipynb` setelah label manusia mencukupi.
+- Untuk jalur GEE, lihat `documentation/gee_auth.md`.
 
 ## Verifikasi manusia (wajib sebelum RF final)
 ```bash
@@ -87,4 +95,4 @@ tools/build_notebooks.py   pembuat notebook dari src/
 - **Anggota 2**: Image Processing, Segmentation, Shoreline (`src/indices.py`, `segmentation.py`, `shoreline.py`, `measurement.py`, notebook 02)
 - **Anggota 3**: Pelabelan berbantuan AI, Random Forest & Evaluasi (`src/classification.py`, `src/ai_labeling.py`, `src/member3_audit.py`, `src/exploratory_rf.py`, notebook 03, `documentation/member_3_random_forest_report.md`)
 
-Landsat imagery courtesy of the U.S. Geological Survey.
+Landsat imagery courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data 2016/2026 (via Microsoft Planetary Computer).

@@ -1,0 +1,89 @@
+{
+  "stage": "Tahap 7 \u2014 Segmentasi Final S2, Deteksi Tepi, Kontur, Chain Code, Fourier Descriptor",
+  "s2_primary_segmentation": {
+    "index": "MNDWI",
+    "method": "zero",
+    "threshold": 0.0,
+    "morph_kernel": 3,
+    "min_object_pixels_10m": 90
+  },
+  "contour_comparison_rows": 8,
+  "edge_evaluation_rows": 12,
+  "chain_code_summary": [
+    {
+      "sensor": "landsat",
+      "year": 2016,
+      "pixel_size_m": 30.0,
+      "n_segments": 35,
+      "n_closed_segments": 27,
+      "n_open_segments": 8,
+      "total_steps": 2086,
+      "total_even_steps": 1462,
+      "total_odd_steps": 624,
+      "total_freeman_length_m": 70334.1,
+      "longest_segment_m": 20767.71,
+      "directional_entropy_bits": 2.7888,
+      "max_reconstruction_pixel_error": 0
+    },
+    {
+      "sensor": "landsat",
+      "year": 2026,
+      "pixel_size_m": 30.0,
+      "n_segments": 48,
+      "n_closed_segments": 1,
+      "n_open_segments": 47,
+      "total_steps": 1105,
+      "total_even_steps": 796,
+      "total_odd_steps": 309,
+      "total_freeman_length_m": 36989.8,
+      "longest_segment_m": 3577.65,
+      "directional_entropy_bits": 2.7702,
+      "max_reconstruction_pixel_error": 0
+    },
+    {
+      "sensor": "sentinel2",
+      "year": 2016,
+      "pixel_size_m": 10.0,
+      "n_segments": 92,
+      "n_closed_segments": 14,
+      "n_open_segments": 78,
+      "total_steps": 9340,
+      "total_even_steps": 7306,
+      "total_odd_steps": 2034,
+      "total_freeman_length_m": 101825.1,
+      "longest_segment_m": 7806.05,
+      "directional_entropy_bits": 2.7266,
+      "max_reconstruction_pixel_error": 0
+    },
+    {
+      "sensor": "sentinel2",
+      "year": 2026,
+      "pixel_size_m": 10.0,
+      "n_segments": 46,
+      "n_closed_segments": 19,
+      "n_open_segments": 27,
+      "total_steps": 10242,
+      "total_even_steps": 8279,
+      "total_odd_steps": 1963,
+      "total_freeman_length_m": 110551.0,
+      "longest_segment_m": 35672.56,
+      "directional_entropy_bits": 2.6879,
+      "max_reconstruction_pixel_error": 0
+    }
+  ],
+  "fourier_summary_rows": 12,
+  "figures": [
+    "D:/Kuliah ITK/Semester 5/PCD/CoastWatch AI/outputs/figures/stage7/01_edge_detection_landsat.png",
+    "D:/Kuliah ITK/Semester 5/PCD/CoastWatch AI/outputs/figures/stage7/02_edge_detection_sentinel2.png",
+    "D:/Kuliah ITK/Semester 5/PCD/CoastWatch AI/outputs/figures/stage7/03_edge_vs_contour_overlay.png",
+    "D:/Kuliah ITK/Semester 5/PCD/CoastWatch AI/outputs/figures/stage7/04_shoreline_contours_landsat_vs_s2.png",
+    "D:/Kuliah ITK/Semester 5/PCD/CoastWatch AI/outputs/figures/stage7/05_chain_code_representation.png",
+    "D:/Kuliah ITK/Semester 5/PCD/CoastWatch AI/outputs/figures/stage7/06_fourier_descriptors_reconstruction.png",
+    "D:/Kuliah ITK/Semester 5/PCD/CoastWatch AI/outputs/figures/stage7/07_fourier_spectra_and_rmse.png"
+  ],
+  "validation": {
+    "total_checks": 46,
+    "pass": 46,
+    "fail": 0
+  }
+}

@@ -32,6 +32,7 @@ from sklearn.model_selection import GroupShuffleSplit
 from . import config as C
 
 LABELS_CSV = C.LABELS_DIR / "reference_points.csv"
+DEFAULT_HOLDOUT_PLAN = C.LABELS_DIR / "verification_plan.csv"
 FEATURES = C.SR_BANDS + ["NDWI", "MNDWI"]
 MIN_LABELS = 100
 
@@ -435,23 +436,62 @@ def train_and_evaluate(labels_csv=LABELS_CSV, out_dir=None, predict_rasters=True
         "classification_report": classification_report(yte, pred, target_names=["Daratan", "Perairan"], output_dict=True),
     }
     (out_dir / f"rf_evaluation{tag}.json").write_text(json.dumps(res, indent=2, default=float), encoding="utf-8")
+
+    # Tabel perbandingan CSV: Random Forest vs MNDWI > 0, MNDWI Otsu, NDWI > 0, NDWI Otsu
+    comp_rows = [{"method": "Random Forest", **m}, {"method": "MNDWI > 0", **base_mndwi}, {"method": "NDWI > 0", **base_ndwi}]
+    if base_mndwi_otsu:
+        comp_rows.append({"method": "MNDWI Otsu", **base_mndwi_otsu})
+    if base_ndwi_otsu:
+        comp_rows.append({"method": "NDWI Otsu", **base_ndwi_otsu})
+    comp_df = pd.DataFrame(comp_rows)
+    comp_df.to_csv(out_dir / f"rf_method_comparison{tag}.csv", index=False)
+
+    # Confusion matrix & feature importance PNG
     fig, ax = plt.subplots(figsize=(5, 4.5))
     ConfusionMatrixDisplay(cm, display_labels=["Daratan", "Perairan"]).plot(ax=ax, cmap="Blues", colorbar=False)
     ax.set_title(f"Confusion matrix Random Forest (data uji, n={len(te)}){tag}")
     ax.set_xlabel("Prediksi"); ax.set_ylabel("Label referensi")
+    fig.text(0.01, 0.005, f"Sumber: {C.ATTRIBUTION}. CRS {C.TARGET_CRS}, piksel 30 m.", fontsize=6.5, color="0.35")
     fig.savefig(out_dir / f"rf_confusion_matrix{tag}.png", dpi=150, bbox_inches="tight"); plt.close(fig)
+
+    fi = pd.Series(rf.feature_importances_, index=FEATURES).sort_values(ascending=True)
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    fi.plot(kind="barh", ax=ax, color="#2563eb", edgecolor="black", linewidth=0.4)
+    ax.set_title(f"Feature importance Random Forest (8 fitur Landsat 8){tag}")
+    ax.set_xlabel("Mean decrease in impurity (tanpa satuan)")
+    ax.set_ylabel("Fitur")
+    ax.grid(axis="x", alpha=0.3)
+    fig.text(0.01, 0.005, f"Sumber: {C.ATTRIBUTION}. CRS {C.TARGET_CRS}, piksel 30 m.", fontsize=6.5, color="0.35")
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.savefig(out_dir / f"rf_feature_importance{tag}.png", dpi=150, bbox_inches="tight"); plt.close(fig)
+
     if predict_rasters:
         C.MODEL_DIR.mkdir(parents=True, exist_ok=True)
         joblib.dump(rf, C.MODEL_DIR / "random_forest.joblib")
-        res["raster_comparison"] = predict_and_compare(rf)
+        res["raster_comparison"] = predict_and_compare(rf, out_dir=out_dir, tag=tag)
         (out_dir / f"rf_evaluation{tag}.json").write_text(json.dumps(res, indent=2, default=float), encoding="utf-8")
     return res
 
 
-def predict_and_compare(rf) -> list[dict]:
-    """Prediksi raster per tahun dan bandingkan piksel-per-piksel dengan mask MNDWI > 0."""
+def predict_and_compare(rf, out_dir: Path | None = None, tag: str = "", fig_dir: Path | None = None) -> list[dict]:
+    """Prediksi raster per tahun dan bandingkan piksel-per-piksel dengan MNDWI > 0, MNDWI Otsu, & NDWI > 0."""
+    from matplotlib.colors import ListedColormap
+    from matplotlib.patches import Patch
+
+    out_dir = Path(out_dir or C.METRICS_DIR)
+    fig_dir = Path(fig_dir or C.FIGURES_DIR)
+    C.CLASSIFICATION_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fig_dir.mkdir(parents=True, exist_ok=True)
+
     out = []
-    for y in C.YEARS:
+    fig, axs = plt.subplots(len(C.YEARS), 4, figsize=(16, 4.3 * len(C.YEARS)))
+    if len(C.YEARS) == 1:
+        axs = np.atleast_2d(axs)
+    cmap_cls = ListedColormap(["#c9a96e", "#2b7bba"])
+    cmap_diff = ListedColormap(["#e5e7eb", "#ef4444", "#22c55e"])  # 0=sama, 1=RF air/MNDWI darat, 2=RF darat/MNDWI air
+
+    for r_i, y in enumerate(C.YEARS):
         stack, prof = feature_stack(y)
         flat = stack.reshape(stack.shape[0], -1).T
         ok = np.all(np.isfinite(flat), axis=1)
@@ -462,10 +502,60 @@ def predict_and_compare(rf) -> list[dict]:
         with rasterio.open(C.CLASSIFICATION_DIR / f"rf_landwater_{y}.tif", "w", **p) as d:
             d.write(pred, 1); d.update_tags(classes="0=daratan,1=perairan,255=NoData", model="RandomForestClassifier")
         with rasterio.open(C.MASKS_DIR / f"landsat_{y}_MNDWI_zero_water.tif") as s:
-            mn = s.read(1)
-        v = (pred != 255) & (mn != 255)
-        out.append({"year": y, "pixel_agreement_rf_vs_mndwi0": float((pred[v] == mn[v]).mean()),
-                    "rf_water_ha": float((pred == 1).sum() * 0.09), "mndwi_water_ha": float((mn == 1).sum() * 0.09)})
+            mn0 = s.read(1)
+        with rasterio.open(C.MASKS_DIR / f"landsat_{y}_MNDWI_otsu_water.tif") as s:
+            mno = s.read(1)
+        with rasterio.open(C.MASKS_DIR / f"landsat_{y}_NDWI_zero_water.tif") as s:
+            nd0 = s.read(1)
+
+        v = (pred != 255) & (mn0 != 255)
+        vo = (pred != 255) & (mno != 255)
+        vn = (pred != 255) & (nd0 != 255)
+        out.append({
+            "year": y,
+            "valid_pixels": int(v.sum()),
+            "pixel_agreement_rf_vs_mndwi0": round(float((pred[v] == mn0[v]).mean()), 4),
+            "pixel_agreement_rf_vs_mndwi_otsu": round(float((pred[vo] == mno[vo]).mean()), 4),
+            "pixel_agreement_rf_vs_ndwi0": round(float((pred[vn] == nd0[vn]).mean()), 4),
+            "rf_water_ha": round(float((pred == 1).sum() * 0.09), 2),
+            "mndwi0_water_ha": round(float((mn0 == 1).sum() * 0.09), 2),
+            "mndwi_otsu_water_ha": round(float((mno == 1).sum() * 0.09), 2),
+            "ndwi0_water_ha": round(float((nd0 == 1).sum() * 0.09), 2),
+        })
+
+        tr = prof["transform"]
+        ext = [tr.c, tr.c + tr.a * prof["width"], tr.f + tr.e * prof["height"], tr.f]
+        diff = np.full(pred.shape, np.nan, dtype=float)
+        diff[v] = 0.0
+        diff[v & (pred == 1) & (mn0 == 0)] = 1.0
+        diff[v & (pred == 0) & (mn0 == 1)] = 2.0
+        panels = [
+            (np.where(pred == 255, np.nan, pred.astype(float)), cmap_cls, 1, f"{y}: Prediksi Random Forest"),
+            (np.where(mn0 == 255, np.nan, mn0.astype(float)), cmap_cls, 1, f"{y}: MNDWI > 0"),
+            (np.where(mno == 255, np.nan, mno.astype(float)), cmap_cls, 1, f"{y}: MNDWI Otsu"),
+            (diff, cmap_diff, 2, f"{y}: Beda RF vs MNDWI > 0"),
+        ]
+        for c_i, (arr, cm, vmax, ttl) in enumerate(panels):
+            cm_use = cm.copy(); cm_use.set_bad("0.88")
+            axs[r_i, c_i].imshow(arr, cmap=cm_use, vmin=0, vmax=vmax, extent=ext, interpolation="nearest")
+            axs[r_i, c_i].set_title(ttl, fontsize=9)
+            axs[r_i, c_i].set_xlabel("Easting (m)", fontsize=7); axs[r_i, c_i].set_ylabel("Northing (m)", fontsize=7)
+            axs[r_i, c_i].ticklabel_format(style="plain"); axs[r_i, c_i].tick_params(labelsize=6.5)
+
+    pd.DataFrame(out).to_csv(out_dir / f"rf_raster_comparison{tag}.csv", index=False)
+    handles = [
+        Patch(color="#c9a96e", label="Daratan (0)"),
+        Patch(color="#2b7bba", label="Perairan (1)"),
+        Patch(color="#ef4444", label="RF Air / MNDWI Darat"),
+        Patch(color="#22c55e", label="RF Darat / MNDWI Air"),
+        Patch(color="0.88", label="NoData (255)"),
+    ]
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.045), ncol=5, fontsize=8, frameon=True)
+    fig.suptitle(f"Perbandingan Peta Klasifikasi Random Forest vs MNDWI > 0 & MNDWI Otsu{tag}", fontsize=11, fontweight="bold", y=0.98)
+    fig.text(0.01, 0.008, f"Sumber: Landsat 8 OLI C2 L2 (USGS). {C.ATTRIBUTION}. CRS {C.TARGET_CRS}, piksel 30 m.", fontsize=7, color="0.35")
+    fig.tight_layout(rect=(0, 0.09, 1, 0.94))
+    fig.savefig(fig_dir / f"10_rf_prediction_comparison{tag}.png", dpi=150, bbox_inches="tight")
+    plt.close(fig)
     return out
 
 
