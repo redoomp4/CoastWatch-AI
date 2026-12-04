@@ -1,0 +1,67 @@
+year,check,status,detail
+2016,semua raster dapat dibuka,PASS,13 file
+2016,CRS raw = EPSG:32749 (sumber),PASS,
+2016,CRS produk = EPSG:32649,PASS,"{'pre10': 'EPSG:32649', 'valid10': 'EPSG:32649', 'scl10': 'EPSG:32649', 'pre20': 'EPSG:32649', 'valid20': 'EPSG:32649', 'ndwi': 'EPSG:32649', 'mndwi': 'EPSG:32649', 'mndwi20': 'EPSG:32649', 'cls_mndwi': 'EPSG:32649', 'cls_ndwi': 'EPSG:32649', 'cls_mndwi20': 'EPSG:32649'}"
+2016,resolusi 10 m (grid 10 m),PASS,
+2016,resolusi 20 m (native),PASS,
+2016,dimensi & transform konsisten (grid 10 m),PASS,"(998, 998)"
+2016,dimensi & transform konsisten (grid 20 m),PASS,"(499, 499)"
+2016,harmonisasi CRS = translasi northing 10.000.000 m,PASS,"raw f=9241720.0, pre f=-758280.0"
+2016,reproject nearest 32749->32649 identik dengan raw (tanpa perubahan nilai),PASS,piksel beda=0
+2016,grid 20 m sejajar tepat 2:1 dengan grid 10 m,PASS,
+2016,AOI sepenuhnya di dalam extent raster,PASS,"AOI=(438128,-768258,448082,-758298) raster=(438120,-768260,448100,-758280)"
+2016,tidak ada DN 0 (NoData produk) di window,PASS,0
+2016,"tidak ada piksel SCL buruk (0,1,3,8,9,10) yang valid",PASS,0
+2016,masking awan/cirrus/bayangan aktif (piksel termasking dihitung),PASS,86208 px SCL buruk di AOI
+2016,piksel tidak valid = NaN di semua band,PASS,
+2016,piksel valid = finite di semua band,PASS,
+2016,"reflektansi valid dalam rentang fisik (-0.1, 1]",PASS,min=0.0101 max=0.9968
+2016,baseline XML = baseline STAC,PASS,02.12 vs 02.12
+2016,BOA_ADD_OFFSET XML sesuai aturan baseline,PASS,"baseline 02.12, offset XML=tidak ada"
+2016,offset diterapkan tepat sekali (B03 = (DN+offset)/Q),PASS,maks selisih=2.96e-08
+2016,NDWI hitung ulang independen konsisten,PASS,"pola NaN sama=True, maks |selisih|=1.19e-07"
+2016,"NDWI dalam rentang [-1,1]",PASS,"[-0.7434, 0.7267]"
+2016,MNDWI hitung ulang independen konsisten,PASS,"pola NaN sama=True, maks |selisih|=1.17e-07"
+2016,"MNDWI dalam rentang [-1,1]",PASS,"[-0.7860, 0.8543]"
+2016,valid mask = mask independen,PASS,selisih=0
+2016,"cls_mndwi: NoData=255 tepat di NaN, kelas {0,1} = indeks>0",PASS,
+2016,"cls_ndwi: NoData=255 tepat di NaN, kelas {0,1} = indeks>0",PASS,
+2016,"cls_mndwi20: NoData=255 tepat di NaN, kelas {0,1} = indeks>0",PASS,
+2016,MNDWI grid 10 m konsisten dengan MNDWI 20 m native (kesesuaian kelas >= 0.98),PASS,kesesuaian=0.9997
+2026,semua raster dapat dibuka,PASS,13 file
+2026,CRS raw = EPSG:32749 (sumber),PASS,
+2026,CRS produk = EPSG:32649,PASS,"{'pre10': 'EPSG:32649', 'valid10': 'EPSG:32649', 'scl10': 'EPSG:32649', 'pre20': 'EPSG:32649', 'valid20': 'EPSG:32649', 'ndwi': 'EPSG:32649', 'mndwi': 'EPSG:32649', 'mndwi20': 'EPSG:32649', 'cls_mndwi': 'EPSG:32649', 'cls_ndwi': 'EPSG:32649', 'cls_mndwi20': 'EPSG:32649'}"
+2026,resolusi 10 m (grid 10 m),PASS,
+2026,resolusi 20 m (native),PASS,
+2026,dimensi & transform konsisten (grid 10 m),PASS,"(998, 998)"
+2026,dimensi & transform konsisten (grid 20 m),PASS,"(499, 499)"
+2026,harmonisasi CRS = translasi northing 10.000.000 m,PASS,"raw f=9241720.0, pre f=-758280.0"
+2026,reproject nearest 32749->32649 identik dengan raw (tanpa perubahan nilai),PASS,piksel beda=0
+2026,grid 20 m sejajar tepat 2:1 dengan grid 10 m,PASS,
+2026,AOI sepenuhnya di dalam extent raster,PASS,"AOI=(438128,-768258,448082,-758298) raster=(438120,-768260,448100,-758280)"
+2026,tidak ada DN 0 (NoData produk) di window,PASS,0
+2026,"tidak ada piksel SCL buruk (0,1,3,8,9,10) yang valid",PASS,0
+2026,masking awan/cirrus/bayangan aktif (piksel termasking dihitung),PASS,4108 px SCL buruk di AOI
+2026,piksel tidak valid = NaN di semua band,PASS,
+2026,piksel valid = finite di semua band,PASS,
+2026,"reflektansi valid dalam rentang fisik (-0.1, 1]",PASS,min=0.0077 max=0.8441
+2026,baseline XML = baseline STAC,PASS,05.12 vs 05.12
+2026,BOA_ADD_OFFSET XML sesuai aturan baseline,PASS,"baseline 05.12, offset XML={-1000.0}"
+2026,offset diterapkan tepat sekali (B03 = (DN+offset)/Q),PASS,maks selisih=2.78e-08
+2026,bukan koreksi ganda (selisih ke versi 2x offset ~0.1),PASS,
+2026,NDWI hitung ulang independen konsisten,PASS,"pola NaN sama=True, maks |selisih|=1.10e-07"
+2026,"NDWI dalam rentang [-1,1]",PASS,"[-0.7357, 0.7020]"
+2026,MNDWI hitung ulang independen konsisten,PASS,"pola NaN sama=True, maks |selisih|=1.34e-07"
+2026,"MNDWI dalam rentang [-1,1]",PASS,"[-0.6710, 0.9032]"
+2026,valid mask = mask independen,PASS,selisih=0
+2026,"cls_mndwi: NoData=255 tepat di NaN, kelas {0,1} = indeks>0",PASS,
+2026,"cls_ndwi: NoData=255 tepat di NaN, kelas {0,1} = indeks>0",PASS,
+2026,"cls_mndwi20: NoData=255 tepat di NaN, kelas {0,1} = indeks>0",PASS,
+2026,MNDWI grid 10 m konsisten dengan MNDWI 20 m native (kesesuaian kelas >= 0.98),PASS,kesesuaian=0.9997
+all,grid 2016 dan 2026 identik (piksel-ke-piksel),PASS,
+all,visualisasi s2_01_rgb_2016_2026.png ada & tidak kosong,PASS,
+all,visualisasi s2_02_ndwi_mndwi.png ada & tidak kosong,PASS,
+all,visualisasi s2_03_scl_valid_mask.png ada & tidak kosong,PASS,
+all,visualisasi s2_04_classification_2016_2026.png ada & tidak kosong,PASS,
+all,visualisasi s2_05_histogram_threshold.png ada & tidak kosong,PASS,
+all,visualisasi s2_06_vs_landsat_mndwi.png ada & tidak kosong,PASS,

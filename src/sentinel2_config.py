@@ -79,6 +79,10 @@ SCL_CLASS_NAMES = {
 PREFERRED_MONTHS = [5, 6, 7, 8, 9, 10]
 MAX_SCENE_CLOUD = 55.0
 MIN_AOI_CLEAR_FRACTION = 0.90
+# Aturan seleksi Tahap 6: kualitas zona pantai (buffer 300 m garis pantai Landsat) + kedekatan tanggal
+MIN_COAST_CLEAR_FRACTION = 0.95
+DATE_WINDOW_DAYS = 7
+COAST_CLEAR_TOL = 0.005
 
 # Parameter segmentasi awal pembanding Landsat (MNDWI > 0 dan Otsu)
 MORPH_KERNEL = 3

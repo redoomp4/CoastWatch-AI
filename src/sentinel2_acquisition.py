@@ -159,37 +159,40 @@ def select_sentinel2_scenes(cands: pd.DataFrame, years: list[int] = S2.YEARS) ->
         if d.empty:
             raise RuntimeError(f"Tidak ada kandidat Sentinel-2 layak untuk tahun {year}.")
 
-        # Terapkan ambang kualitas tinggi (>= max - 0.05) seperti aturan seleksi proyek
-        max_clear = d.aoi_clear_fraction_scl.max()
-        high_q = d[d.aoi_clear_fraction_scl >= max_clear - 0.05].copy()
-        if high_q.empty:
-            high_q = d
-
-        # Prioritaskan kandidat dengan jarak hari terdekat ke tanggal Landsat di dalam kelompok berkualitas tinggi
-        high_q = high_q.sort_values(
-            ["days_from_landsat", "coastal_300m_clear_fraction", "aoi_clear_fraction_scl"],
-            ascending=[True, False, False],
-        )
+        # Tahap 6 (revisi aturan): objek penelitian adalah garis pantai, sehingga kualitas piksel
+        # zona pantai (buffer 300 m garis pantai Landsat) lebih menentukan daripada fraksi AOI total
+        # (yang bisa turun karena cirrus tipis di daratan jauh dari pantai). Urutan aturan:
+        #  1) AOI penuh (0 nodata), aoi_clear >= MIN_AOI_CLEAR_FRACTION, coast_clear >= MIN_COAST_CLEAR;
+        #  2) utamakan kandidat dalam jendela +-DATE_WINDOW_DAYS dari tanggal Landsat (pasang surut &
+        #     kondisi tambak paling mirip); bila kosong, pakai semua kandidat lolos;
+        #  3) di dalam jendela, ambil kandidat dengan coast_clear >= (maks - COAST_TOL),
+        #     lalu pilih yang paling dekat tanggal Landsat.
+        d = d[d.coastal_300m_clear_fraction >= S2.MIN_COAST_CLEAR_FRACTION]
+        if d.empty:
+            raise RuntimeError(f"Tidak ada kandidat dengan coast_clear >= {S2.MIN_COAST_CLEAR_FRACTION} ({year}).")
+        in_win = d[d.days_from_landsat <= S2.DATE_WINDOW_DAYS]
+        pool = in_win if not in_win.empty else d
+        best_coast = pool.coastal_300m_clear_fraction.max()
+        high_q = pool[pool.coastal_300m_clear_fraction >= best_coast - S2.COAST_CLEAR_TOL]
+        high_q = high_q.sort_values(["days_from_landsat", "coastal_300m_clear_fraction"], ascending=[True, False])
         pick = high_q.iloc[0].to_dict()
-        # Tambahkan catatan perbandingan terhadap kandidat yang dekat tanggal Landsat tapi kualitasnya lebih rendah
-        nearest_overall = d.sort_values("days_from_landsat").iloc[0]
-        note_extra = ""
-        if nearest_overall["stac_item_id"] != pick["stac_item_id"]:
-            note_extra = (
-                f"; kandidat lebih dekat Landsat ({nearest_overall['date_acquired']}, "
-                f"selisih {int(nearest_overall['days_from_landsat'])} hari) memiliki "
-                f"aoi_clear={nearest_overall['aoi_clear_fraction_scl']:.4f} "
-                f"(cirrus={int(nearest_overall['aoi_scl_cirrus_px'])} px, "
-                f"coast_clear={nearest_overall['coastal_300m_clear_fraction']:.4f}) di bawah ambang >= {max_clear - 0.05:.4f}"
-            )
+        others = ", ".join(
+            f"{r.date_acquired} (selisih {int(r.days_from_landsat)} h, coast={r.coastal_300m_clear_fraction:.4f}, "
+            f"aoi={r.aoi_clear_fraction_scl:.4f})"
+            for r in pool.itertuples() if r.stac_item_id != pick["stac_item_id"]
+        )
         pick["selection_reason"] = (
-            f"Cakupan AOI penuh (0 nodata), aoi_clear={pick['aoi_clear_fraction_scl']:.4f} "
-            f"(>= max-0.05={max_clear - 0.05:.4f}), coast_clear={pick['coastal_300m_clear_fraction']:.4f}, "
-            f"selisih {int(pick['days_from_landsat'])} hari dari Landsat {S2.LANDSAT_REF_DATES[year]}"
-            f"{note_extra}"
+            f"AOI penuh (0 nodata); dalam jendela +-{S2.DATE_WINDOW_DAYS} hari Landsat {S2.LANDSAT_REF_DATES[year]} "
+            f"(selisih {int(pick['days_from_landsat'])} hari); coast_clear={pick['coastal_300m_clear_fraction']:.4f} "
+            f"(>= maks jendela {best_coast:.4f} - {S2.COAST_CLEAR_TOL}); aoi_clear={pick['aoi_clear_fraction_scl']:.4f}"
+            + (f"; pembanding di jendela: {others}" if others else "")
         )
         chosen.append(pick)
     return pd.DataFrame(chosen)
+
+
+# band_id pada MTD_MSIL2A.xml (0-based): B01=0 ... B08=7, B8A=8, B09=9, B10=10, B11=11, B12=12
+S2_BAND_IDS = {"B02": 1, "B03": 2, "B04": 3, "B08": 7, "B11": 11}
 
 
 def parse_boa_radiometric_xml(xml_text: str) -> dict:
@@ -206,7 +209,10 @@ def parse_boa_radiometric_xml(xml_text: str) -> dict:
         "xml_processing_baseline": pb_el.text.strip() if pb_el is not None and pb_el.text else None,
         "boa_quantification_value": float(quant_el.text) if quant_el is not None and quant_el.text else 10000.0,
         "boa_add_offset_by_band_id": offsets,
+        # Baseline < 04.00 tidak memiliki elemen BOA_ADD_OFFSET -> offset 0 (bukan dikarang).
         "boa_add_offset_default": next(iter(offsets.values()), 0.0),
+        "boa_add_offset_by_band": {b: offsets.get(i, 0.0) for b, i in S2_BAND_IDS.items()},
+        "boa_add_offset_present": bool(offsets),
     }
 
 
@@ -255,8 +261,11 @@ def download_selected_scene(item: dict, year: int, token: str) -> dict:
             processing_baseline=str(item["properties"].get("s2:processing_baseline")),
             boa_quantification_value=str(rad["boa_quantification_value"]),
             boa_add_offset=str(rad["boa_add_offset_default"]),
+            boa_add_offset_present=str(rad["boa_add_offset_present"]),
             attribution=S2.S2_ATTRIBUTION,
         )
+        for i, b in enumerate(S2.BANDS_10M, start=1):
+            dst.update_tags(i, boa_add_offset=str(rad["boa_add_offset_by_band"][b]))
 
     # Unduh band 20 m (B11, SCL)
     arr20, prof20 = [], None
@@ -287,14 +296,19 @@ def download_selected_scene(item: dict, year: int, token: str) -> dict:
             processing_baseline=str(item["properties"].get("s2:processing_baseline")),
             boa_quantification_value=str(rad["boa_quantification_value"]),
             boa_add_offset=str(rad["boa_add_offset_default"]),
+            boa_add_offset_present=str(rad["boa_add_offset_present"]),
             attribution=S2.S2_ATTRIBUTION,
         )
+        dst.update_tags(1, boa_add_offset=str(rad["boa_add_offset_by_band"]["B11"]))
 
     return {
         "raw_10m_shape": f"{prof10['height']}x{prof10['width']}",
         "raw_20m_shape": f"{prof20['height']}x{prof20['width']}",
         "boa_quantification_value": rad["boa_quantification_value"],
         "boa_add_offset": rad["boa_add_offset_default"],
+        "boa_add_offset_present": rad["boa_add_offset_present"],
+        "boa_add_offset_by_band": json.dumps(rad["boa_add_offset_by_band"]),
+        "xml_processing_baseline": rad["xml_processing_baseline"],
     }
 
 
@@ -330,6 +344,9 @@ def main(candidates_only: bool = False) -> pd.DataFrame:
             "processing_baseline": r["processing_baseline"],
             "boa_quantification_value": dl_info["boa_quantification_value"],
             "boa_add_offset": dl_info["boa_add_offset"],
+            "boa_add_offset_present_in_xml": dl_info["boa_add_offset_present"],
+            "boa_add_offset_by_band": dl_info["boa_add_offset_by_band"],
+            "xml_processing_baseline": dl_info["xml_processing_baseline"],
             "cloud_cover_scene_pct": r["cloud_cover_scene_pct"],
             "aoi_clear_fraction_scl": r["aoi_clear_fraction_scl"],
             "coastal_300m_clear_fraction": r["coastal_300m_clear_fraction"],

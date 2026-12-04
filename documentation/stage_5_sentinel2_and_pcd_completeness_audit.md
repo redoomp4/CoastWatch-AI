@@ -289,3 +289,58 @@ Alasan keputusan:
 - **Pemeriksaan kode & notebook:** seluruh file `.py` di `src/`, `tests/`, `tools/` serta sel sumber `.ipynb` di `notebooks/` diperiksa secara read-only; tidak ada implementasi Sentinel-2, deteksi tepi, Chain Code, maupun Fourier Descriptor.
 - **Pemeriksaan formatter:** tidak ada formatter Markdown (`prettier`, `markdownlint`, `mdformat`) yang terpasang atau dikonfigurasi di repository; hanya `ruff` (linter Python) yang tersedia di lingkungan lokal.
 - **Kepatuhan git:** satu-satunya file baru yang ditambahkan oleh Tahap 5 adalah `documentation/stage_5_sentinel2_and_pcd_completeness_audit.md`; perubahan/file lain yang muncul pada `git status` berasal dari tahap-tahap pekerjaan sebelumnya dan tidak diubah atau dikembalikan.
+
+---
+
+## Laporan Progres — 2026-12-04 (Anggota 2, setelah sinkron dengan `origin/main` @ `24db2b4`)
+
+> **Catatan sinkronisasi:** Pekerjaan lokal sebelumnya (modul Sentinel-2, deteksi tepi, Chain Code, dan Fourier versi lokal) dibuat **sebelum** commit `24db2b4` diambil dari GitHub, sehingga tumpang tindih dengan pekerjaan tim. Atas keputusan Anggota 2, seluruh pekerjaan lokal tersebut **dibuang** (tidak pernah di-commit atau di-push). Repository kini identik dengan `origin/main` @ `24db2b4`. Laporan ini hanya mencatat status berdasarkan kode terbaru, tanpa perubahan kode.
+
+| Tahap (rencana tim) | Status | Bukti di repository terbaru | Yang masih kurang |
+|---|---|---|---|
+| 1. Audit proyek | DONE | Dokumen ini, `independent_validation_report.md`, `audit_fixes_report.md` | — |
+| 2. Pastikan lokasi penelitian | DONE | `location_audit.md`, `outputs/visualization/location_audit/01–04_*.png` | Persetujuan manusia atas AOI, baseline, dan zona (masih DRAFT) |
+| 3. Finalisasi dataset | PARTIAL | `dataset_validation_report.md`, `tidal_data_report.md`, `metadata.csv` | Datum pasang surut belum terkalibrasi; `tide_condition` belum disinkronkan |
+| 4. Finalisasi pengolahan citra (Landsat) | DONE | `image_processing_validation_report.md`, `outputs/visualization/image_processing/` | Validasi akurasi dengan label manusia |
+| 5. Dataset Sentinel-2 | PARTIAL | `src/sentinel2_acquisition.py`, `src/sentinel2_config.py` sudah ada | Data **belum diunduh**: `dataset/sentinel2/` dan `documentation/sentinel2_scene_candidates.csv` belum ada |
+| 6. Pengolahan citra Sentinel-2 | NOT RUN | — | Preprocessing (offset BOA, SCL, grid 10/20 m, CRS 32749→32649), NDWI/MNDWI, threshold |
+| 7. Deteksi tepi, Chain Code, Fourier | NOT RUN (FAIL) | Tidak ada implementasi di `src/` | Seluruh modul (lihat §6, §8, §9) |
+| 8. Pengukuran & evaluasi | PARTIAL | Transek dan luas Landsat (`measurement.py`) | Pengukuran Sentinel-2, perbandingan Landsat vs Sentinel-2 |
+| 9. Validasi manusia | PARTIAL | `src/verification_app.py`, `verification_guide.md` | Label referensi belum diisi tim |
+| 10. Random Forest (opsional) | BLOCKED | `classification.py`, `exploratory_rf.py`, `member_3_random_forest_report.md` | Label manusia |
+| 11. Laporan & presentasi | NOT RUN | — | Naskah laporan dan slide |
+| 12. Integrasi Colab | NOT RUN | Notebook 01, 02, 02b, 03 | Belum diuji di Colab |
+
+**Langkah berikutnya untuk Anggota 2** (menunggu persetujuan sebelum mengubah kode): jalankan `python -m src.sentinel2_acquisition` dari modul tim yang sudah ada, lalu lanjutkan Tahap 6 dan Tahap 7 dengan **memperluas modul tim**, bukan membuat modul paralel.
+
+---
+
+## Pembaruan Status Setelah Tahap 6 — 2026-12-04
+
+> Bagian ini **menambah**, tidak mengganti, hasil audit di atas. Rincian lengkap: `documentation/stage_6_sentinel2_dataset_validation_report.md`.
+
+### Perubahan status 8 ketentuan tugas PCD
+
+| Ketentuan | Status sebelum | **Status kini** | Bukti baru | Yang masih kurang |
+|---|---|---|---|---|
+| 1. Citra Landsat 8/9 dan Sentinel-2 | PARTIAL | **PASS** (dengan catatan) | `dataset/sentinel2/raw/{2016,2026}/` (S2A 2016-09-01 baseline 02.12; S2B 2026-09-04 baseline 05.12), `documentation/sentinel2_metadata.csv`, `documentation/sentinel2_scene_candidates.csv`, `src/sentinel2_acquisition.py`, `src/sentinel2_preprocessing.py`; validasi 66/66 PASS | `tide_condition` masih belum diketahui untuk Landsat dan Sentinel-2; baseline S2 berbeda antar-tahun |
+| 2. NDWI atau MNDWI | PARTIAL | **PASS** | `outputs/sentinel2/indices/s2_{2016,2026}_{NDWI,MNDWI,MNDWI_20m}.tif`, `s2_02_ndwi_mndwi.png`; band B03/B08/B11; B11 & SCL disamakan ke grid 10 m dengan *nearest* (resolusi efektif MNDWI 20 m); indeks dihitung ulang secara independen (selisih maks. ≤ 1,4·10⁻⁷) | — |
+| 3. Thresholding | PARTIAL | **PARTIAL** (maju) | `outputs/sentinel2/masks/*_zero_water.tif` (MNDWI > 0, tanpa morfologi), Otsu S2 = 0,236 (2016) / 0,304 (2026), `s2_05_histogram_threshold.png`; kesesuaian MNDWI > 0 dengan Landsat 97,46 % / 98,95 % | Threshold final S2 belum ditetapkan; morfologi dan `sea_mask` belum diterapkan pada S2; belum ada akurasi berbasis label manusia |
+| 4. Deteksi tepi | FAIL | FAIL | — | Belum dikerjakan (Tahap 7) |
+| 5. Garis pantai sebagai kontur | PARTIAL | PARTIAL | — | Kontur garis pantai S2 belum diekstraksi |
+| 6. Chain Code | FAIL | FAIL | — | Belum dikerjakan |
+| 7. Fourier Descriptor | FAIL | FAIL | — | Belum dikerjakan |
+| 8. Pengukuran jarak antargaris | PARTIAL | PARTIAL | — | Belum ada pengukuran transek S2 maupun perbandingan Landsat vs S2 |
+
+### Pembaruan tabel progres tim
+
+| Tahap (rencana tim) | Status kini | Catatan |
+|---|---|---|
+| 5. Dataset Sentinel-2 | **DONE** | Data diunduh (hanya window AOI, ±12 MB) dan tervalidasi |
+| 6. Pengolahan citra Sentinel-2 | **DONE** | Offset BOA (dibaca dari XML, diterapkan sekali), masking SCL, CRS 32749→32649 lewat translasi tanpa resampling, NDWI/MNDWI, klasifikasi awal; *threshold* final masih terbuka |
+| 7. Deteksi tepi, Chain Code, Fourier | NOT RUN | Tahap berikutnya |
+| 8. Pengukuran & evaluasi | PARTIAL | Perbandingan MNDWI Landsat vs S2 sudah ada (`outputs/sentinel2/metrics/s2_vs_landsat_mndwi.csv`); pengukuran jarak S2 belum |
+
+**Langkah berikutnya:**
+1. Tetapkan threshold air–darat untuk Sentinel-2, lalu terapkan morfologi dan `sea_mask` hanya pada piksel yang valid di kedua tahun.
+2. Lanjutkan Tahap 7 (deteksi tepi → kontur → Chain Code → Fourier Descriptor) untuk Landsat dan Sentinel-2.
