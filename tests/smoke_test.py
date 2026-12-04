@@ -36,6 +36,31 @@ def test_segmentation_and_area():
     idx = np.full((50, 50), -0.3, "float32"); idx[:, 25:] = 0.6; idx[0, 0] = np.nan
     w = segmentation.water_mask(idx, 0.0)
     assert w[:, 26:].all() and not w[:, :24].any()
+    # Regresi scikit-image < 0.26 (min_size/area_threshold) vs >= 0.26 (max_size)
+    arr = np.zeros((30, 30), dtype=bool)
+    arr[2:10, 2:10] = True
+    arr[5, 5:8] = False  # lubang 3 piksel
+    arr[20, 20:23] = True  # objek 3 piksel (< MIN_OBJECT_PIXELS=10)
+    out_cur = segmentation.remove_small_holes_compat(
+        segmentation.remove_small_objects_compat(arr, C.MIN_OBJECT_PIXELS), C.MIN_OBJECT_PIXELS
+    )
+    assert not out_cur[20, 20:23].any() and out_cur[5, 5:8].all()
+    orig_rso = segmentation.morphology.remove_small_objects
+    orig_rsh = segmentation.morphology.remove_small_holes
+    try:
+        def _legacy_rso(ar, min_size=64, connectivity=1):
+            return orig_rso(ar, max_size=min_size - 1, connectivity=connectivity)
+        def _legacy_rsh(ar, area_threshold=64, connectivity=1):
+            return orig_rsh(ar, max_size=area_threshold - 1, connectivity=connectivity)
+        segmentation.morphology.remove_small_objects = _legacy_rso
+        segmentation.morphology.remove_small_holes = _legacy_rsh
+        out_leg = segmentation.remove_small_holes_compat(
+            segmentation.remove_small_objects_compat(arr, C.MIN_OBJECT_PIXELS), C.MIN_OBJECT_PIXELS
+        )
+        assert np.array_equal(out_cur, out_leg)
+    finally:
+        segmentation.morphology.remove_small_objects = orig_rso
+        segmentation.morphology.remove_small_holes = orig_rsh
     s0 = segmentation.to_class_raster(w, np.isfinite(idx))
     s1 = s0.copy(); s1[:, 20:25] = 1
     summ, chg = measurement.area_change(s0, s1)

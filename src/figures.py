@@ -1,6 +1,8 @@
 """Peta dan grafik. Semua figur memiliki judul, legenda/colorbar, satuan, tahun, dan atribusi."""
 from __future__ import annotations
 
+import inspect
+
 import geopandas as gpd
 import matplotlib
 
@@ -259,7 +261,8 @@ def fig_change_summary_chart(years=C.YEARS):
     z_order = ["pesisir_alami", "tanggul_laut_tol"]
     z_labels = ["Pesisir alami\n(non-tol)", "Zona tanggul\nlaut / tol"]
     data = [tr.loc[tr.zone == z, "distance_m"].values for z in z_order]
-    bp = axs[2].boxplot(data, tick_labels=z_labels, patch_artist=True, widths=0.45)
+    _bp_kw = {"tick_labels": z_labels} if "tick_labels" in inspect.signature(axs[2].boxplot).parameters else {"labels": z_labels}
+    bp = axs[2].boxplot(data, patch_artist=True, widths=0.45, **_bp_kw)
     for patch, col in zip(bp["boxes"], ["#6baed6", "#fdae6b"]):
         patch.set_facecolor(col)
     axs[2].axhline(0, color="k", lw=0.8, ls="--")

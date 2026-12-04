@@ -47,13 +47,13 @@ def clean_water_mask(
     valid = np.isfinite(index)
     w = np.zeros(index.shape, dtype=bool)
     w[valid] = index[valid] > threshold
-    fp = morphology.footprint_rectangle((morph_kernel, morph_kernel))
+    fp = np.ones((morph_kernel, morph_kernel), dtype=bool)
     k = morph_kernel
     wp = np.pad(w, k, mode="edge")
     wp = ndimage.binary_closing(ndimage.binary_opening(wp, structure=fp), structure=fp)
     w = wp[k:-k, k:-k]
-    w = morphology.remove_small_objects(w, max_size=max(0, min_object_pixels - 1))
-    w = morphology.remove_small_holes(w, max_size=max(0, min_object_pixels - 1))
+    w = segmentation.remove_small_objects_compat(w, min_object_pixels)
+    w = segmentation.remove_small_holes_compat(w, min_object_pixels)
     return w & valid
 
 

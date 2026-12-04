@@ -63,6 +63,12 @@ def ensure_project(
         if not (root / "src").exists():
             root.parent.mkdir(parents=True, exist_ok=True)
             subprocess.check_call(["git", "clone", repo_url, str(root)])
+        elif (root / ".git").exists():
+            try:
+                subprocess.check_call(["git", "-C", str(root), "fetch", "origin", "main", "-q"])
+                subprocess.check_call(["git", "-C", str(root), "checkout", "origin/main", "--", "src", "tools", "tests", "requirements.txt"])
+            except Exception as exc:
+                print("Info sinkronisasi kode Git:", exc)
     else:
         cwd = Path.cwd()
         root = Path(target_dir) if target_dir else (cwd.parent if cwd.name == "notebooks" else cwd)

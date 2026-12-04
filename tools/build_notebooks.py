@@ -27,6 +27,14 @@ if IN_COLAB:
     if not (ROOT / 'src').exists():
         ROOT.parent.mkdir(parents=True, exist_ok=True)
         subprocess.check_call(['git', 'clone', REPO_URL, str(ROOT)])
+    elif (ROOT / '.git').exists():
+        try:
+            subprocess.check_call(['git', '-C', str(ROOT), 'fetch', 'origin', 'main', '-q'])
+            subprocess.check_call(['git', '-C', str(ROOT), 'checkout', 'origin/main', '--', 'src', 'tools', 'tests', 'requirements.txt'])
+        except Exception as _e:
+            print('Info sinkronisasi kode Git:', _e)
+    for _m in [k for k in list(sys.modules) if k == 'src' or k.startswith('src.')]:
+        sys.modules.pop(_m, None)
 else:
     ROOT = Path.cwd().parent if Path.cwd().name == 'notebooks' else Path.cwd()
 

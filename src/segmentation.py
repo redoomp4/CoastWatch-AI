@@ -7,6 +7,8 @@ resolusi 30 m akan ikut terhitung (keterbatasan yang dicatat di metodologi).
 """
 from __future__ import annotations
 
+import inspect
+
 import numpy as np
 import rasterio
 from scipy import ndimage
@@ -23,19 +25,37 @@ def otsu_threshold(index: np.ndarray) -> float:
     return float(threshold_otsu(v, nbins=256))
 
 
+def remove_small_objects_compat(ar: np.ndarray, min_pixels: int) -> np.ndarray:
+    """Hapus komponen True berukuran < min_pixels (kompatibel scikit-image <0.26 dan >=0.26)."""
+    if min_pixels <= 1:
+        return ar
+    if "max_size" in inspect.signature(morphology.remove_small_objects).parameters:
+        return morphology.remove_small_objects(ar, max_size=min_pixels - 1)
+    return morphology.remove_small_objects(ar, min_size=min_pixels)
+
+
+def remove_small_holes_compat(ar: np.ndarray, min_pixels: int) -> np.ndarray:
+    """Tutup lubang False berukuran < min_pixels (kompatibel scikit-image <0.26 dan >=0.26)."""
+    if min_pixels <= 1:
+        return ar
+    if "max_size" in inspect.signature(morphology.remove_small_holes).parameters:
+        return morphology.remove_small_holes(ar, max_size=min_pixels - 1)
+    return morphology.remove_small_holes(ar, area_threshold=min_pixels)
+
+
 def water_mask(index: np.ndarray, threshold: float, clean: bool = True) -> np.ndarray:
     valid = np.isfinite(index)
     w = np.zeros(index.shape, bool)
     w[valid] = index[valid] > threshold
     if clean:
-        fp = morphology.footprint_rectangle((C.MORPH_KERNEL, C.MORPH_KERNEL))
+        fp = np.ones((C.MORPH_KERNEL, C.MORPH_KERNEL), dtype=bool)
         k = C.MORPH_KERNEL
         # pad 'edge' agar tepi raster tidak tererosi artifisial oleh closing
         wp = np.pad(w, k, mode="edge")
         wp = ndimage.binary_closing(ndimage.binary_opening(wp, structure=fp), structure=fp)
         w = wp[k:-k, k:-k]
-        w = morphology.remove_small_objects(w, max_size=C.MIN_OBJECT_PIXELS - 1)
-        w = morphology.remove_small_holes(w, max_size=C.MIN_OBJECT_PIXELS - 1)
+        w = remove_small_objects_compat(w, C.MIN_OBJECT_PIXELS)
+        w = remove_small_holes_compat(w, C.MIN_OBJECT_PIXELS)
     return w & valid
 
 
