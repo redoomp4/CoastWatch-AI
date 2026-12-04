@@ -9,7 +9,7 @@ from pathlib import Path
 
 IN_COLAB = 'google.colab' in sys.modules
 REPO_URL = 'https://github.com/redoomp4/CoastWatch-AI.git'
-USE_GOOGLE_DRIVE = False  # Set True di Google Colab jika ingin menyimpan proyek & label di Google Drive
+USE_GOOGLE_DRIVE = True  # Otomatis mount & simpan proyek + label di Google Drive saat di Colab
 
 if IN_COLAB:
     for mod, pkg in [('rasterio', 'rasterio'), ('geopandas', 'geopandas'), ('pystac_client', 'pystac-client'),
@@ -37,7 +37,7 @@ import json, pandas as pd
 from IPython.display import Image, display
 from src import config as C
 C.ensure_dirs()
-print('IN_COLAB =', IN_COLAB, '| ROOT =', C.ROOT)"""
+print('IN_COLAB =', IN_COLAB, '| USE_GOOGLE_DRIVE =', USE_GOOGLE_DRIVE, '| ROOT =', C.ROOT)"""
 
 
 def nb(cells):
@@ -146,14 +146,14 @@ nb2b = nb([
            "Land (`0`) vs Water (`1`) pada **200 titik kandidat** untuk tahun **2016 dan 2026**.\n\n"
            "**Aturan wajib:** Jangan menampilkan mask NDWI/MNDWI saat melabeli, dan jangan pernah menyalin rekomendasi AI menjadi label manusia secara otomatis."),
     ("code", SETUP),
-    ("md", "## 1. Jalankan UI Verifikasi Interaktif (Mendukung Proxy / Iframe Google Colab & Browser Lokal)\n"
-           "Jika iframe Colab memblokir cookie browser, buka tautan `proxyPort` di tab baru, atau gunakan sel Python `record_human_decision()` di bawah."),
-    ("code", "LAUNCH_WEB_UI = False  # Ubah menjadi True saat Anda ingin membuka antarmuka pelabelan interaktif\n"
+    ("md", "## 1. Jalankan UI Verifikasi Interaktif (Otomatis Aktif di Google Colab)\n"
+           "Di Google Colab (`IN_COLAB == True`), server UI otomatis menyala saat sel dijalankan. Jika iframe memblokir cookie browser, klik tautan `proxyPort` yang tercetak untuk membukanya di tab baru."),
+    ("code", "LAUNCH_WEB_UI = IN_COLAB  # Otomatis True di Google Colab; ubah ke True di lokal jika ingin membuka dari sel ini\n"
              "from src import verification_app as VA\n"
              "if LAUNCH_WEB_UI:\n"
              "    VA.start_background_server(port=8765, colab_iframe=True, height=820)\n"
              "else:\n"
-             "    print('Set LAUNCH_WEB_UI = True untuk membuka Web UI di Colab/Lokal, atau jalankan: python -m src.verification_app')"),
+             "    print('Mode lokal: ubah LAUNCH_WEB_UI = True di atas, atau jalankan di terminal: python -m src.verification_app')"),
     ("md", "## 2. Inspeksi Zoom Citra Asli Per Titik (Landsat 30 m & Sentinel-2 10 m)\n"
            "Ubah `START_ID` dan `BATCH_SIZE` untuk memeriksa citra asli 2016 dan 2026 tanpa bocoran mask indeks air."),
     ("code", "from src import classification as CL, sentinel2_config as S2\n"
