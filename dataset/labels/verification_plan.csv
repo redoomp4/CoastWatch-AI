@@ -1,0 +1,401 @@
+priority_rank,point_id,year,strata,x,y,lon,lat,block_1km,split_role,phase,selected_minimum,recommended_class,confidence,review_priority,temporal_consistency,in_review_queue,selection_reason
+1,143,2016,pesisir,438300.0,-767820.0,110.441454,-6.946039,43799232,TRAIN,P1 - Wajib: Uncertain/perubahan mencurigakan,True,Uncertain,Uncertain,P1,partial,True,AI Uncertain; antrean P1; antrean review; target latih minimum
+2,151,2026,pesisir,447360.0,-761400.0,110.523527,-6.888055,44699238,TRAIN,P1 - Wajib: Uncertain/perubahan mencurigakan,True,Uncertain,Uncertain,P1,partial,True,AI Uncertain; antrean P1; antrean review; target latih minimum
+3,152,2016,pesisir,446610.0,-759330.0,110.516757,-6.869323,44599240,TEST,P1 - Wajib: Uncertain/perubahan mencurigakan,True,Uncertain,Uncertain,P1,partial,True,AI Uncertain; antrean P1; antrean review; holdout uji independen
+4,159,2026,pesisir,445710.0,-761370.0,110.508592,-6.887768,44499238,TEST,P1 - Wajib: Uncertain/perubahan mencurigakan,True,Uncertain,Uncertain,P1,partial,True,AI Uncertain; antrean P1; antrean review; holdout uji independen
+5,191,2016,pesisir,445410.0,-762510.0,110.505866,-6.898078,44499237,TRAIN,P1 - Wajib: Uncertain/perubahan mencurigakan,True,Uncertain,Uncertain,P1,partial,True,AI Uncertain; antrean P1; antrean review; target latih minimum
+6,71,2016,acak,443640.0,-764220.0,110.489829,-6.913529,44299235,TEST,P1 - Wajib: Uncertain/perubahan mencurigakan,True,Land,High,P2,change_suspicious,True,kelas daratan langka; antrean review; perubahan antar-tahun; holdout uji independen
+7,71,2026,acak,443640.0,-764220.0,110.489829,-6.913529,44299235,TEST,P1 - Wajib: Uncertain/perubahan mencurigakan,True,Water,High,P2,change_suspicious,True,antrean review; perubahan antar-tahun; holdout uji independen
+8,43,2016,acak,447960.0,-762870.0,110.528944,-6.901357,44699237,TEST,P2 - Tes independen,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; holdout uji independen
+9,43,2026,acak,447960.0,-762870.0,110.528944,-6.901357,44699237,TEST,P2 - Tes independen,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; holdout uji independen
+10,88,2016,acak,447960.0,-762840.0,110.528945,-6.901086,44699237,TEST,P2 - Tes independen,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; holdout uji independen
+11,88,2026,acak,447960.0,-762840.0,110.528945,-6.901086,44699237,TEST,P2 - Tes independen,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; holdout uji independen
+12,116,2026,acak,442230.0,-765870.0,110.477049,-6.92844,44199234,TEST,P2 - Tes independen,True,Land,Low,P2,change,True,kelas daratan langka; antrean review; perubahan antar-tahun; holdout uji independen
+13,144,2026,pesisir,440730.0,-766770.0,110.463462,-6.936566,43999233,TEST,P2 - Tes independen,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; holdout uji independen
+14,152,2026,pesisir,446610.0,-759330.0,110.516757,-6.869323,44599240,TEST,P2 - Tes independen,True,Land,Low,P2,partial,True,kelas daratan langka; antrean review; holdout uji independen
+15,159,2016,pesisir,445710.0,-761370.0,110.508592,-6.887768,44499238,TEST,P2 - Tes independen,True,Land,Low,P2,partial,True,kelas daratan langka; antrean review; holdout uji independen
+16,171,2016,pesisir,445560.0,-761550.0,110.507233,-6.889395,44499238,TEST,P2 - Tes independen,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; holdout uji independen
+17,171,2026,pesisir,445560.0,-761550.0,110.507233,-6.889395,44499238,TEST,P2 - Tes independen,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; holdout uji independen
+18,177,2026,pesisir,446910.0,-758940.0,110.519476,-6.865798,44599241,TEST,P2 - Tes independen,True,Land,Low,P2,change,True,kelas daratan langka; antrean review; perubahan antar-tahun; holdout uji independen
+19,144,2016,pesisir,440730.0,-766770.0,110.463462,-6.936566,43999233,TEST,P2 - Tes independen,True,Land,Medium,P3,stable,False,kelas daratan langka; holdout uji independen
+20,198,2016,pesisir,443610.0,-764160.0,110.489558,-6.912986,44299235,TEST,P2 - Tes independen,True,Land,Medium,P3,change,False,kelas daratan langka; perubahan antar-tahun; holdout uji independen
+21,50,2016,acak,447150.0,-767520.0,110.52157,-6.943413,44699232,TEST,P2 - Tes independen,True,Land,High,P4,stable,False,kelas daratan langka; holdout uji independen
+22,50,2026,acak,447150.0,-767520.0,110.52157,-6.943413,44699232,TEST,P2 - Tes independen,True,Land,High,P4,stable,False,kelas daratan langka; holdout uji independen
+23,54,2026,acak,445800.0,-761730.0,110.509404,-6.891026,44499238,TEST,P2 - Tes independen,True,Land,High,P4,change,False,kelas daratan langka; perubahan antar-tahun; holdout uji independen
+24,64,2016,acak,447900.0,-766830.0,110.528366,-6.937178,44699233,TEST,P2 - Tes independen,True,Land,High,P4,stable,False,kelas daratan langka; holdout uji independen
+25,64,2026,acak,447900.0,-766830.0,110.528366,-6.937178,44699233,TEST,P2 - Tes independen,True,Land,High,P4,stable,False,kelas daratan langka; holdout uji independen
+26,129,2016,acak,447720.0,-766830.0,110.526736,-6.937176,44699233,TEST,P2 - Tes independen,True,Land,High,P4,stable,False,kelas daratan langka; holdout uji independen
+27,129,2026,acak,447720.0,-766830.0,110.526736,-6.937176,44699233,TEST,P2 - Tes independen,True,Land,High,P4,stable,False,kelas daratan langka; holdout uji independen
+28,42,2016,acak,438150.0,-765570.0,110.44012,-6.925685,43799234,TEST,P2 - Tes independen,True,Water,Low,P2,stable,True,antrean review; holdout uji independen
+29,42,2026,acak,438150.0,-765570.0,110.44012,-6.925685,43799234,TEST,P2 - Tes independen,True,Water,Low,P2,stable,True,antrean review; holdout uji independen
+30,177,2016,pesisir,446910.0,-758940.0,110.519476,-6.865798,44599241,TEST,P2 - Tes independen,True,Water,Low,P2,change,True,antrean review; perubahan antar-tahun; holdout uji independen
+31,196,2016,pesisir,445980.0,-761070.0,110.511039,-6.885057,44499238,TEST,P2 - Tes independen,True,Water,Low,P2,stable,True,antrean review; holdout uji independen
+32,196,2026,pesisir,445980.0,-761070.0,110.511039,-6.885057,44499238,TEST,P2 - Tes independen,True,Water,Low,P2,stable,True,antrean review; holdout uji independen
+33,2,2026,acak,438210.0,-760200.0,110.44072,-6.87711,43799239,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+34,14,2026,acak,445170.0,-761850.0,110.5037,-6.892105,44499238,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+35,16,2016,acak,446220.0,-764730.0,110.513177,-6.918167,44599235,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+36,16,2026,acak,446220.0,-764730.0,110.513177,-6.918167,44599235,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+37,30,2026,acak,440280.0,-764520.0,110.459412,-6.916209,43999235,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+38,32,2026,acak,441510.0,-763740.0,110.470553,-6.909166,44099236,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+39,37,2016,acak,447600.0,-766020.0,110.525657,-6.929848,44699233,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+40,49,2016,acak,446430.0,-765780.0,110.515069,-6.927666,44599234,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+41,54,2016,acak,445800.0,-761730.0,110.509404,-6.891026,44499238,TEST,P2 - Tes independen,True,Water,Medium,P3,change,False,perubahan antar-tahun; holdout uji independen
+42,87,2016,acak,441090.0,-759180.0,110.466798,-6.867914,44099240,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+43,93,2016,acak,444360.0,-758910.0,110.496396,-6.865503,44399241,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+44,94,2026,acak,438480.0,-764580.0,110.443118,-6.916733,43799235,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+45,101,2026,acak,442530.0,-765810.0,110.479765,-6.927901,44199234,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+46,104,2026,acak,442890.0,-765060.0,110.483031,-6.92112,44199234,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+47,118,2026,acak,443280.0,-764970.0,110.486563,-6.92031,44299235,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+48,119,2016,acak,446370.0,-764880.0,110.514534,-6.919525,44599235,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+49,119,2026,acak,446370.0,-764880.0,110.514534,-6.919525,44599235,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+50,139,2016,acak,447180.0,-762600.0,110.521887,-6.898908,44699237,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+51,149,2026,pesisir,442260.0,-765510.0,110.477324,-6.925184,44199234,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+52,172,2016,pesisir,447180.0,-762270.0,110.52189,-6.895923,44699237,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+53,181,2016,pesisir,446130.0,-765990.0,110.512351,-6.929563,44599234,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+54,181,2026,pesisir,446130.0,-765990.0,110.512351,-6.929563,44599234,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+55,189,2016,pesisir,442560.0,-765360.0,110.480041,-6.92383,44199234,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+56,189,2026,pesisir,442560.0,-765360.0,110.480041,-6.92383,44199234,TEST,P2 - Tes independen,True,Water,Medium,P3,stable,False,holdout uji independen
+57,2,2016,acak,438210.0,-760200.0,110.44072,-6.87711,43799239,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+58,3,2016,acak,441900.0,-763200.0,110.474089,-6.904285,44099236,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+59,3,2026,acak,441900.0,-763200.0,110.474089,-6.904285,44099236,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+60,7,2016,acak,446580.0,-763440.0,110.516448,-6.906501,44599236,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+61,7,2026,acak,446580.0,-763440.0,110.516448,-6.906501,44599236,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+62,9,2016,acak,441810.0,-761100.0,110.473295,-6.885288,44099238,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+63,9,2026,acak,441810.0,-761100.0,110.473295,-6.885288,44099238,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+64,14,2016,acak,445170.0,-761850.0,110.5037,-6.892105,44499238,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+65,17,2016,acak,441900.0,-758370.0,110.474137,-6.860595,44099241,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+66,17,2026,acak,441900.0,-758370.0,110.474137,-6.860595,44099241,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+67,19,2016,acak,445500.0,-760230.0,110.506702,-6.877454,44499239,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+68,19,2026,acak,445500.0,-760230.0,110.506702,-6.877454,44499239,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+69,29,2016,acak,446580.0,-765360.0,110.51643,-6.923869,44599234,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+70,29,2026,acak,446580.0,-765360.0,110.51643,-6.923869,44599234,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+71,30,2016,acak,440280.0,-764520.0,110.459412,-6.916209,43999235,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+72,32,2016,acak,441510.0,-763740.0,110.470553,-6.909166,44099236,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+73,33,2016,acak,446340.0,-765810.0,110.514254,-6.927937,44599234,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+74,33,2026,acak,446340.0,-765810.0,110.514254,-6.927937,44599234,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+75,35,2016,acak,445230.0,-760980.0,110.504251,-6.884236,44499239,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+76,35,2026,acak,445230.0,-760980.0,110.504251,-6.884236,44499239,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+77,37,2026,acak,447600.0,-766020.0,110.525657,-6.929848,44699233,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+78,41,2016,acak,440070.0,-764640.0,110.457509,-6.917292,43999235,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+79,41,2026,acak,440070.0,-764640.0,110.457509,-6.917292,43999235,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+80,46,2016,acak,438780.0,-760080.0,110.445881,-6.876031,43799239,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+81,46,2026,acak,438780.0,-760080.0,110.445881,-6.876031,43799239,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+82,48,2016,acak,446430.0,-759150.0,110.51513,-6.867694,44599240,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+83,48,2026,acak,446430.0,-759150.0,110.51513,-6.867694,44599240,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+84,49,2026,acak,446430.0,-765780.0,110.515069,-6.927666,44599234,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+85,52,2016,acak,440520.0,-764850.0,110.461581,-6.919196,43999235,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+86,52,2026,acak,440520.0,-764850.0,110.461581,-6.919196,43999235,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+87,59,2016,acak,440490.0,-762210.0,110.461336,-6.895316,43999237,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+88,59,2026,acak,440490.0,-762210.0,110.461336,-6.895316,43999237,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+89,72,2016,acak,446250.0,-763740.0,110.513458,-6.909212,44599236,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+90,72,2026,acak,446250.0,-763740.0,110.513458,-6.909212,44599236,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+91,75,2016,acak,440910.0,-762690.0,110.465133,-6.899662,43999237,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+92,75,2026,acak,440910.0,-762690.0,110.465133,-6.899662,43999237,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+93,87,2026,acak,441090.0,-759180.0,110.466798,-6.867914,44099240,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+94,93,2026,acak,444360.0,-758910.0,110.496396,-6.865503,44399241,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+95,94,2016,acak,438480.0,-764580.0,110.443118,-6.916733,43799235,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+96,99,2016,acak,443760.0,-762900.0,110.490928,-6.90159,44299237,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+97,99,2026,acak,443760.0,-762900.0,110.490928,-6.90159,44299237,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+98,101,2016,acak,442530.0,-765810.0,110.479765,-6.927901,44199234,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+99,104,2016,acak,442890.0,-765060.0,110.483031,-6.92112,44199234,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+100,116,2016,acak,442230.0,-765870.0,110.477049,-6.92844,44199234,TEST,P2 - Tes independen,True,Water,High,P4,change,False,perubahan antar-tahun; holdout uji independen
+101,118,2016,acak,443280.0,-764970.0,110.486563,-6.92031,44299235,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+102,131,2016,acak,438900.0,-765180.0,110.446913,-6.922165,43799234,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+103,131,2026,acak,438900.0,-765180.0,110.446913,-6.922165,43799234,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+104,137,2016,acak,439680.0,-758730.0,110.45404,-6.863829,43899241,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+105,137,2026,acak,439680.0,-758730.0,110.45404,-6.863829,43899241,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+106,139,2026,acak,447180.0,-762600.0,110.521887,-6.898908,44699237,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+107,149,2016,pesisir,442260.0,-765510.0,110.477324,-6.925184,44199234,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+108,172,2026,pesisir,447180.0,-762270.0,110.52189,-6.895923,44699237,TEST,P2 - Tes independen,True,Water,High,P4,stable,False,holdout uji independen
+109,198,2026,pesisir,443610.0,-764160.0,110.489558,-6.912986,44299235,TEST,P2 - Tes independen,True,Water,High,P4,change,False,perubahan antar-tahun; holdout uji independen
+110,18,2026,acak,441840.0,-766590.0,110.473512,-6.934949,44099233,TRAIN,P3 - Latih minimum,True,Land,Low,P2,change,True,kelas daratan langka; antrean review; perubahan antar-tahun; target latih minimum
+111,36,2016,acak,442650.0,-767670.0,110.480833,-6.944727,44199232,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+112,36,2026,acak,442650.0,-767670.0,110.480833,-6.944727,44199232,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+113,61,2016,acak,444810.0,-762810.0,110.500432,-6.900786,44399237,TRAIN,P3 - Latih minimum,True,Land,Low,P2,change,True,kelas daratan langka; antrean review; perubahan antar-tahun; target latih minimum
+114,76,2026,acak,441540.0,-767160.0,110.47079,-6.940102,44099232,TRAIN,P3 - Latih minimum,True,Land,Low,P2,change,True,kelas daratan langka; antrean review; perubahan antar-tahun; target latih minimum
+115,110,2016,acak,445410.0,-768000.0,110.505815,-6.947738,44499232,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+116,117,2026,acak,438870.0,-767220.0,110.44662,-6.940617,43799232,TRAIN,P3 - Latih minimum,True,Land,Low,P2,change,True,kelas daratan langka; antrean review; perubahan antar-tahun; target latih minimum
+117,132,2016,acak,445050.0,-762900.0,110.502604,-6.901602,44499237,TRAIN,P3 - Latih minimum,True,Land,Low,P2,change,True,kelas daratan langka; antrean review; perubahan antar-tahun; target latih minimum
+118,140,2016,acak,447720.0,-758580.0,110.52681,-6.862549,44699241,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+119,140,2026,acak,447720.0,-758580.0,110.52681,-6.862549,44699241,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+120,143,2026,pesisir,438300.0,-767820.0,110.441454,-6.946039,43799232,TRAIN,P3 - Latih minimum,True,Land,Low,P2,partial,True,kelas daratan langka; antrean review; target latih minimum
+121,145,2026,pesisir,441150.0,-767250.0,110.467259,-6.940912,44099232,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+122,146,2026,pesisir,447030.0,-761220.0,110.520541,-6.886424,44699238,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+123,151,2016,pesisir,447360.0,-761400.0,110.523527,-6.888055,44699238,TRAIN,P3 - Latih minimum,True,Land,Low,P2,partial,True,kelas daratan langka; antrean review; target latih minimum
+124,153,2016,pesisir,444030.0,-764340.0,110.493358,-6.914618,44399235,TRAIN,P3 - Latih minimum,True,Land,Low,P2,change,True,kelas daratan langka; antrean review; perubahan antar-tahun; target latih minimum
+125,162,2016,pesisir,447060.0,-760770.0,110.520817,-6.882353,44699239,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+126,162,2026,pesisir,447060.0,-760770.0,110.520817,-6.882353,44699239,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+127,163,2026,pesisir,440130.0,-768180.0,110.458016,-6.949314,43999231,TRAIN,P3 - Latih minimum,True,Land,Low,P2,change,True,kelas daratan langka; antrean review; perubahan antar-tahun; target latih minimum
+128,166,2026,pesisir,438960.0,-767970.0,110.447427,-6.947402,43799232,TRAIN,P3 - Latih minimum,True,Land,Low,P2,change,True,kelas daratan langka; antrean review; perubahan antar-tahun; target latih minimum
+129,168,2026,pesisir,446640.0,-767190.0,110.516957,-6.940423,44599232,TRAIN,P3 - Latih minimum,True,Land,Low,P2,change,True,kelas daratan langka; antrean review; perubahan antar-tahun; target latih minimum
+130,169,2026,pesisir,446550.0,-766710.0,110.516146,-6.93608,44599233,TRAIN,P3 - Latih minimum,True,Land,Low,P2,change,True,kelas daratan langka; antrean review; perubahan antar-tahun; target latih minimum
+131,174,2016,pesisir,443730.0,-765570.0,110.49063,-6.925741,44299234,TRAIN,P3 - Latih minimum,True,Land,Low,P2,change,True,kelas daratan langka; antrean review; perubahan antar-tahun; target latih minimum
+132,183,2016,pesisir,444930.0,-763200.0,110.501515,-6.904315,44399236,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+133,183,2026,pesisir,444930.0,-763200.0,110.501515,-6.904315,44399236,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+134,192,2016,pesisir,442980.0,-767550.0,110.483822,-6.943644,44199232,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+135,192,2026,pesisir,442980.0,-767550.0,110.483822,-6.943644,44199232,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+136,200,2016,pesisir,447900.0,-759720.0,110.528429,-6.872863,44699240,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+137,200,2026,pesisir,447900.0,-759720.0,110.528429,-6.872863,44699240,TRAIN,P3 - Latih minimum,True,Land,Low,P2,stable,True,kelas daratan langka; antrean review; target latih minimum
+138,68,2016,acak,447480.0,-761490.0,110.524612,-6.88887,44699238,TRAIN,P3 - Latih minimum,True,Land,Medium,P3,stable,False,kelas daratan langka; target latih minimum
+139,68,2026,acak,447480.0,-761490.0,110.524612,-6.88887,44699238,TRAIN,P3 - Latih minimum,True,Land,Medium,P3,stable,False,kelas daratan langka; target latih minimum
+140,142,2016,pesisir,445950.0,-766320.0,110.510719,-6.932547,44499233,TRAIN,P3 - Latih minimum,True,Land,Medium,P3,stable,False,kelas daratan langka; target latih minimum
+141,142,2026,pesisir,445950.0,-766320.0,110.510719,-6.932547,44499233,TRAIN,P3 - Latih minimum,True,Land,Medium,P3,stable,False,kelas daratan langka; target latih minimum
+142,146,2016,pesisir,447030.0,-761220.0,110.520541,-6.886424,44699238,TRAIN,P3 - Latih minimum,True,Land,Medium,P3,stable,False,kelas daratan langka; target latih minimum
+143,158,2026,pesisir,438810.0,-767910.0,110.44607,-6.946858,43799232,TRAIN,P3 - Latih minimum,True,Land,Medium,P3,change,False,kelas daratan langka; perubahan antar-tahun; target latih minimum
+144,185,2016,pesisir,445110.0,-767610.0,110.503103,-6.944208,44499232,TRAIN,P3 - Latih minimum,True,Land,Medium,P3,stable,False,kelas daratan langka; target latih minimum
+145,186,2026,pesisir,438780.0,-767970.0,110.445797,-6.947401,43799232,TRAIN,P3 - Latih minimum,True,Land,Medium,P3,change,False,kelas daratan langka; perubahan antar-tahun; target latih minimum
+146,194,2016,pesisir,441090.0,-768000.0,110.466708,-6.947696,44099232,TRAIN,P3 - Latih minimum,True,Land,Medium,P3,stable,False,kelas daratan langka; target latih minimum
+147,34,2016,acak,444450.0,-767490.0,110.497129,-6.943116,44399232,TRAIN,P3 - Latih minimum,True,Land,High,P4,stable,False,kelas daratan langka; target latih minimum
+148,34,2026,acak,444450.0,-767490.0,110.497129,-6.943116,44399232,TRAIN,P3 - Latih minimum,True,Land,High,P4,stable,False,kelas daratan langka; target latih minimum
+149,110,2026,acak,445410.0,-768000.0,110.505815,-6.947738,44499232,TRAIN,P3 - Latih minimum,True,Land,High,P4,stable,False,kelas daratan langka; target latih minimum
+150,121,2016,acak,446160.0,-767250.0,110.512611,-6.940961,44599232,TRAIN,P3 - Latih minimum,True,Land,High,P4,stable,False,kelas daratan langka; target latih minimum
+151,121,2026,acak,446160.0,-767250.0,110.512611,-6.940961,44599232,TRAIN,P3 - Latih minimum,True,Land,High,P4,stable,False,kelas daratan langka; target latih minimum
+152,145,2016,pesisir,441150.0,-767250.0,110.467259,-6.940912,44099232,TRAIN,P3 - Latih minimum,True,Land,High,P4,stable,False,kelas daratan langka; target latih minimum
+153,167,2016,pesisir,443370.0,-768180.0,110.487346,-6.949347,44299231,TRAIN,P3 - Latih minimum,True,Land,High,P4,stable,False,kelas daratan langka; target latih minimum
+154,167,2026,pesisir,443370.0,-768180.0,110.487346,-6.949347,44299231,TRAIN,P3 - Latih minimum,True,Land,High,P4,stable,False,kelas daratan langka; target latih minimum
+155,185,2026,pesisir,445110.0,-767610.0,110.503103,-6.944208,44499232,TRAIN,P3 - Latih minimum,True,Land,High,P4,stable,False,kelas daratan langka; target latih minimum
+156,194,2026,pesisir,441090.0,-768000.0,110.466708,-6.947696,44099232,TRAIN,P3 - Latih minimum,True,Land,High,P4,stable,False,kelas daratan langka; target latih minimum
+157,197,2016,pesisir,444120.0,-767520.0,110.494142,-6.943384,44399232,TRAIN,P3 - Latih minimum,True,Land,High,P4,stable,False,kelas daratan langka; target latih minimum
+158,197,2026,pesisir,444120.0,-767520.0,110.494142,-6.943384,44399232,TRAIN,P3 - Latih minimum,True,Land,High,P4,stable,False,kelas daratan langka; target latih minimum
+159,10,2016,acak,444810.0,-762630.0,110.500434,-6.899157,44399237,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+160,10,2026,acak,444810.0,-762630.0,110.500434,-6.899157,44399237,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+161,61,2026,acak,444810.0,-762810.0,110.500432,-6.900786,44399237,TRAIN,P3 - Latih minimum,True,Water,Low,P2,change,True,antrean review; perubahan antar-tahun; target latih minimum
+162,69,2016,acak,447150.0,-765990.0,110.521584,-6.929573,44699234,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+163,89,2016,acak,444330.0,-763650.0,110.49608,-6.908379,44399236,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+164,117,2016,acak,438870.0,-767220.0,110.44662,-6.940617,43799232,TRAIN,P3 - Latih minimum,True,Water,Low,P2,change,True,antrean review; perubahan antar-tahun; target latih minimum
+165,132,2026,acak,445050.0,-762900.0,110.502604,-6.901602,44499237,TRAIN,P3 - Latih minimum,True,Water,Low,P2,change,True,antrean review; perubahan antar-tahun; target latih minimum
+166,153,2026,pesisir,444030.0,-764340.0,110.493358,-6.914618,44399235,TRAIN,P3 - Latih minimum,True,Water,Low,P2,change,True,antrean review; perubahan antar-tahun; target latih minimum
+167,163,2016,pesisir,440130.0,-768180.0,110.458016,-6.949314,43999231,TRAIN,P3 - Latih minimum,True,Water,Low,P2,change,True,antrean review; perubahan antar-tahun; target latih minimum
+168,164,2026,pesisir,440520.0,-767640.0,110.461552,-6.944434,43999232,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+169,165,2026,pesisir,446070.0,-761190.0,110.511852,-6.886144,44599238,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+170,168,2016,pesisir,446640.0,-767190.0,110.516957,-6.940423,44599232,TRAIN,P3 - Latih minimum,True,Water,Low,P2,change,True,antrean review; perubahan antar-tahun; target latih minimum
+171,169,2016,pesisir,446550.0,-766710.0,110.516146,-6.93608,44599233,TRAIN,P3 - Latih minimum,True,Water,Low,P2,change,True,antrean review; perubahan antar-tahun; target latih minimum
+172,170,2016,pesisir,443790.0,-767190.0,110.491158,-6.940396,44299232,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+173,173,2026,pesisir,439230.0,-767160.0,110.44988,-6.940078,43899232,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+174,174,2026,pesisir,443730.0,-765570.0,110.49063,-6.925741,44299234,TRAIN,P3 - Latih minimum,True,Water,Low,P2,change,True,antrean review; perubahan antar-tahun; target latih minimum
+175,176,2026,pesisir,438690.0,-767760.0,110.444985,-6.9455,43799232,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+176,179,2016,pesisir,447270.0,-765390.0,110.522676,-6.924146,44699234,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+177,180,2016,pesisir,446490.0,-761010.0,110.515656,-6.884519,44599238,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+178,180,2026,pesisir,446490.0,-761010.0,110.515656,-6.884519,44599238,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+179,182,2016,pesisir,446460.0,-761400.0,110.515381,-6.888047,44599238,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+180,187,2016,pesisir,442800.0,-767550.0,110.482192,-6.943643,44199232,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+181,187,2026,pesisir,442800.0,-767550.0,110.482192,-6.943643,44199232,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+182,191,2026,pesisir,445410.0,-762510.0,110.505866,-6.898078,44499237,TRAIN,P3 - Latih minimum,True,Water,Low,P2,partial,True,antrean review; target latih minimum
+183,193,2016,pesisir,446160.0,-762150.0,110.512658,-6.894828,44599237,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+184,193,2026,pesisir,446160.0,-762150.0,110.512658,-6.894828,44599237,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+185,199,2016,pesisir,445230.0,-763740.0,110.504225,-6.909202,44499236,TRAIN,P3 - Latih minimum,True,Water,Low,P2,stable,True,antrean review; target latih minimum
+186,4,2016,acak,438450.0,-766110.0,110.44283,-6.930572,43799233,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+187,15,2026,acak,445680.0,-765630.0,110.508281,-6.926303,44499234,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+188,18,2016,acak,441840.0,-766590.0,110.473512,-6.934949,44099233,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,change,False,perubahan antar-tahun; target latih minimum
+189,23,2026,acak,439170.0,-762960.0,110.44938,-6.902086,43899237,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+190,24,2026,acak,439410.0,-763860.0,110.451543,-6.91023,43899236,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+191,40,2026,acak,440550.0,-767940.0,110.46182,-6.947148,43999232,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+192,53,2026,acak,439620.0,-767340.0,110.453408,-6.941711,43899232,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+193,73,2026,acak,439200.0,-766200.0,110.449618,-6.931394,43899233,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+194,74,2026,acak,441210.0,-765900.0,110.467816,-6.928701,44099234,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+195,76,2016,acak,441540.0,-767160.0,110.47079,-6.940102,44099232,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,change,False,perubahan antar-tahun; target latih minimum
+196,86,2016,acak,438900.0,-766830.0,110.446896,-6.93709,43799233,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+197,91,2016,acak,448050.0,-766470.0,110.529727,-6.933923,44799233,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+198,91,2026,acak,448050.0,-766470.0,110.529727,-6.933923,44799233,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+199,96,2016,acak,438600.0,-758670.0,110.444266,-6.863275,43799241,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+200,102,2016,acak,443670.0,-766290.0,110.49008,-6.932254,44299233,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+201,102,2026,acak,443670.0,-766290.0,110.49008,-6.932254,44299233,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+202,112,2016,acak,444270.0,-759060.0,110.49558,-6.866859,44399240,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+203,113,2016,acak,444360.0,-766650.0,110.496322,-6.935517,44399233,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+204,125,2016,acak,438180.0,-759870.0,110.440452,-6.874125,43799240,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+205,125,2026,acak,438180.0,-759870.0,110.440452,-6.874125,43799240,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+206,136,2016,acak,442740.0,-761250.0,110.481711,-6.886655,44199238,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+207,141,2016,pesisir,447660.0,-763050.0,110.526227,-6.902983,44699236,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+208,150,2026,pesisir,445680.0,-765900.0,110.508278,-6.928745,44499234,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+209,155,2016,pesisir,444840.0,-766560.0,110.500668,-6.934707,44399233,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+210,157,2026,pesisir,448080.0,-766320.0,110.53,-6.932566,44799233,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+211,158,2016,pesisir,438810.0,-767910.0,110.44607,-6.946858,43799232,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,change,False,perubahan antar-tahun; target latih minimum
+212,166,2016,pesisir,438960.0,-767970.0,110.447427,-6.947402,43799232,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,change,False,perubahan antar-tahun; target latih minimum
+213,178,2026,pesisir,439410.0,-766590.0,110.451515,-6.934924,43899233,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,stable,False,target latih minimum
+214,186,2016,pesisir,438780.0,-767970.0,110.445797,-6.947401,43799232,TRAIN,P3 - Latih minimum,True,Water,Medium,P3,change,False,perubahan antar-tahun; target latih minimum
+215,21,2026,acak,443280.0,-761460.0,110.486597,-6.888559,44299238,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+216,25,2026,acak,442170.0,-764550.0,110.476519,-6.916499,44199235,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+217,26,2026,acak,438360.0,-762300.0,110.442056,-6.896108,43799237,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+218,27,2016,acak,440010.0,-760260.0,110.457011,-6.877672,43999239,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+219,31,2016,acak,440370.0,-765960.0,110.460211,-6.929236,43999234,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+220,44,2026,acak,443010.0,-760680.0,110.484161,-6.881501,44299239,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+221,45,2016,acak,445860.0,-759180.0,110.50997,-6.86796,44499240,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+222,47,2016,acak,442530.0,-766680.0,110.479757,-6.93577,44199233,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+223,58,2026,acak,442590.0,-759900.0,110.480367,-6.874441,44199240,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+224,63,2016,acak,445800.0,-759120.0,110.509428,-6.867416,44499240,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+225,65,2026,acak,442290.0,-759540.0,110.477655,-6.871182,44199240,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+226,67,2016,acak,441300.0,-762690.0,110.468663,-6.899666,44099237,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+227,73,2016,acak,439200.0,-766200.0,110.449618,-6.931394,43899233,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+228,77,2026,acak,439680.0,-761340.0,110.454013,-6.887438,43899238,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+229,79,2016,acak,441450.0,-760140.0,110.470046,-6.876601,44099239,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+230,80,2016,acak,444060.0,-761670.0,110.493655,-6.890466,44399238,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+231,82,2026,acak,439830.0,-762540.0,110.455359,-6.898294,43899237,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+232,83,2016,acak,439920.0,-763740.0,110.456161,-6.90915,43899236,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+233,84,2016,acak,440220.0,-763650.0,110.458877,-6.908339,43999236,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+234,90,2026,acak,442680.0,-764880.0,110.481132,-6.91949,44199235,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+235,92,2016,acak,438270.0,-761910.0,110.441245,-6.892579,43799238,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+236,103,2026,acak,443760.0,-763320.0,110.490923,-6.905389,44299236,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+237,107,2026,acak,442710.0,-760500.0,110.481447,-6.87987,44199239,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+238,109,2026,acak,442440.0,-759210.0,110.479016,-6.868198,44199240,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+239,115,2016,acak,442950.0,-762060.0,110.483604,-6.893984,44199237,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+240,122,2016,acak,440310.0,-765660.0,110.459671,-6.926521,43999234,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+241,126,2026,acak,443820.0,-763170.0,110.491468,-6.904033,44299236,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+242,128,2016,acak,440580.0,-759660.0,110.462177,-6.87225,43999240,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+243,133,2026,acak,443460.0,-760500.0,110.488235,-6.879877,44299239,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+244,148,2026,pesisir,442950.0,-764790.0,110.483577,-6.918678,44199235,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+245,188,2016,pesisir,442620.0,-766920.0,110.480569,-6.937942,44199233,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+246,190,2016,pesisir,441990.0,-765600.0,110.474879,-6.925996,44099234,TRAIN,P3 - Latih minimum,True,Water,High,P4,stable,False,target latih minimum
+247,4,2026,acak,438450.0,-766110.0,110.44283,-6.930572,43799233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+248,6,2026,acak,443640.0,-766590.0,110.489806,-6.934967,44299233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+249,8,2016,acak,446220.0,-761820.0,110.513204,-6.891844,44599238,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+250,8,2026,acak,446220.0,-761820.0,110.513204,-6.891844,44599238,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+251,11,2016,acak,447630.0,-758940.0,110.525993,-6.865805,44699241,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+252,11,2026,acak,447630.0,-758940.0,110.525993,-6.865805,44699241,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+253,12,2026,acak,441030.0,-765030.0,110.466195,-6.92083,44099234,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+254,13,2016,acak,439110.0,-763800.0,110.448829,-6.909684,43899236,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+255,27,2026,acak,440010.0,-760260.0,110.457011,-6.877672,43999239,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+256,31,2026,acak,440370.0,-765960.0,110.460211,-6.929236,43999234,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+257,39,2016,acak,440490.0,-767970.0,110.461277,-6.947418,43999232,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+258,39,2026,acak,440490.0,-767970.0,110.461277,-6.947418,43999232,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+259,40,2016,acak,440550.0,-767940.0,110.46182,-6.947148,43999232,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+260,47,2026,acak,442530.0,-766680.0,110.479757,-6.93577,44199233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+261,55,2016,acak,444390.0,-766290.0,110.496598,-6.932261,44399233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+262,55,2026,acak,444390.0,-766290.0,110.496598,-6.932261,44399233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+263,56,2016,acak,447210.0,-759780.0,110.522184,-6.873399,44699240,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+264,56,2026,acak,447210.0,-759780.0,110.522184,-6.873399,44699240,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+265,57,2016,acak,447660.0,-765240.0,110.526208,-6.922793,44699234,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+266,57,2026,acak,447660.0,-765240.0,110.526208,-6.922793,44699234,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+267,60,2016,acak,444540.0,-764490.0,110.497973,-6.91598,44399235,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+268,62,2026,acak,445920.0,-762540.0,110.510482,-6.898354,44499237,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+269,66,2016,acak,440010.0,-765030.0,110.456962,-6.920819,43999234,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+270,69,2026,acak,447150.0,-765990.0,110.521584,-6.929573,44699234,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+271,70,2026,acak,445800.0,-763830.0,110.509384,-6.910022,44499236,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+272,77,2016,acak,439680.0,-761340.0,110.454013,-6.887438,43899238,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+273,78,2016,acak,445260.0,-762540.0,110.504508,-6.898348,44499237,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+274,81,2016,acak,445650.0,-766020.0,110.508006,-6.92983,44499233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+275,81,2026,acak,445650.0,-766020.0,110.508006,-6.92983,44499233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+276,85,2016,acak,439920.0,-763860.0,110.45616,-6.910235,43899236,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+277,85,2026,acak,439920.0,-763860.0,110.45616,-6.910235,43899236,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+278,86,2026,acak,438900.0,-766830.0,110.446896,-6.93709,43799233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+279,97,2016,acak,447630.0,-761880.0,110.525966,-6.892399,44699238,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+280,97,2026,acak,447630.0,-761880.0,110.525966,-6.892399,44699238,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+281,98,2016,acak,444330.0,-766200.0,110.496055,-6.931446,44399233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+282,98,2026,acak,444330.0,-766200.0,110.496055,-6.931446,44399233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+283,105,2026,acak,438270.0,-766200.0,110.4412,-6.931385,43799233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+284,108,2016,acak,443040.0,-766590.0,110.484374,-6.934961,44299233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+285,108,2026,acak,443040.0,-766590.0,110.484374,-6.934961,44299233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+286,124,2026,acak,442680.0,-766080.0,110.48112,-6.930344,44199233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+287,127,2016,acak,444930.0,-766530.0,110.501483,-6.934437,44399233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+288,127,2026,acak,444930.0,-766530.0,110.501483,-6.934437,44399233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+289,130,2016,acak,446970.0,-766020.0,110.519955,-6.929842,44599233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+290,141,2026,pesisir,447660.0,-763050.0,110.526227,-6.902983,44699236,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+291,147,2016,pesisir,447930.0,-760650.0,110.528693,-6.881276,44699239,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+292,147,2026,pesisir,447930.0,-760650.0,110.528693,-6.881276,44699239,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+293,150,2016,pesisir,445680.0,-765900.0,110.508278,-6.928745,44499234,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+294,155,2026,pesisir,444840.0,-766560.0,110.500668,-6.934707,44399233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+295,156,2016,pesisir,445650.0,-762780.0,110.508036,-6.900522,44499237,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+296,156,2026,pesisir,445650.0,-762780.0,110.508036,-6.900522,44499237,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+297,157,2016,pesisir,448080.0,-766320.0,110.53,-6.932566,44799233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+298,160,2016,pesisir,442740.0,-764550.0,110.481679,-6.916505,44199235,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+299,160,2026,pesisir,442740.0,-764550.0,110.481679,-6.916505,44199235,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+300,161,2016,pesisir,441600.0,-767340.0,110.471332,-6.941731,44099232,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+301,161,2026,pesisir,441600.0,-767340.0,110.471332,-6.941731,44099232,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+302,164,2016,pesisir,440520.0,-767640.0,110.461552,-6.944434,43999232,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+303,165,2016,pesisir,446070.0,-761190.0,110.511852,-6.886144,44599238,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+304,170,2026,pesisir,443790.0,-767190.0,110.491158,-6.940396,44299232,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+305,173,2016,pesisir,439230.0,-767160.0,110.44988,-6.940078,43899232,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+306,175,2016,pesisir,442980.0,-767640.0,110.483821,-6.944458,44199232,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+307,175,2026,pesisir,442980.0,-767640.0,110.483821,-6.944458,44199232,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+308,176,2016,pesisir,438690.0,-767760.0,110.444985,-6.9455,43799232,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+309,178,2016,pesisir,439410.0,-766590.0,110.451515,-6.934924,43899233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+310,179,2026,pesisir,447270.0,-765390.0,110.522676,-6.924146,44699234,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+311,182,2026,pesisir,446460.0,-761400.0,110.515381,-6.888047,44599238,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+312,188,2026,pesisir,442620.0,-766920.0,110.480569,-6.937942,44199233,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+313,190,2026,pesisir,441990.0,-765600.0,110.474879,-6.925996,44099234,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+314,199,2026,pesisir,445230.0,-763740.0,110.504225,-6.909202,44499236,TRAIN,P4 - Opsional tambahan,False,Water,Medium,P3,stable,False,opsional
+315,1,2016,acak,444960.0,-762570.0,110.501792,-6.898616,44399237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+316,1,2026,acak,444960.0,-762570.0,110.501792,-6.898616,44399237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+317,5,2016,acak,442500.0,-759240.0,110.479559,-6.86847,44199240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+318,5,2026,acak,442500.0,-759240.0,110.479559,-6.86847,44199240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+319,6,2016,acak,443640.0,-766590.0,110.489806,-6.934967,44299233,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+320,12,2016,acak,441030.0,-765030.0,110.466195,-6.92083,44099234,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+321,13,2026,acak,439110.0,-763800.0,110.448829,-6.909684,43899236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+322,15,2016,acak,445680.0,-765630.0,110.508281,-6.926303,44499234,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+323,20,2016,acak,440370.0,-759660.0,110.460276,-6.872248,43999240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+324,20,2026,acak,440370.0,-759660.0,110.460276,-6.872248,43999240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+325,21,2016,acak,443280.0,-761460.0,110.486597,-6.888559,44299238,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+326,22,2016,acak,441720.0,-762780.0,110.472464,-6.900484,44099237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+327,22,2026,acak,441720.0,-762780.0,110.472464,-6.900484,44099237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+328,23,2016,acak,439170.0,-762960.0,110.44938,-6.902086,43899237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+329,24,2016,acak,439410.0,-763860.0,110.451543,-6.91023,43899236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+330,25,2016,acak,442170.0,-764550.0,110.476519,-6.916499,44199235,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+331,26,2016,acak,438360.0,-762300.0,110.442056,-6.896108,43799237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+332,28,2016,acak,443700.0,-760620.0,110.490406,-6.880965,44299239,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+333,28,2026,acak,443700.0,-760620.0,110.490406,-6.880965,44299239,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+334,38,2016,acak,441060.0,-762570.0,110.466492,-6.898578,44099237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+335,38,2026,acak,441060.0,-762570.0,110.466492,-6.898578,44099237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+336,44,2016,acak,443010.0,-760680.0,110.484161,-6.881501,44299239,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+337,45,2026,acak,445860.0,-759180.0,110.50997,-6.86796,44499240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+338,51,2016,acak,440430.0,-765210.0,110.460762,-6.922452,43999234,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+339,51,2026,acak,440430.0,-765210.0,110.460762,-6.922452,43999234,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+340,53,2016,acak,439620.0,-767340.0,110.453408,-6.941711,43899232,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+341,58,2016,acak,442590.0,-759900.0,110.480367,-6.874441,44199240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+342,60,2026,acak,444540.0,-764490.0,110.497973,-6.91598,44399235,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+343,62,2016,acak,445920.0,-762540.0,110.510482,-6.898354,44499237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+344,63,2026,acak,445800.0,-759120.0,110.509428,-6.867416,44499240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+345,65,2016,acak,442290.0,-759540.0,110.477655,-6.871182,44199240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+346,66,2026,acak,440010.0,-765030.0,110.456962,-6.920819,43999234,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+347,67,2026,acak,441300.0,-762690.0,110.468663,-6.899666,44099237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+348,70,2016,acak,445800.0,-763830.0,110.509384,-6.910022,44499236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+349,74,2016,acak,441210.0,-765900.0,110.467816,-6.928701,44099234,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+350,78,2026,acak,445260.0,-762540.0,110.504508,-6.898348,44499237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+351,79,2026,acak,441450.0,-760140.0,110.470046,-6.876601,44099239,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+352,80,2026,acak,444060.0,-761670.0,110.493655,-6.890466,44399238,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+353,82,2016,acak,439830.0,-762540.0,110.455359,-6.898294,43899237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+354,83,2026,acak,439920.0,-763740.0,110.456161,-6.90915,43899236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+355,84,2026,acak,440220.0,-763650.0,110.458877,-6.908339,43999236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+356,89,2026,acak,444330.0,-763650.0,110.49608,-6.908379,44399236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+357,90,2016,acak,442680.0,-764880.0,110.481132,-6.91949,44199235,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+358,92,2026,acak,438270.0,-761910.0,110.441245,-6.892579,43799238,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+359,95,2016,acak,440340.0,-765210.0,110.459948,-6.922451,43999234,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+360,95,2026,acak,440340.0,-765210.0,110.459948,-6.922451,43999234,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+361,96,2026,acak,438600.0,-758670.0,110.444266,-6.863275,43799241,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+362,100,2016,acak,440640.0,-763260.0,110.462683,-6.904815,43999236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+363,100,2026,acak,440640.0,-763260.0,110.462683,-6.904815,43999236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+364,103,2016,acak,443760.0,-763320.0,110.490923,-6.905389,44299236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+365,105,2016,acak,438270.0,-766200.0,110.4412,-6.931385,43799233,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+366,106,2016,acak,438420.0,-759570.0,110.442628,-6.871414,43799240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+367,106,2026,acak,438420.0,-759570.0,110.442628,-6.871414,43799240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+368,107,2016,acak,442710.0,-760500.0,110.481447,-6.87987,44199239,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+369,109,2016,acak,442440.0,-759210.0,110.479016,-6.868198,44199240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+370,111,2016,acak,444300.0,-764730.0,110.495798,-6.918148,44399235,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+371,111,2026,acak,444300.0,-764730.0,110.495798,-6.918148,44399235,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+372,112,2026,acak,444270.0,-759060.0,110.49558,-6.866859,44399240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+373,113,2026,acak,444360.0,-766650.0,110.496322,-6.935517,44399233,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+374,114,2016,acak,440190.0,-763950.0,110.458603,-6.911052,43999236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+375,114,2026,acak,440190.0,-763950.0,110.458603,-6.911052,43999236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+376,115,2026,acak,442950.0,-762060.0,110.483604,-6.893984,44199237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+377,120,2016,acak,438660.0,-759420.0,110.444801,-6.87006,43799240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+378,120,2026,acak,438660.0,-759420.0,110.444801,-6.87006,43799240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+379,122,2026,acak,440310.0,-765660.0,110.459671,-6.926521,43999234,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+380,123,2016,acak,444900.0,-759030.0,110.501283,-6.866594,44399240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+381,123,2026,acak,444900.0,-759030.0,110.501283,-6.866594,44399240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+382,124,2016,acak,442680.0,-766080.0,110.48112,-6.930344,44199233,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+383,126,2016,acak,443820.0,-763170.0,110.491468,-6.904033,44299236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+384,128,2026,acak,440580.0,-759660.0,110.462177,-6.87225,43999240,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+385,130,2026,acak,446970.0,-766020.0,110.519955,-6.929842,44599233,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+386,133,2016,acak,443460.0,-760500.0,110.488235,-6.879877,44299239,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+387,134,2016,acak,441030.0,-762510.0,110.466221,-6.898035,44099237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+388,134,2026,acak,441030.0,-762510.0,110.466221,-6.898035,44099237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+389,135,2016,acak,440820.0,-763890.0,110.464306,-6.910516,43999236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+390,135,2026,acak,440820.0,-763890.0,110.464306,-6.910516,43999236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+391,136,2026,acak,442740.0,-761250.0,110.481711,-6.886655,44199238,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+392,138,2016,acak,443460.0,-760980.0,110.488231,-6.884219,44299239,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+393,138,2026,acak,443460.0,-760980.0,110.488231,-6.884219,44299239,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+394,148,2016,pesisir,442950.0,-764790.0,110.483577,-6.918678,44199235,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+395,154,2016,pesisir,444120.0,-763740.0,110.494178,-6.909192,44399236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+396,154,2026,pesisir,444120.0,-763740.0,110.494178,-6.909192,44399236,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+397,184,2016,pesisir,444960.0,-762510.0,110.501793,-6.898073,44399237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+398,184,2026,pesisir,444960.0,-762510.0,110.501793,-6.898073,44399237,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+399,195,2016,pesisir,444300.0,-764820.0,110.495797,-6.918963,44399235,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional
+400,195,2026,pesisir,444300.0,-764820.0,110.495797,-6.918963,44399235,TRAIN,P4 - Opsional tambahan,False,Water,High,P4,stable,False,opsional

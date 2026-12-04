@@ -1,3 +1,5 @@
 mask,stable_land_ha,stable_water_ha,land_to_water_ha,water_to_land_ha,valid_area_ha,net_land_change_ha
 water,886.77,8178.3,195.66,369.72,9630.45,174.06
+water_tanggul_laut_tol,402.75,1445.22,16.56,227.07,2091.6,210.51
+water_pesisir_alami,484.02,6733.08,179.1,142.65,7538.85,-36.45
 sea,1034.73,7355.88,152.01,1087.83,9630.45,935.82

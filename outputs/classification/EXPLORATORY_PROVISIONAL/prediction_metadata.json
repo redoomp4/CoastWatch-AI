@@ -1,0 +1,120 @@
+{
+  "status": "EXPLORATORY_PROVISIONAL",
+  "not_final": true,
+  "created_utc": "2026-12-03T14:13:56.160222+00:00",
+  "model": "RandomForestClassifier trained on AI_PROVISIONAL labels",
+  "features": [
+    "SR_B2",
+    "SR_B3",
+    "SR_B4",
+    "SR_B5",
+    "SR_B6",
+    "SR_B7",
+    "NDWI",
+    "MNDWI"
+  ],
+  "years": [
+    2016,
+    2026
+  ],
+  "crs": "EPSG:32649",
+  "pixel_size_m": 30,
+  "classes": {
+    "0": "daratan",
+    "1": "perairan",
+    "255": "NoData"
+  },
+  "caveat": "EKSPLORATIF: label sumber berstatus AI_PROVISIONAL/UNCERTAIN dan belum diverifikasi manusia. Metrik tidak boleh disebut akurasi penelitian atau bukti superioritas Random Forest.",
+  "predictions": [
+    {
+      "year": 2016,
+      "class_raster": "outputs\\classification\\EXPLORATORY_PROVISIONAL\\rf_landwater_2016.tif",
+      "probability_raster": "outputs\\classification\\EXPLORATORY_PROVISIONAL\\rf_water_probability_2016.tif",
+      "n_valid": 109901,
+      "class_counts": {
+        "0": 18335,
+        "1": 91566,
+        "255": 988
+      },
+      "metadata": {
+        "crs": "EPSG:32649",
+        "transform": [
+          30.0,
+          0.0,
+          438105.0,
+          0.0,
+          -30.0,
+          -758295.0
+        ],
+        "width": 333,
+        "height": 333,
+        "nodata": "255.0",
+        "dtype": "uint8",
+        "unique": [
+          0,
+          1,
+          255
+        ],
+        "n_valid": 109901,
+        "counts": {
+          "0": 18335,
+          "1": 91566,
+          "255": 988
+        }
+      }
+    },
+    {
+      "year": 2026,
+      "class_raster": "outputs\\classification\\EXPLORATORY_PROVISIONAL\\rf_landwater_2026.tif",
+      "probability_raster": "outputs\\classification\\EXPLORATORY_PROVISIONAL\\rf_water_probability_2026.tif",
+      "n_valid": 107060,
+      "class_counts": {
+        "0": 17770,
+        "1": 89290,
+        "255": 3829
+      },
+      "metadata": {
+        "crs": "EPSG:32649",
+        "transform": [
+          30.0,
+          0.0,
+          438105.0,
+          0.0,
+          -30.0,
+          -758295.0
+        ],
+        "width": 333,
+        "height": 333,
+        "nodata": "255.0",
+        "dtype": "uint8",
+        "unique": [
+          0,
+          1,
+          255
+        ],
+        "n_valid": 107060,
+        "counts": {
+          "0": 17770,
+          "1": 89290,
+          "255": 3829
+        }
+      }
+    }
+  ],
+  "cleaning": [
+    {
+      "year": 2016,
+      "clean_raster": "outputs\\classification\\EXPLORATORY_PROVISIONAL\\rf_landwater_clean_2016.tif",
+      "water_pixels": 91038,
+      "land_pixels": 18863,
+      "nodata_pixels": 988
+    },
+    {
+      "year": 2026,
+      "clean_raster": "outputs\\classification\\EXPLORATORY_PROVISIONAL\\rf_landwater_clean_2026.tif",
+      "water_pixels": 88332,
+      "land_pixels": 18728,
+      "nodata_pixels": 3829
+    }
+  ]
+}

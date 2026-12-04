@@ -12,7 +12,7 @@ Alur:
    dan untuk tahun kedua pilih tanggal (day-of-year) terdekat dengan tahun pertama
    agar kondisi musim sebanding.
 5. Unduh band SR_B2..SR_B7 + QA_PIXEL (nilai DN asli, bukan thumbnail) dalam
-   EPSG:32749 30 m, region AOI, ke dataset/landsat_<tahun>/.
+   EPSG:32649 (CRS asli USGS Landsat C2) 30 m, region AOI, ke dataset/landsat_<tahun>/.
 """
 from __future__ import annotations
 
@@ -151,11 +151,45 @@ def write_metadata(sel: pd.DataFrame, source: str) -> None:
     md.to_csv(C.METADATA_CSV, index=False)
 
 
+def check_gee_status(project: str | None = None) -> dict:
+    """Periksa ketersediaan library earthengine-api dan status autentikasi tanpa meminta kredensial."""
+    try:
+        import ee
+    except ImportError as exc:
+        return {"library_installed": False, "authenticated": False, "status": "BLOCKED",
+                "detail": f"Library earthengine-api belum terpasang di Python ini: {exc}"}
+    try:
+        proj = project or os.environ.get("EE_PROJECT")
+        ee.Initialize(project=proj) if proj else ee.Initialize()
+        return {"library_installed": True, "authenticated": True, "ee_version": ee.__version__,
+                "project": proj, "status": "READY"}
+    except Exception as exc:
+        return {"library_installed": True, "authenticated": False, "ee_version": ee.__version__,
+                "status": "BLOCKED", "detail": f"{type(exc).__name__}: {exc}"}
+
+
+def cross_check_with_local_metadata(ee, project: str | None = None) -> pd.DataFrame:
+    """Bandingkan metadata scene lokal (STAC Planetary Computer) dengan katalog GEE secara non-destruktif."""
+    aoi = aoi_geometry(ee)
+    gee_cands = pd.concat([scene_table(ee, y, aoi) for y in C.YEARS], ignore_index=True)
+    local_meta = pd.read_csv(C.METADATA_CSV)
+    merged = local_meta[["year", "product_id", "date_acquired", "cloud_cover_scene_pct", "aoi_clear_fraction_qa"]].merge(
+        gee_cands[["year", "LANDSAT_PRODUCT_ID", "CLOUD_COVER", "AOI_CLEAR_FRACTION"]],
+        left_on=["year", "product_id"], right_on=["year", "LANDSAT_PRODUCT_ID"], how="left"
+    )
+    return merged
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--project", default=None, help="Google Cloud project ID terdaftar di Earth Engine")
     ap.add_argument("--no-download", action="store_true")
+    ap.add_argument("--check-only", action="store_true", help="Hanya periksa status library & autentikasi GEE")
     a = ap.parse_args()
+    if a.check_only:
+        import json
+        print(json.dumps(check_gee_status(a.project), indent=2))
+        return
     C.ensure_dirs()
     ee = init_ee(a.project)
     aoi = aoi_geometry(ee)

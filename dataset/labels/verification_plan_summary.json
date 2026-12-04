@@ -1,0 +1,74 @@
+{
+  "status": "DONE",
+  "seed": 42,
+  "targets": {
+    "minimum_total": 246,
+    "minimum_train": 140,
+    "minimum_test": 106,
+    "recommended_total": 400,
+    "target_train_planned": 140,
+    "target_test_planned": 100
+  },
+  "test_design": {
+    "n_test_blocks": 25,
+    "n_test_rows": 106,
+    "n_test_points": 53,
+    "n_test_land": 21,
+    "n_test_water": 83,
+    "n_test_uncertain": 2,
+    "quadrants": {
+      "1_1": 7,
+      "0_0": 6,
+      "0_1": 6,
+      "1_0": 6
+    },
+    "min_blocks_per_quadrant": 6,
+    "seed": 42,
+    "test_fraction_requested": 0.3,
+    "relaxations": [],
+    "note": "Blok uji dipilih sebelum label manusia; semua baris di blok uji menjadi holdout independen."
+  },
+  "composition_minimum": {
+    "train": {
+      "Water": 88,
+      "Land": 49,
+      "Uncertain": 3
+    },
+    "test": {
+      "Water": 83,
+      "Land": 21,
+      "Uncertain": 2
+    },
+    "all_selected": {
+      "Water": 171,
+      "Land": 70,
+      "Uncertain": 5
+    }
+  },
+  "composition_recommended": {
+    "train": {
+      "Water": 242,
+      "Land": 49,
+      "Uncertain": 3
+    },
+    "test": {
+      "Water": 83,
+      "Land": 21,
+      "Uncertain": 2
+    },
+    "all": {
+      "Water": 325,
+      "Land": 70,
+      "Uncertain": 5
+    }
+  },
+  "phase_counts": {
+    "P4 - Opsional tambahan": 154,
+    "P3 - Latih minimum": 137,
+    "P2 - Tes independen": 102,
+    "P1 - Wajib: Uncertain/perubahan mencurigakan": 7
+  },
+  "queue_rows": 78,
+  "queue_note": "Antrean 78 baris tidak representatif: hanya Low/Uncertain dan 2 High; rencana ini menambah Medium/High dan sebaran blok.",
+  "note": "Rencana hanya menentukan urutan/sampel. Label tetap harus dibuat manusia. Holdout uji adalah 25 blok 1 km; jangan memakai blok yang sama untuk latih."
+}

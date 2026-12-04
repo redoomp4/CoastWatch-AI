@@ -1,0 +1,6 @@
+method,stable_land_ha,stable_water_ha,land_to_water_ha,water_to_land_ha,valid_area_ha,net_land_change_ha
+Random Forest (clean),1265.67,7578.18,371.7,414.9,9630.45,43.2
+MNDWI > 0,886.77,8178.3,195.66,369.72,9630.45,174.06
+NDWI > 0,1176.3,7676.01,360.9,417.24,9630.45,56.34
+MNDWI Otsu,1175.4,6766.83,325.08,1363.14,9630.45,1038.06
+NDWI Otsu,1815.21,6761.79,575.1,478.35,9630.45,-96.75

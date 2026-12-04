@@ -1,0 +1,110 @@
+{
+  "status": "EXPLORATORY_PROVISIONAL",
+  "not_final": true,
+  "per_year": {
+    "2016": {
+      "rf_shoreline": "outputs\\shoreline\\EXPLORATORY_PROVISIONAL\\shoreline_rf_2016.geojson",
+      "rf_segments": 35,
+      "rf_total_length_m": 112280.4,
+      "mndwi_segments": 35,
+      "mndwi_total_length_m": 73720.3,
+      "rf_to_mndwi": {
+        "n_points": 3760,
+        "mean_m": 146.18,
+        "median_m": 46.63,
+        "p90_m": 447.31,
+        "max_m": 1098.98
+      },
+      "mndwi_to_rf": {
+        "n_points": 2475,
+        "mean_m": 38.3,
+        "median_m": 22.31,
+        "p90_m": 106.07,
+        "max_m": 324.66
+      },
+      "hausdorff_m": 1100.23
+    },
+    "2026": {
+      "rf_shoreline": "outputs\\shoreline\\EXPLORATORY_PROVISIONAL\\shoreline_rf_2026.geojson",
+      "rf_segments": 49,
+      "rf_total_length_m": 42344.0,
+      "mndwi_segments": 61,
+      "mndwi_total_length_m": 41260.6,
+      "rf_to_mndwi": {
+        "n_points": 1440,
+        "mean_m": 94.22,
+        "median_m": 21.21,
+        "p90_m": 258.57,
+        "max_m": 1029.08
+      },
+      "mndwi_to_rf": {
+        "n_points": 1410,
+        "mean_m": 97.56,
+        "median_m": 21.21,
+        "p90_m": 222.93,
+        "max_m": 1335.34
+      },
+      "hausdorff_m": 1345.16
+    }
+  },
+  "transects": {
+    "path": "outputs\\shoreline\\EXPLORATORY_PROVISIONAL\\transects_rf_2016_2026.geojson",
+    "summary": {
+      "all": {
+        "n_transects": 103,
+        "n_measured": 93,
+        "n_unmeasured": 10,
+        "mean_m": 306.1,
+        "median_m": 0.0,
+        "min_m": -3954.8,
+        "max_m": 2689.4,
+        "n_retreat": 46,
+        "n_advance": 44,
+        "n_zero": 3,
+        "mean_retreat_m": -463.7,
+        "mean_advance_m": 1131.7,
+        "mean_rate_m_per_yr": 30.61
+      },
+      "pesisir_alami": {
+        "n_transects": 58,
+        "n_measured": 51,
+        "n_unmeasured": 7,
+        "mean_m": -341.0,
+        "median_m": -138.1,
+        "min_m": -3954.8,
+        "max_m": 378.1,
+        "n_retreat": 42,
+        "n_advance": 6,
+        "n_zero": 3,
+        "mean_retreat_m": -434.2,
+        "mean_advance_m": 140.6,
+        "mean_rate_m_per_yr": -34.1
+      },
+      "tanggul_laut_tol": {
+        "n_transects": 45,
+        "n_measured": 42,
+        "n_unmeasured": 3,
+        "mean_m": 1091.9,
+        "median_m": 1197.6,
+        "min_m": -1433.6,
+        "max_m": 2689.4,
+        "n_retreat": 4,
+        "n_advance": 38,
+        "n_zero": 0,
+        "mean_retreat_m": -773.1,
+        "mean_advance_m": 1288.2,
+        "mean_rate_m_per_yr": 109.19
+      }
+    }
+  },
+  "transect_comparison": {
+    "n_transects_compared": 103,
+    "n_with_both_nsm": 83,
+    "mean_diff_m": -134.5,
+    "median_diff_m": -42.2,
+    "p10_diff_m": -988.3,
+    "p90_diff_m": 39.6,
+    "n_abs_diff_gt_100m": 38,
+    "note": "Perbedaan posisi/NSM eksploratif; bukan bukti RF lebih baik."
+  }
+}

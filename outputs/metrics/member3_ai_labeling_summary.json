@@ -1,0 +1,61 @@
+{
+  "n_rows": 400,
+  "n_points": 200,
+  "by_year": {
+    "2016": {
+      "n": 200,
+      "land": 32,
+      "water": 165,
+      "uncertain": 3,
+      "confidence": {
+        "High": 99,
+        "Medium": 65,
+        "Low": 33,
+        "Uncertain": 3
+      },
+      "review_priority": {
+        "P4": 98,
+        "P3": 65,
+        "P2": 34,
+        "P1": 3
+      }
+    },
+    "2026": {
+      "n": 200,
+      "land": 38,
+      "water": 160,
+      "uncertain": 2,
+      "confidence": {
+        "High": 93,
+        "Medium": 67,
+        "Low": 38,
+        "Uncertain": 2
+      },
+      "review_priority": {
+        "P4": 92,
+        "P3": 67,
+        "P2": 39,
+        "P1": 2
+      }
+    }
+  },
+  "status_counts": {
+    "AI_PROVISIONAL": 395,
+    "UNCERTAIN": 5
+  },
+  "confidence_counts": {
+    "High": 192,
+    "Medium": 132,
+    "Low": 71,
+    "Uncertain": 5
+  },
+  "review_queue_rows": 78,
+  "human_verified_rows": 0,
+  "rejected_rows": 0,
+  "temporal_consistency": {
+    "stable": 354,
+    "change": 34,
+    "partial": 10,
+    "change_suspicious": 2
+  }
+}

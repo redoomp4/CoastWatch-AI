@@ -1,0 +1,2 @@
+n,accuracy,balanced_accuracy,precision_land,recall_land,f1_land,precision_water,recall_water,f1_water,f1_macro,f1_weighted,mcc,cohen_kappa,roc_auc_water
+104,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0

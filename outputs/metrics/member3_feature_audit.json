@@ -1,0 +1,700 @@
+{
+  "years": [
+    2016,
+    2026
+  ],
+  "checks": {
+    "input_files_exist": {
+      "pass": true,
+      "detail": "Semua input wajib ada."
+    },
+    "grid_2016_2026_identical": {
+      "pass": true,
+      "detail": "Grid preprocessed: ('EPSG:32649', (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), 333, 333)."
+    },
+    "crs_epsg32649": {
+      "pass": true,
+      "detail": "CRS: ['EPSG:32649', 'EPSG:32649'] (target EPSG:32649)."
+    },
+    "pixel_size_30m": {
+      "pass": true,
+      "detail": "Pixel size: [(30.0, 30.0), (30.0, 30.0)]."
+    },
+    "raw_preprocessed_grid_same": {
+      "pass": true,
+      "detail": "Transform/ukuran/CRS raw dan preprocessed identik (tidak ada resampling)."
+    },
+    "feature_stack_shape_2016": {
+      "pass": true,
+      "detail": "Shape (8, 333, 333), dtype float32."
+    },
+    "feature_stack_order_2016": {
+      "pass": true,
+      "detail": "Urutan fitur: ['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7', 'NDWI', 'MNDWI']."
+    },
+    "feature_stack_finite_2016": {
+      "pass": true,
+      "detail": "Piksel valid (minimal satu kanal finite): 109901."
+    },
+    "feature_stack_all8_valid_2016": {
+      "pass": true,
+      "detail": "Piksel dengan 8 fitur valid: 109901."
+    },
+    "feature_stack_nan_consistent_2016": {
+      "pass": true,
+      "detail": "Masker NaN identik di 8 kanal."
+    },
+    "feature_stack_no_inf_2016": {
+      "pass": true,
+      "detail": "Jumlah Inf: 0."
+    },
+    "feature_stack_shape_2026": {
+      "pass": true,
+      "detail": "Shape (8, 333, 333), dtype float32."
+    },
+    "feature_stack_order_2026": {
+      "pass": true,
+      "detail": "Urutan fitur: ['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7', 'NDWI', 'MNDWI']."
+    },
+    "feature_stack_finite_2026": {
+      "pass": true,
+      "detail": "Piksel valid (minimal satu kanal finite): 107060."
+    },
+    "feature_stack_all8_valid_2026": {
+      "pass": true,
+      "detail": "Piksel dengan 8 fitur valid: 107060."
+    },
+    "feature_stack_nan_consistent_2026": {
+      "pass": true,
+      "detail": "Masker NaN identik di 8 kanal."
+    },
+    "feature_stack_no_inf_2026": {
+      "pass": true,
+      "detail": "Jumlah Inf: 0."
+    },
+    "valid_mask_matches_features_2016": {
+      "pass": true,
+      "detail": "Valid mask 109901 vs 8-fit valid 109901; selisih 0 piksel."
+    },
+    "index_nan_outside_valid_2016_NDWI": {
+      "pass": true,
+      "detail": "NaN indeks di luar valid mask: 0 piksel."
+    },
+    "index_nan_outside_valid_2016_MNDWI": {
+      "pass": true,
+      "detail": "NaN indeks di luar valid mask: 0 piksel."
+    },
+    "valid_mask_matches_features_2026": {
+      "pass": true,
+      "detail": "Valid mask 107060 vs 8-fit valid 107060; selisih 0 piksel."
+    },
+    "index_nan_outside_valid_2026_NDWI": {
+      "pass": true,
+      "detail": "NaN indeks di luar valid mask: 0 piksel."
+    },
+    "index_nan_outside_valid_2026_MNDWI": {
+      "pass": true,
+      "detail": "NaN indeks di luar valid mask: 0 piksel."
+    },
+    "qa_masked_pixels_not_valid_2016": {
+      "pass": true,
+      "detail": "Piksel valid yang masih terkena bit QA: 0."
+    },
+    "qa_masked_pixels_not_valid_2026": {
+      "pass": true,
+      "detail": "Piksel valid yang masih terkena bit QA: 0."
+    },
+    "index_recompute_2016_NDWI": {
+      "pass": true,
+      "detail": "Max |recomputed-saved| = 0.0; piksel dibandingkan = 109901."
+    },
+    "index_recompute_2016_MNDWI": {
+      "pass": true,
+      "detail": "Max |recomputed-saved| = 0.0; piksel dibandingkan = 109901."
+    },
+    "index_recompute_2026_NDWI": {
+      "pass": true,
+      "detail": "Max |recomputed-saved| = 0.0; piksel dibandingkan = 107060."
+    },
+    "index_recompute_2026_MNDWI": {
+      "pass": true,
+      "detail": "Max |recomputed-saved| = 0.0; piksel dibandingkan = 107060."
+    },
+    "candidate_points_200": {
+      "pass": true,
+      "detail": "Jumlah titik kandidat: 200."
+    },
+    "candidate_ids_unique": {
+      "pass": true,
+      "detail": "Duplikasi point_id: 0."
+    },
+    "candidate_xy_unique": {
+      "pass": true,
+      "detail": "Duplikasi (x,y): 0."
+    },
+    "all_candidate_points_valid_2016": {
+      "pass": true,
+      "detail": "Titik valid 200/200."
+    },
+    "all_candidate_points_valid_2026": {
+      "pass": true,
+      "detail": "Titik valid 200/200."
+    },
+    "spatial_blocks_1km": {
+      "pass": true,
+      "detail": "Jumlah blok spasial 1 km: 85."
+    }
+  },
+  "problems": [],
+  "warnings": [],
+  "files": {
+    "landsat_2016_raw_SR_QA.tif": {
+      "path": "dataset\\landsat_2016\\landsat_2016_raw_SR_QA.tif",
+      "width": 333,
+      "height": 333,
+      "count": 7,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "crs": "EPSG:32649",
+      "nodata": "0.0",
+      "transform": [
+        30.0,
+        0.0,
+        438105.0,
+        0.0,
+        -30.0,
+        -758295.0
+      ],
+      "bounds": [
+        438105.0,
+        -768285.0,
+        448095.0,
+        -758295.0
+      ],
+      "pixel_size": [
+        30.0,
+        30.0
+      ],
+      "tags": {
+        "product_id": "LC81200652016248LGN01",
+        "source": "Microsoft Planetary Computer STAC landsat-c2-l2 (USGS Landsat C2 L2)",
+        "stac_item": "LC08_L2SP_120065_20160904_02_T1",
+        "values": "DN asli C2 L2 (belum di-scale). SR = DN*0.0000275-0.2",
+        "AREA_OR_POINT": "Area"
+      },
+      "descriptions": [
+        "SR_B2",
+        "SR_B3",
+        "SR_B4",
+        "SR_B5",
+        "SR_B6",
+        "SR_B7",
+        "QA_PIXEL"
+      ],
+      "size_bytes": 1176024,
+      "sha256": "75df290aaec9f64ee8b1cb6f4f9e1bec0edae370f8841715ca278d335e11b3b7"
+    },
+    "landsat_2016_SR_masked_clipped.tif": {
+      "path": "outputs\\preprocessed\\landsat_2016_SR_masked_clipped.tif",
+      "width": 333,
+      "height": 333,
+      "count": 6,
+      "dtypes": [
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32"
+      ],
+      "crs": "EPSG:32649",
+      "nodata": "nan",
+      "transform": [
+        30.0,
+        0.0,
+        438105.0,
+        0.0,
+        -30.0,
+        -758295.0
+      ],
+      "bounds": [
+        438105.0,
+        -768285.0,
+        448095.0,
+        -758295.0
+      ],
+      "pixel_size": [
+        30.0,
+        30.0
+      ],
+      "tags": {
+        "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+        "qa_masked_bits": "0 fill,1 dilated cloud,2 cirrus,3 cloud,4 cloud shadow",
+        "scaling": "SR = DN*2.75e-05 + (-0.2)",
+        "units": "surface reflectance (unitless)",
+        "year": "2016",
+        "AREA_OR_POINT": "Area"
+      },
+      "descriptions": [
+        "SR_B2_Blue",
+        "SR_B3_Green",
+        "SR_B4_Red",
+        "SR_B5_NIR",
+        "SR_B6_SWIR1",
+        "SR_B7_SWIR2"
+      ],
+      "size_bytes": 1667123,
+      "sha256": "1e580efb4a5a7ab9af866e8a8c0216799a9f1b8000492fbef7144cfc4f3e6285"
+    },
+    "landsat_2016_valid_mask.tif": {
+      "path": "outputs\\preprocessed\\landsat_2016_valid_mask.tif",
+      "width": 333,
+      "height": 333,
+      "count": 1,
+      "dtypes": [
+        "uint8"
+      ],
+      "crs": "EPSG:32649",
+      "nodata": "None",
+      "transform": [
+        30.0,
+        0.0,
+        438105.0,
+        0.0,
+        -30.0,
+        -758295.0
+      ],
+      "bounds": [
+        438105.0,
+        -768285.0,
+        448095.0,
+        -758295.0
+      ],
+      "pixel_size": [
+        30.0,
+        30.0
+      ],
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "descriptions": [
+        null
+      ],
+      "size_bytes": 1493,
+      "sha256": "68540fde60ad58cd8518047fd5dde2a0cb3a58bfadef162dd8735bc22e336428"
+    },
+    "landsat_2016_NDWI.tif": {
+      "path": "outputs\\indices\\landsat_2016_NDWI.tif",
+      "width": 333,
+      "height": 333,
+      "count": 1,
+      "dtypes": [
+        "float32"
+      ],
+      "crs": "EPSG:32649",
+      "nodata": "nan",
+      "transform": [
+        30.0,
+        0.0,
+        438105.0,
+        0.0,
+        -30.0,
+        -758295.0
+      ],
+      "bounds": [
+        438105.0,
+        -768285.0,
+        448095.0,
+        -758295.0
+      ],
+      "pixel_size": [
+        30.0,
+        30.0
+      ],
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "descriptions": [
+        "NDWI"
+      ],
+      "size_bytes": 171825,
+      "sha256": "19cb8e0bfa53021575d7adb9e0673ac614d070130e4e367ad677fad26c3e76ad"
+    },
+    "landsat_2016_MNDWI.tif": {
+      "path": "outputs\\indices\\landsat_2016_MNDWI.tif",
+      "width": 333,
+      "height": 333,
+      "count": 1,
+      "dtypes": [
+        "float32"
+      ],
+      "crs": "EPSG:32649",
+      "nodata": "nan",
+      "transform": [
+        30.0,
+        0.0,
+        438105.0,
+        0.0,
+        -30.0,
+        -758295.0
+      ],
+      "bounds": [
+        438105.0,
+        -768285.0,
+        448095.0,
+        -758295.0
+      ],
+      "pixel_size": [
+        30.0,
+        30.0
+      ],
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "descriptions": [
+        "MNDWI"
+      ],
+      "size_bytes": 389852,
+      "sha256": "11176b0f3c0d206fa0dac601fc0b34c2d6cb4c22b21c4e81e66d900a32347b9b"
+    },
+    "landsat_2026_raw_SR_QA.tif": {
+      "path": "dataset\\landsat_2026\\landsat_2026_raw_SR_QA.tif",
+      "width": 333,
+      "height": 333,
+      "count": 7,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "crs": "EPSG:32649",
+      "nodata": "0.0",
+      "transform": [
+        30.0,
+        0.0,
+        438105.0,
+        0.0,
+        -30.0,
+        -758295.0
+      ],
+      "bounds": [
+        438105.0,
+        -768285.0,
+        448095.0,
+        -758295.0
+      ],
+      "pixel_size": [
+        30.0,
+        30.0
+      ],
+      "tags": {
+        "product_id": "LC81200652026243LGN00",
+        "source": "Microsoft Planetary Computer STAC landsat-c2-l2 (USGS Landsat C2 L2)",
+        "stac_item": "LC08_L2SP_120065_20260831_02_T1",
+        "values": "DN asli C2 L2 (belum di-scale). SR = DN*0.0000275-0.2",
+        "AREA_OR_POINT": "Area"
+      },
+      "descriptions": [
+        "SR_B2",
+        "SR_B3",
+        "SR_B4",
+        "SR_B5",
+        "SR_B6",
+        "SR_B7",
+        "QA_PIXEL"
+      ],
+      "size_bytes": 1190179,
+      "sha256": "f1ac6528129db42fb22d3dcb3d74c32b0de958049431b134c8248c30bf1309ff"
+    },
+    "landsat_2026_SR_masked_clipped.tif": {
+      "path": "outputs\\preprocessed\\landsat_2026_SR_masked_clipped.tif",
+      "width": 333,
+      "height": 333,
+      "count": 6,
+      "dtypes": [
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32"
+      ],
+      "crs": "EPSG:32649",
+      "nodata": "nan",
+      "transform": [
+        30.0,
+        0.0,
+        438105.0,
+        0.0,
+        -30.0,
+        -758295.0
+      ],
+      "bounds": [
+        438105.0,
+        -768285.0,
+        448095.0,
+        -758295.0
+      ],
+      "pixel_size": [
+        30.0,
+        30.0
+      ],
+      "tags": {
+        "attribution": "Landsat imagery courtesy of the U.S. Geological Survey",
+        "qa_masked_bits": "0 fill,1 dilated cloud,2 cirrus,3 cloud,4 cloud shadow",
+        "scaling": "SR = DN*2.75e-05 + (-0.2)",
+        "units": "surface reflectance (unitless)",
+        "year": "2026",
+        "AREA_OR_POINT": "Area"
+      },
+      "descriptions": [
+        "SR_B2_Blue",
+        "SR_B3_Green",
+        "SR_B4_Red",
+        "SR_B5_NIR",
+        "SR_B6_SWIR1",
+        "SR_B7_SWIR2"
+      ],
+      "size_bytes": 1650253,
+      "sha256": "a16a185c1a358749595b23ca50e02dd6ef28c2d9e17724dc9e4c8316606c22ea"
+    },
+    "landsat_2026_valid_mask.tif": {
+      "path": "outputs\\preprocessed\\landsat_2026_valid_mask.tif",
+      "width": 333,
+      "height": 333,
+      "count": 1,
+      "dtypes": [
+        "uint8"
+      ],
+      "crs": "EPSG:32649",
+      "nodata": "None",
+      "transform": [
+        30.0,
+        0.0,
+        438105.0,
+        0.0,
+        -30.0,
+        -758295.0
+      ],
+      "bounds": [
+        438105.0,
+        -768285.0,
+        448095.0,
+        -758295.0
+      ],
+      "pixel_size": [
+        30.0,
+        30.0
+      ],
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "descriptions": [
+        null
+      ],
+      "size_bytes": 2777,
+      "sha256": "1deae9b67ee0195e3b90cb15689cbe7006395b75fbe2891ad3c9a1ca129cac68"
+    },
+    "landsat_2026_NDWI.tif": {
+      "path": "outputs\\indices\\landsat_2026_NDWI.tif",
+      "width": 333,
+      "height": 333,
+      "count": 1,
+      "dtypes": [
+        "float32"
+      ],
+      "crs": "EPSG:32649",
+      "nodata": "nan",
+      "transform": [
+        30.0,
+        0.0,
+        438105.0,
+        0.0,
+        -30.0,
+        -758295.0
+      ],
+      "bounds": [
+        438105.0,
+        -768285.0,
+        448095.0,
+        -758295.0
+      ],
+      "pixel_size": [
+        30.0,
+        30.0
+      ],
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "descriptions": [
+        "NDWI"
+      ],
+      "size_bytes": 194051,
+      "sha256": "a0037e427bca19890c276949e3f842783cc1bbd2803d9e893677322aff7b3415"
+    },
+    "landsat_2026_MNDWI.tif": {
+      "path": "outputs\\indices\\landsat_2026_MNDWI.tif",
+      "width": 333,
+      "height": 333,
+      "count": 1,
+      "dtypes": [
+        "float32"
+      ],
+      "crs": "EPSG:32649",
+      "nodata": "nan",
+      "transform": [
+        30.0,
+        0.0,
+        438105.0,
+        0.0,
+        -30.0,
+        -758295.0
+      ],
+      "bounds": [
+        438105.0,
+        -768285.0,
+        448095.0,
+        -758295.0
+      ],
+      "pixel_size": [
+        30.0,
+        30.0
+      ],
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "descriptions": [
+        "MNDWI"
+      ],
+      "size_bytes": 384202,
+      "sha256": "5eeb66102547d0149a47a29606be78eda7887b1de875454bb0b3de6b597eaaee"
+    }
+  },
+  "qa_masking": {
+    "2016": {
+      "pixels_in_aoi": 109958,
+      "masked_fill": 0,
+      "masked_dilated_cloud": 0,
+      "masked_cirrus": 0,
+      "masked_cloud": 17,
+      "masked_cloud_shadow": 0,
+      "valid_pixels": 109901,
+      "valid_fraction_of_raster": 0.9911
+    },
+    "2026": {
+      "pixels_in_aoi": 109958,
+      "masked_fill": 0,
+      "masked_dilated_cloud": 1486,
+      "masked_cirrus": 0,
+      "masked_cloud": 583,
+      "masked_cloud_shadow": 1566,
+      "valid_pixels": 107060,
+      "valid_fraction_of_raster": 0.9655
+    }
+  },
+  "index_saturation": {
+    "2016": {
+      "NDWI": {
+        "n_valid": 109901,
+        "fraction_at_minus1": 0.0001,
+        "fraction_at_plus1": 0.6015,
+        "min": -1.0,
+        "max": 1.0
+      },
+      "MNDWI": {
+        "n_valid": 109901,
+        "fraction_at_minus1": 0.0001,
+        "fraction_at_plus1": 0.0027,
+        "min": -1.0,
+        "max": 1.0
+      }
+    },
+    "2026": {
+      "NDWI": {
+        "n_valid": 107060,
+        "fraction_at_minus1": 0.0,
+        "fraction_at_plus1": 0.5322,
+        "min": -1.0,
+        "max": 1.0
+      },
+      "MNDWI": {
+        "n_valid": 107060,
+        "fraction_at_minus1": 0.0,
+        "fraction_at_plus1": 0.0002,
+        "min": -1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "scene_metadata": [
+    {
+      "year": 2016,
+      "sensor": "LANDSAT_8",
+      "product_id": "LC08_L2SP_120065_20160904_20200906_02_T1",
+      "date_acquired": "2016-09-04",
+      "scene_center_time_utc": "02:48:19.5678260Z",
+      "wrs_path_row": "120/65",
+      "processing_level": "L2SP",
+      "collection_category": "T1",
+      "cloud_cover_scene_pct": 39.71,
+      "aoi_clear_fraction_qa": 0.9998,
+      "sun_elevation_deg": 58.94578058,
+      "bands": "SR_B2,SR_B3,SR_B4,SR_B5,SR_B6,SR_B7,QA_PIXEL",
+      "pixel_size_m": 30,
+      "crs_export": "EPSG:32649",
+      "source": "Microsoft Planetary Computer STAC (landsat-c2-l2) - salinan USGS Landsat C2 L2",
+      "asset_or_item_id": "planetarycomputer:landsat-c2-l2/LC08_L2SP_120065_20160904_02_T1",
+      "raw_file": "dataset/landsat_2016/landsat_2016_raw_SR_QA.tif",
+      "tide_condition": "BELUM DIKETAHUI - perlu data pasang surut (BIG/ina-sealevel) untuk jam akuisisi",
+      "selection_reason": "AOI bersih >= 90%; musim kemarau (Mei-Okt); fraksi AOI bersih tertinggi (tahun acuan)"
+    },
+    {
+      "year": 2026,
+      "sensor": "LANDSAT_8",
+      "product_id": "LC08_L2SP_120065_20260831_20260911_02_T1",
+      "date_acquired": "2026-08-31",
+      "scene_center_time_utc": "02:47:56.5337250Z",
+      "wrs_path_row": "120/65",
+      "processing_level": "L2SP",
+      "collection_category": "T1",
+      "cloud_cover_scene_pct": 9.33,
+      "aoi_clear_fraction_qa": 0.9739,
+      "sun_elevation_deg": 57.78612879,
+      "bands": "SR_B2,SR_B3,SR_B4,SR_B5,SR_B6,SR_B7,QA_PIXEL",
+      "pixel_size_m": 30,
+      "crs_export": "EPSG:32649",
+      "source": "Microsoft Planetary Computer STAC (landsat-c2-l2) - salinan USGS Landsat C2 L2",
+      "asset_or_item_id": "planetarycomputer:landsat-c2-l2/LC08_L2SP_120065_20260831_02_T1",
+      "raw_file": "dataset/landsat_2026/landsat_2026_raw_SR_QA.tif",
+      "tide_condition": "BELUM DIKETAHUI - perlu data pasang surut (BIG/ina-sealevel) untuk jam akuisisi",
+      "selection_reason": "AOI bersih >= 90%; musim kemarau (Mei-Okt); day-of-year terdekat dengan tahun acuan (selisih 5 hari)"
+    }
+  ],
+  "feature_order": [
+    "SR_B2",
+    "SR_B3",
+    "SR_B4",
+    "SR_B5",
+    "SR_B6",
+    "SR_B7",
+    "NDWI",
+    "MNDWI"
+  ],
+  "feature_stack_valid_pixels": {
+    "2016": 109901,
+    "2026": 107060
+  },
+  "status": "PASS",
+  "note": "Audit teknis; bukan validasi ilmiah label atau hasil klasifikasi."
+}

@@ -9,7 +9,7 @@ Langkah identik dengan src/gee_acquisition.py:
 - query per tahun (hanya platform landsat-8/landsat-9 agar penomoran band sama),
 - hitung fraksi AOI bersih dari QA_PIXEL (dibaca langsung dari COG pada window AOI),
 - pilih scene dengan aturan select_scenes() yang sama,
-- unduh SR_B2..SR_B7 + QA_PIXEL pada GRID ASLI Landsat (UTM 49S, 30 m), tanpa resampling,
+- unduh SR_B2..SR_B7 + QA_PIXEL pada GRID ASLI Landsat (EPSG:32649 / UTM 49N, northing negatif di belahan selatan, 30 m), tanpa resampling,
   dengan window yang di-snap ke grid piksel sehingga kedua tahun memiliki grid identik.
 """
 from __future__ import annotations

@@ -34,3 +34,89 @@ Lingkungan: Windows 11, Python 3.11 (`.venv`), library di `requirements.txt`. Py
 2. Tim mengisi `label_2016`/`label_2026` (minimal 100, idealnya 200 titik), lalu menjalankan `python -m src.classification train` atau notebook 03.
 3. (Opsional) Autentikasi GEE, lalu `python -m src.gee_acquisition --project <ID> --no-download` untuk verifikasi silang Product ID.
 4. Cari data pasang surut untuk 2016-09-04 dan 2026-08-31 sekitar 02:48 UTC.
+
+## 2026-12-03 — Sesi agent (prompt Anggota 2 — Audit, Image Processing, Segmentation, Shoreline, Visualisasi)
+
+Lingkungan: Windows 11, Python 3.12 (`rasterio 1.5.2`, `geopandas 1.2.1`, `shapely 2.2.0`, `scikit-image 0.26.0`, `scikit-learn 1.8.0`).
+
+| # | Tahap | Pemilik | Status | Perintah | Output | Catatan |
+|---|---|---|---|---|---|---|
+| 1 | Audit dataset & hasil Anggota 1 | A2 | DONE | Pemeriksaan Python `rasterio` + `geopandas` | — | Raw & preprocessed 2016/2026 terverifikasi: `EPSG:32649`, 30 m, 333×333 piksel identik; valid 99,95 % (2016) & 97,36 % (2026); pusat Desa Timbulsloko (`110,5125° BT; -6,8989° LS`) berada di dalam AOI (`98,928 km²`). CRS `EPSG:32649` disetujui A2 |
+| 2 | Audit AOI, baseline, zona tol | A2 | PARTIAL | Pemeriksaan koordinat & overlay visual | `aoi/*.geojson` | Secara teknis valid untuk pengukuran (0 transek error di baseline, 43 transek zona tol terpisah dari 60 transek pesisir alami), tetapi tetap berstatus **DRAFT** sampai disetujui seluruh anggota tim/dosen |
+| 3 | Indeks air (NDWI & MNDWI) | A2 | DONE | `python -m src.stage2` | `outputs/indices/landsat_{2016,2026}_{NDWI,MNDWI}.tif` | NDWI jenuh di +1 pada 60,0 % (2016) & 53,1 % (2026) piksel valid akibat NIR air sedikit negatif; MNDWI bimodal bersih (jenuh ≤ 0,2 %) |
+| 4 | Segmentasi & perbandingan NDWI vs MNDWI | A2 | DONE | `python -m src.stage2` | `outputs/masks/*`, `segmentation_thresholds.csv`, `ndwi_vs_mndwi_agreement.csv` | Kesepakatan NDWI vs MNDWI: **94,91 % (2016)** dan **96,13 % (2026)** pada ambang `0` (lebih konsisten daripada Otsu: 90,46 % & 83,45 %). Otsu MNDWI gagal di *plume* keruh (`0,2695` & `0,3164`) |
+| 5 | Ekstraksi garis pantai | A2 | DONE | `python -m src.stage2` | `outputs/shoreline/shoreline_{2016,2026}.geojson` | 33 segmen / total 72.554,7 m (2016) dan 29 segmen / total 35.223,4 m (2026), CRS `EPSG:32649`, bersih artefak < 300 m & batas NoData |
+| 6 | Analisis perubahan & pasang surut | A2 | PARTIAL | `python -m src.stage2` | `transect_distances_2016_2026.csv`, `area_change_2016_2026.csv`, `stage2_summary.json` | Luas (`water`): 195,66 ha daratan→perairan, 369,72 ha perairan→daratan. NSM median pesisir alami −15 m (rata-rata −276 m, n=42); zona tanggul/tol +1.570 m (n=43). **Belum divalidasi data pasang surut** (BIG/Ina-Sealevel 02:48 UTC belum tersedia) |
+| 7 | Visualisasi & perbaikan figur | A2 | DONE | `python -m src.figures` | `outputs/figures/01…08*.png` (13 figur) | Perbaikan tumpang tindih label di `02_ndwi_mndwi.png` dan `07_transect_distance_2016_2026.png`; penambahan garis `ambang=0` di `03_histogram_otsu.png`; penambahan `04_mask_NDWI_{zero,otsu}.png`, `04b_before_after_ndwi_mndwi.png`, dan `08_summary_charts_2016_2026.png` |
+| 8 | Eksekusi ulang Notebook 02 | A2 | DONE | `jupyter nbconvert --execute --inplace notebooks/02_segmentation_shoreline.ipynb` | `notebooks/02_segmentation_shoreline.ipynb` | Dieksekusi penuh tanpa error; seluruh tabel, figur baru, dan interpretasi abrasi/pasang surut/musim/sedimentasi tersimpan |
+| 9 | Verifikasi serah terima ke A3 | A2 → A3 | DONE | Pemeriksaan `CL.feature_stack` & `smoke_test.py` | — | Stack 8 fitur `(8, 333, 333)` untuk 2016 & 2026 siap; seluruh smoke test lulus |
+| 10 | Training & evaluasi Random Forest | A3 | BLOCKED | `python -m src.classification train` | — | Tetap `BLOCKED` (0/200 label terisi di `dataset/labels/reference_points.csv`; menunggu pelabelan manual manusia) |
+| 11 | Commit / push GitHub | — | NOT RUN | — | — | Menunggu persetujuan pengguna |
+
+## 2026-12-03 — Sesi finalisasi A1 & A2, perbaikan audit, validasi pasut/GEE, dan persiapan A3
+
+Lingkungan: Windows 11, Python 3.12.6 (`rasterio`, `geopandas`, `shapely`, `pyproj`, `scikit-image`, `scikit-learn`).
+
+| # | Tahap | Pemilik | Status | Perintah | Output | Catatan |
+|---|---|---|---|---|---|---|
+| 1 | Perbaikan FAIL 4.3 (konsistensi shoreline vs transek) | A2 | DONE | `python -m src.stage2` | `src/shoreline.py`, `src/measurement.py`, `shoreline_*.geojson`, `transect_distances_2016_2026.csv` | Hilangkan dilasi NoData berlebihan (`_edge_is_valid`), `MIN_LINE_LENGTH_M=60`, ukur perpotongan vektor langsung; galat titik *hit* ke vektor turun dari maks 1.262 m menjadi `< 0,05 m` |
+| 2 | Perbaikan FAIL 4.4 (zona T029, evaluasi T038/39/43, luas per zona) | A2 | DONE | `python -m src.stage2` | `src/measurement.py`, `src/stage2.py`, `area_change_2016_2026.csv`, `stage2_summary.json` | `T029` kini `tanggul_laut_tol` (45 tol, 58 alami); penandaan objektif `offshore_island_2016` & `change_context`; luas `water` dipecah per zona (`+210,51 ha` tol vs `-36,45 ha` alami) |
+| 3 | Perbaikan FAIL 5.4 & peta validasi zona | A2 | DONE | `python -m src.figures` | `src/figures.py`, `outputs/figures/07_*.png`, `08_*.png`, `09_zone_baseline_validation.png` | Arsiran zona aktual, `NaN` ditandai `×` (tidak digambar 0), grafik luas global vs zona, serta peta rekomendasi koridor tol (`DRAFT` tetap tidak diubah) |
+| 4 | Validasi geospasial & CRS (`32649` vs `32749`) | A1/A2 | PARTIAL | Pemeriksaan `pyproj` & `check_alignment()` | `documentation/geospatial_validation_report.md`, `zone_validation_report.md` | CRS `EPSG:32649` terverifikasi (`dy = +10.000.000 m` murni terhadap `32749`); `timbulsloko.geojson`, `baseline_offshore_DRAFT.geojson`, & `zona_tanggul_tol_DRAFT.geojson` menunggu persetujuan final |
+| 5 | Cek GEE & perbaikan docstring CRS | A1 | BLOCKED | `python -m src.gee_acquisition --check-only` | `src/gee_acquisition.py`, `src/stac_acquisition.py`, `documentation/gee_integration_report.md` | `earthengine-api` & kredensial belum tersedia di Python lokal; modul cross-check siap, jalur Planetary Computer tetap dipertahankan |
+| 6 | Data pasang surut resmi (IOC `sema` / BIG) | A1 | PARTIAL | Kueri API IOC `sema` (`2016-09-04` & `2026-08-31`) | `documentation/tidal_data_report.md` | Data observasi 1-menit `prs` tersedia: 2016 = `1,0677 m` (`+0,211 m` / `84,3%` rentang harian) vs 2026 = `1,6820 m` (`+0,309 m` / `92,4%` rentang harian); koreksi absolut terblokir offset re-instalasi 2022 |
+| 7 | Fasilitas & validasi pelabelan Anggota 3 | A3 | DONE | `python -m src.classification validate`, `nbconvert --execute` | `src/classification.py`, `notebooks/02b_labeling_interaktif.ipynb`, `documentation/labeling_guide.md`, `member3_preparation_report.md` | 8 kriteria validasi label aktif, komparasi Otsu + metrik per tahun siap di `train_and_evaluate()`, 200/200 titik valid; pelabelan siap dimulai (`READY`), training RF tetap `BLOCKED` menunggu label manusia |
+| 8 | Eksekusi ulang seluruh notebook & smoke test | semua | DONE | `python tests/smoke_test.py`, `jupyter nbconvert --execute --inplace` | `notebooks/01`, `02`, `02b`, `03` | Seluruh 4 notebook & smoke test lulus tanpa error |
+| 9 | Commit / push GitHub | — | NOT RUN | — | — | Menunggu persetujuan pengguna |
+
+## 2026-12-03 — Sesi agent (prompt Anggota 3 — audit fitur, pelabelan AI, RF eksploratif, shoreline, test)
+
+Lingkungan: Windows 11, Python 3.12.6 (`numpy 2.2.6`, `pandas 2.3.3`, `rasterio 1.5.2`, `scikit-learn 1.8.0`, `geopandas 1.2.1`, `scipy 1.17.1`, `matplotlib 3.10.8`).
+
+| # | Tahap | Pemilik | Status | Perintah | Output | Catatan |
+|---|---|---|---|---|---|---|
+| 1 | Audit dataset & feature stack | A3 | DONE | `python -m src.member3_audit` | `outputs/metrics/member3_feature_audit.json`, `documentation/member3_feature_audit.md` | PASS: CRS `EPSG:32649`, 30 m, 333×333, grid identik, 8 fitur urut tetap, 109.901 (2016) & 107.060 (2026) piksel valid-8, valid mask cocok 100% |
+| 2 | Pelabelan berbantuan AI | A3 | DONE — provisional | `python -m src.ai_labeling build` | `dataset/labels/ai_label_recommendations.csv` (400 baris), `..._wide.csv`, `ai_label_review_queue.csv`, `ai_labeling_metadata.json` | 2016: 32 Land/165 Water/3 Uncertain; 2026: 38/160/2; status 395 `AI_PROVISIONAL` + 5 `UNCERTAIN`; 0 `HUMAN_VERIFIED` |
+| 3 | Validasi rekomendasi AI | A3 | PASS | `python -m src.ai_labeling validate` | `outputs/metrics/member3_ai_labeling_summary.json` | 400 baris, 200 titik, 85 blok 1 km, tanpa masalah pemblokir; PASS skema ≠ validasi kebenaran |
+| 4 | Antrean review manusia | A3 | DONE | (bagian `build`) | `dataset/labels/ai_label_review_queue.csv` | 78 baris prioritas P1/P2; confidence = prioritas review, bukan probabilitas terkalibrasi |
+| 5 | Verifikasi manusia | A3 + tim | BLOCKED | `template-human` → diisi manusia → `apply-human` | `dataset/labels/human_verification_template.csv` (400 baris, kosong) | 0/200 label di `reference_points.csv`; tidak ada label yang dibuat otomatis |
+| 6 | RF eksploratif (semua label provisional) | A3 | DONE — eksploratif | `python -m src.exploratory_rf all` | `outputs/metrics/EXPLORATORY_PROVISIONAL/`, `outputs/model/EXPLORATORY_PROVISIONAL/random_forest.joblib` | 395 sampel; split blok 1 km 254/141 (59/26 blok); 200 trees, `max_depth=None`, `max_features=log2`; CV F1 macro 0,9883 |
+| 7 | Evaluasi RF eksploratif | A3 | DONE — eksploratif | (sama) | `rf_evaluation.json`, `rf_metrics_test.csv`, `rf_confusion_matrix.png`, `rf_feature_importance.png` | Uji n=141: accuracy 0,9858; balanced acc 0,9648; F1 macro 0,9648; MCC 0,9295; confusion `[[15,1],[1,124]]`; bootstrap accuracy 95% CI 0,9645–1,0. **Bukan metrik penelitian** |
+| 8 | Analisis sensitivitas High+Medium | A3 | DONE — eksploratif | (bagian `all`) | `outputs/metrics/EXPLORATORY_PROVISIONAL/sensitivity_high_medium/` | 324 sampel (220/104); hanya 7 titik daratan uji; accuracy/F1 1,0 → tidak stabil, bukan validasi |
+| 9 | Prediksi raster 2016 & 2026 | A3 | DONE — eksploratif | (bagian `all`) | `outputs/classification/EXPLORATORY_PROVISIONAL/rf_landwater_{2016,2026}.tif`, `rf_water_probability_*.tif`, `rf_landwater_clean_*.tif`, `rf_sea_*.tif` | CRS/transform/shape/NoData diverifikasi; NoData sesuai valid mask; kelas 0/1/255 |
+| 10 | Perbandingan metode | A3 | DONE — eksploratif | `python -m src.exploratory_rf compare` | `method_comparison_test.csv`, `method_pixel_agreement.csv`, `method_area_comparison.csv`, `method_area_change_comparison.csv` | Titik uji: RF 0,9858 vs MNDWI>0 0,9858 vs NDWI>0 0,9929; kesepakatan piksel RF–MNDWI 94,12%/95,58%; perubahan bersih RF clean +43,20 ha vs MNDWI +174,06 ha. **Sirkular, bukan bukti superioritas** |
+| 11 | Integrasi shoreline | A3 | DONE — eksploratif | `python -m src.exploratory_rf shoreline` | `outputs/shoreline/EXPLORATORY_PROVISIONAL/`, `shoreline_integration.json`, `rf_transect_distances.csv`, `rf_vs_mndwi_transect_comparison.csv` | RF 2016 35 segmen/112.280,4 m vs MNDWI 35/73.720,3 m; median jarak RF→MNDWI 46,63 m (2016) & 21,21 m (2026); transek: 83 dibandingkan, median selisih NSM −42,2 m, 38 transek |selisih|>100 m |
+| 12 | Visualisasi eksploratif | A3 | DONE | (bagian `all`/`compare`/`shoreline`) | `outputs/figures/EXPLORATORY_PROVISIONAL/` (6 figur), `outputs/metrics/EXPLORATORY_PROVISIONAL/*.png` (3 figur) | Peta prediksi, perbandingan metode, peta beda RF–MNDWI, luas, shoreline, transek, confusion matrix, importance, metrik |
+| 13 | QA output | A3 | PASS | `python -m src.exploratory_rf qa` | `outputs/metrics/EXPLORATORY_PROVISIONAL/output_validation.json` | 47/47 pemeriksaan PASS; output final tidak dibuat; output A2 tetap ada; 0 label manusia |
+| 14 | Test integrasi A3 | A3 | PASS | `python tests/member3_test.py` | `tests/member3_test.py` | 5 kelompok test lulus: skema AI, feature stack, split+RF, raster/model, reproducibility |
+| 15 | Smoke test lama | semua | PASS | `python tests/smoke_test.py` | — | Scaling/QA, indeks, segmentasi, RF pipeline TEST ONLY lulus |
+| 16 | Training/evaluasi RF final | A3 | BLOCKED | `python -m src.classification train` | — | 0/200 label manusia; output final `outputs/model/random_forest.joblib` & `outputs/metrics/rf_evaluation.json` sengaja tidak dibuat |
+| 17 | Commit/push | — | NOT RUN | — | — | Menunggu persetujuan pengguna; tidak ada commit/push/merge/reset |
+
+### Catatan penting sesi A3
+1. **Semua hasil RF di sesi ini eksploratif.** Label sumber `AI_PROVISIONAL`/`UNCERTAIN`; tidak ada ground truth manusia. Angka tinggi akibat sirkularitas label–fitur dan sampel daratan uji yang kecil (16 titik; 5 pada 2016).
+2. **Output final tidak ditimpa.** Eksperimen memakai folder `EXPLORATORY_PROVISIONAL`; output A2 (shoreline, mask, metrik) dan AOI/baseline/zona DRAFT tidak diubah.
+3. **Shoreline RF belum stabil.** Panjang 2016 112,3 km vs MNDWI 73,7 km; perbedaan ekor panjang. Jangan mengganti shoreline A2 tanpa validasi.
+4. **Langkah berikutnya:** verifikasi manusia minimal 100–200 label (prioritas dari `ai_label_review_queue.csv`), lalu `python -m src.classification validate` dan `train`. Detail metode, angka, dan keterbatasan ada di `documentation/member_3_random_forest_report.md`.
+
+## 2026-12-03 — Sesi agent (aplikasi verifikasi manusia, rencana sampel 400 baris)
+
+Lingkungan sama (Windows 11, Python 3.12.6). Tidak ada commit/push/merge/reset.
+
+| # | Tahap | Pemilik | Status | Perintah | Output | Catatan |
+|---|---|---|---|---|---|---|
+| 1 | Audit kelayakan verifikasi | A3 | PASS | pemeriksaan skema/geospasial | — | 400 baris template, 200 titik unik, 0/200 label, 2016/2026 benar, 200/200 titik valid, raster 333×333 EPSG:32649 |
+| 2 | Rencana sampel representatif | A3 | DONE | `python -m src.verification_plan` | `dataset/labels/verification_plan.csv`, `verification_plan_summary.json` | 400 baris; minimum **246** = 140 latih + 106 uji; 25 blok uji 1 km; semua 70 AI-Land & 5 AI-Uncertain masuk; fase P1/P2/P3/P4 = 7/102/137/154 |
+| 3 | Aplikasi verifikasi browser | A3 | DONE | `python -m src.verification_app` | `src/verification_app.py`, `src/verification_ui/` | Server stdlib + SQLite; crop Landsat asli, marker, zoom, false color, spektral; blind review; simpan/revisi; backup/export/sync; health check |
+| 4 | Integritas data | A3 | PASS | `python tests/verification_test.py` | `tests/verification_test.py` | AI sumber byte-identik; `reference_points.csv` produksi tetap 0/200; tidak ada auto-verifikasi; label manual tidak ditimpa; restart persisten |
+| 5 | Holdout final | A3 | SIAP | `python -m src.classification train --holdout-plan dataset/labels/verification_plan.csv` | `src/classification.py` | 294 TRAIN / 106 TEST; 25 blok uji; tanpa tumpang tindih TRAIN/TEST; training tetap BLOCKED tanpa label |
+| 6 | Test regresi | semua | PASS | `tests/verification_test.py`, `tests/member3_test.py`, `tests/smoke_test.py` | — | Ketiga suite lulus; QA 47/47; pipeline lama utuh |
+| 7 | Validasi & training final | A3 | BLOCKED | `python -m src.classification validate`, `train --holdout-plan ...` | — | 0 label; minimal 100; model final & `rf_evaluation.json` sengaja tidak dibuat |
+| 8 | Dokumentasi | A3 | DONE | — | `documentation/verification_guide.md`, `verification_audit.md`, `labeling_guide.md`, `README.md` | Panduan bahasa Indonesia, alasan 246/400, lokasi hasil, batas risiko |
+| 9 | Commit/push | — | NOT RUN | — | — | Menunggu persetujuan pengguna |
+
+### Catatan penting sesi verifikasi
+1. **Belum ada label manusia.** Agent hanya menyediakan alat; 0/200 label tetap 0 sampai pengguna menyimpan keputusan nyata.
+2. **Target minimum 246, bukan 240.** 25 blok uji terpilih berisi 106 baris (53 titik × 2 tahun) + 140 latih. Disarankan tetap 400 baris karena hanya ada 70 baris AI-Land.
+3. **Blind review.** AI tidak dikirim ke UI sebelum keputusan pertama; setelah itu AI tampil sebagai pembanding dan koreksi tetap masuk riwayat.
+4. **Langkah berikutnya:** jalankan `python -m src.verification_app`, isi minimal 246 baris (disarankan 400), lalu `python -m src.classification validate` dan `train --holdout-plan dataset/labels/verification_plan.csv`.

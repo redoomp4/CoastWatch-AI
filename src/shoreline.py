@@ -1,20 +1,22 @@
 """Ekstraksi garis pantai sebagai vektor dari batas mask laut.
 
 Metode: kontur iso 0.5 (marching squares, skimage.measure.find_contours) pada mask laut biner,
-koordinat piksel -> koordinat peta (CRS meter raster). Segmen yang menempel pada tepi AOI
-atau area NoData dibuang karena itu batas data, bukan batas darat-air.
+koordinat piksel -> koordinat peta (CRS meter raster). Titik kontur yang tepat berbatasan dengan
+piksel NoData atau tepi raster dibuang menggunakan pemeriksaan dua piksel di kedua sisi tepi
+(tanpa dilasi NoData berlebihan agar batas darat-air yang sah di dekat awan tetap utuh).
 """
 from __future__ import annotations
 
 import geopandas as gpd
 import numpy as np
-from scipy import ndimage
 from shapely.geometry import LineString
 from skimage import measure
 
 from . import config as C
 
-MIN_LINE_LENGTH_M = 300
+# Noise < 10 piksel (0.9 ha) sudah dibuang di segmentation.py; ambang 60 m (~2 piksel) menjaga
+# pulau valid dan segmen yang terpotong awan agar tetap konsisten dengan pengukuran transek.
+MIN_LINE_LENGTH_M = 60
 
 
 def pixel_to_map(rows: np.ndarray, cols: np.ndarray, transform):
@@ -24,20 +26,31 @@ def pixel_to_map(rows: np.ndarray, cols: np.ndarray, transform):
     return x, y
 
 
+def _edge_is_valid(r: np.ndarray, c: np.ndarray, valid: np.ndarray) -> np.ndarray:
+    """Periksa apakah kedua piksel yang mengapit titik kontur iso-0.5 bernilai valid (bukan NoData/tepi)."""
+    H, W = valid.shape
+    r_half = np.abs(r - np.round(r)) > 0.25
+    c_half = np.abs(c - np.round(c)) > 0.25
+    r0 = np.where(r_half, np.floor(r).astype(int), np.round(r).astype(int))
+    r1 = np.where(r_half, np.ceil(r).astype(int), np.round(r).astype(int))
+    c0 = np.where(c_half, np.floor(c).astype(int), np.round(c).astype(int))
+    c1 = np.where(c_half, np.ceil(c).astype(int), np.round(c).astype(int))
+    in_b = (r0 >= 0) & (r1 < H) & (c0 >= 0) & (c1 < W)
+    r0c, r1c = np.clip(r0, 0, H - 1), np.clip(r1, 0, H - 1)
+    c0c, c1c = np.clip(c0, 0, W - 1), np.clip(c1, 0, W - 1)
+    not_border = (r > 0.01) & (r < H - 1.01) & (c > 0.01) & (c < W - 1.01)
+    return in_b & not_border & valid[r0c, c0c] & valid[r1c, c1c]
+
+
 def extract_shoreline(sea_class: np.ndarray, transform, crs, year: int) -> gpd.GeoDataFrame:
     """sea_class: 0 darat, 1 laut, 255 NoData."""
     valid = sea_class != 255
     sea = (sea_class == 1).astype(float)
-    # Batas yang tidak sah: tepi raster dan tepi NoData (diperlebar 1 piksel).
-    invalid = ndimage.binary_dilation(~valid, iterations=1)
-    invalid[[0, -1], :] = True
-    invalid[:, [0, -1]] = True
     lines = []
     for cont in measure.find_contours(sea, 0.5):
         r, c = cont[:, 0], cont[:, 1]
-        ok = ~invalid[np.clip(np.round(r).astype(int), 0, sea.shape[0] - 1),
-                      np.clip(np.round(c).astype(int), 0, sea.shape[1] - 1)]
-        # pecah kontur pada titik tidak sah
+        ok = _edge_is_valid(r, c, valid)
+        # pecah kontur pada titik tidak sah (batas NoData atau batas raster)
         start = None
         for i, flag in enumerate(np.append(ok, False)):
             if flag and start is None:

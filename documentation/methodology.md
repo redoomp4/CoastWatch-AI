@@ -37,11 +37,11 @@ Hasil: piksel valid 99,95 % (2016) dan 97,36 % (2026). Piksel yang tidak valid d
 - **Metode utama: MNDWI > 0.** Alasannya:
   - Histogram MNDWI bimodal (puncak darat sekitar −0,25, puncak air sekitar 0,75), tetapi sangat tidak seimbang karena air menempati sekitar 80 % AOI. Otsu menghasilkan ambang 0,270 (2016) dan 0,316 (2026), yang jatuh *di dalam* mode air, sehingga plume air keruh terklasifikasi sebagai daratan (lihat `figures/04_mask_MNDWI_otsu.png`).
   - Ambang 0 (Xu, 2006) berada di lembah antara kedua puncak. Pemeriksaan lembah histogram secara otomatis memberi 0,165 (2016) dan 0,025 (2026); lembahnya lebar dan datar.
-  - NDWI jenuh di +1 karena reflektansi NIR air bernilai negatif, sehingga NDWI kurang informatif. Kesepakatan piksel NDWI-Otsu vs MNDWI-Otsu adalah 90,5 % (2016) dan 83,5 % (2026).
-- "Laut" = komponen air terhubung terbesar. Kolam atau tambak yang tersambung ke laut pada resolusi 30 m ikut terhitung sebagai laut.
+  - NDWI jenuh di +1 (60,0 % piksel valid pada 2016 dan 53,1 % pada 2026) karena reflektansi NIR air bernilai sedikit negatif, sehingga NDWI kurang informatif. Kesepakatan piksel NDWI vs MNDWI adalah **94,91 % (2016)** dan **96,13 % (2026)** pada ambang 0, serta **90,46 % (2016)** dan **83,45 % (2026)** pada ambang Otsu (perbedaan pada ambang 0 terutama pada piksel air keruh/pantai dangkal di mana SWIR1 lebih sensitif terhadap air dibanding NIR).
+- "Laut" = komponen air terhubung terbesar (`sea`). Kolam atau tambak yang tersambung ke laut pada resolusi 30 m ikut terhitung sebagai laut; sebaliknya pada 2026, laguna/tambak yang terkurung di belakang tanggul laut/tol (~866 ha) terputus dari komponen laut terbuka sehingga tidak masuk mask `sea` (tetapi tetap terhitung air pada mask `water`). Karena itu, ekstraksi **garis pantai terluar** memakai mask `sea`, sedangkan **perhitungan luas perubahan daratan–perairan** memakai mask `water`.
 
 ## 5. Garis pantai dan perubahan (Anggota 2, `src/shoreline.py`, `src/measurement.py`)
-- Garis pantai = kontur iso-0,5 (marching squares) dari mask laut, dikonversi ke koordinat peta. Segmen yang menempel tepi AOI atau NoData dibuang, begitu juga garis < 300 m.
+- Garis pantai = kontur iso-0,5 (marching squares) dari mask laut, dikonversi ke koordinat peta. Segmen yang menempel tepi AOI atau NoData dibuang, begitu juga garis < 300 m. Total segmen garis pantai yang terekstrak: **33 segmen (72.554,7 m)** pada 2016 dan **29 segmen (35.223,4 m)** pada 2026 (penurunan panjang total terutama karena garis pantai 2026 pada segmen tanggul laut menutup banyak lekukan tambak/pulau terfragmentasi tahun 2016).
 - Transek ala DSAS: baseline lepas pantai yang lurus (DRAFT, azimut sekitar 49°), transek tiap 100 m sepanjang 7 km ke arah darat. Posisi garis pantai pada suatu tahun = **piksel daratan pertama** yang ditemui dari laut, yaitu garis pantai terluar. NSM = jarak 2016 − jarak 2026: positif berarti maju ke laut, negatif berarti mundur ke darat. EPR = NSM / 10 tahun, dengan asumsi perubahannya linier.
 - Transek dikelompokkan berdasarkan zona hasil interpretasi visual (DRAFT). Transek yang garis pantai 2026-nya jatuh di zona tanggul laut/jalan tol dipisahkan karena perubahannya antropogenik.
 
@@ -66,12 +66,45 @@ Transek yang tidak terukur menyentuh NoData (awan 2026) atau tidak menemui darat
 - Hanya dua titik waktu, sehingga EPR menganggap perubahan linier.
 - Baseline dan zona tol dibuat secara visual oleh agent (DRAFT) dan harus diverifikasi tim.
 
-## 7. Random Forest (Anggota 3, `src/classification.py`) — BLOCKED
-- Kelas 0 = daratan, 1 = perairan. Fitur: SR_B2–SR_B7, NDWI, MNDWI.
-- Label: 200 titik kandidat (140 acak seragam + 60 dalam radius 300 m dari garis pantai), dipilih **tanpa** memakai hasil klasifikasi, lalu dilabeli manual per tahun.
-- Split: GroupShuffleSplit dengan blok spasial 1 km, 30 % untuk uji, sehingga titik yang sama di dua tahun selalu berada di sisi split yang sama. Parameter: RandomForestClassifier, n_estimators 300, class_weight balanced, random_state 42.
-- Evaluasi pada data uji: confusion matrix, accuracy, precision, recall, F1 per kelas dan macro/weighted. Baseline MNDWI > 0 dan NDWI > 0 dihitung pada titik uji yang sama. Kesepakatan piksel RF vs MNDWI dihitung per tahun.
-- **Belum ada metrik** karena label referensi belum diisi. Smoke test dengan label sintetis (TEST ONLY) hanya membuktikan kodenya berjalan.
+## 7. Pelabelan dan Random Forest (Anggota 3) — FINAL BLOCKED, EKSPLORATIF DONE
+
+### 7.1 Label referensi
+- Kelas 0 = daratan, 1 = perairan. Fitur: SR_B2–SR_B7, NDWI, MNDWI (urutan tetap).
+- 200 titik kandidat (140 acak seragam + 60 dalam radius 300 m dari garis pantai), dipilih **tanpa** memakai hasil klasifikasi, lalu dilabeli manual per tahun.
+- `dataset/labels/reference_points.csv` masih berisi **0/200 label manusia**. Karena itu training/evaluasi final tetap **BLOCKED** dan output final tidak dibuat.
+
+### 7.2 Pelabelan berbantuan AI (provisional)
+- `src/ai_labeling.py` menghasilkan rekomendasi untuk 400 observasi (200 titik × 2 tahun) dari agregasi bukti: MNDWI/NDWI pusat & median 5×5, reflektansi NIR/SWIR1 relatif terhadap kuantil scene, NDVI, brightness, konsensus spasial 5×5, klaster spektral KMeans, dan cek kualitas piksel. Jarak ke garis pantai hanya dipakai untuk prioritas review.
+- Hasil: 2016 = 32 Land/165 Water/3 Uncertain; 2026 = 38/160/2. Status **395 `AI_PROVISIONAL` + 5 `UNCERTAIN`; 0 `HUMAN_VERIFIED`**. Confidence adalah prioritas review, bukan probabilitas terkalibrasi.
+- 78 baris masuk `dataset/labels/ai_label_review_queue.csv`. Rekomendasi AI **tidak pernah** otomatis menjadi ground truth; status `HUMAN_VERIFIED` hanya dapat diisi melalui `template-human` → verifikasi manusia → `apply-human`.
+- Validasi skema/integritas: PASS. Ini bukan validasi kebenaran label.
+
+### 7.3 RF eksploratif
+- `src/exploratory_rf.py` melatih RF pada 395 label provisional (tanpa 5 `UNCERTAIN`), dengan 8 fitur dan `class_weight="balanced"`, random_state 42.
+- Split: GroupShuffleSplit blok spasial 1 km, 30% uji; titik yang sama di dua tahun selalu di sisi split yang sama. Hasil: 254 train/141 test (59/26 blok); data uji hanya 16 titik daratan.
+- Tuning: StratifiedGroupKFold 3 lipatan, F1 macro, 24 kandidat; terpilih 200 trees, `max_depth=None`, `min_samples_leaf=1`, `max_features=log2` (CV F1 macro 0,9883).
+- Semua output berada di folder `EXPLORATORY_PROVISIONAL` dan tidak menimpa output final/A2.
+
+### 7.4 Hasil eksploratif (bukan metrik penelitian)
+| Metrik uji (n=141) | Nilai |
+|---|---:|
+| Accuracy | 0,9858 |
+| Balanced accuracy | 0,9648 |
+| F1 macro | 0,9648 |
+| MCC | 0,9295 |
+| ROC AUC (water) | 0,9648 |
+| Bootstrap 95% CI accuracy | 0,9645–1,0000 |
+
+- Per tahun: 2016 (n=70; 5 daratan) accuracy 1,0000; 2026 (n=71; 11 daratan) accuracy 0,9718, F1 macro 0,9462.
+- Feature importance didominasi NDWI (0,392), SR_B5/NIR (0,257), SR_B6/SWIR1 (0,178), MNDWI (0,094).
+- Sensitivitas tanpa label `Low`: 324 sampel (220/104), hanya 7 titik daratan uji, accuracy/F1 1,0 — tidak stabil.
+- Perbandingan titik uji: RF 0,9858 vs MNDWI>0 0,9858 vs NDWI>0 0,9929 vs MNDWI Otsu 0,9504 vs NDWI Otsu 0,9433. **Tidak bebas sirkularitas** karena label AI memakai indeks yang sama; bukan bukti RF lebih unggul.
+- Kesepakatan piksel RF–MNDWI 94,12% (2016) & 95,58% (2026). Perubahan bersih: RF clean +43,20 ha, MNDWI +174,06 ha, NDWI Otsu −96,75 ha — arah kesimpulan belum stabil.
+- Shoreline RF: 35 segmen/112.280,4 m (2016) dan 49/42.344,0 m (2026); median jarak ke MNDWI 46,63 m & 21,21 m, tetapi ekor hingga >1 km. Belum stabil untuk menggantikan MNDWI A2.
+
+### 7.5 Mengapa final masih BLOCKED
+Metrik tinggi di atas mengukur konsistensi RF terhadap rekomendasi AI, bukan akurasi terhadap kebenaran lapangan. Sampel daratan uji sangat kecil (16; 5 pada 2016), tidak ada holdout temporal, dan blok berdekatan masih dapat berkorelasi. Training final baru boleh dijalankan setelah label manusia terverifikasi tersedia. Detail lengkap: `documentation/member_3_random_forest_report.md`.
+
 - RF tidak mendeteksi abrasi. Kesimpulan perubahan garis pantai mengacu pada bagian 5.
 
 ## Referensi metode

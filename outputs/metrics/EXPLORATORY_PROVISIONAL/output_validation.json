@@ -1,0 +1,199 @@
+{
+  "status": "PASS",
+  "not_final": true,
+  "note": "QA teknis output eksploratif; bukan validasi akurasi atau validasi label.",
+  "checks": {
+    "exploratory_rasters_exist": {
+      "pass": true,
+      "detail": "Semua raster eksploratif ada."
+    },
+    "class_2016_grid": {
+      "pass": true,
+      "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+    },
+    "class_2016_nodata_value": {
+      "pass": true,
+      "detail": "nodata=255.0."
+    },
+    "class_2016_classes": {
+      "pass": true,
+      "detail": "Nilai unik: [0, 1, 255]."
+    },
+    "class_2016_valid_mask": {
+      "pass": true,
+      "detail": "Piksel valid=109901, valid mask=109901, selisih=0."
+    },
+    "clean_2016_grid": {
+      "pass": true,
+      "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+    },
+    "clean_2016_nodata_value": {
+      "pass": true,
+      "detail": "nodata=255.0."
+    },
+    "clean_2016_classes": {
+      "pass": true,
+      "detail": "Nilai unik: [0, 1, 255]."
+    },
+    "clean_2016_valid_mask": {
+      "pass": true,
+      "detail": "Piksel valid=109901, valid mask=109901, selisih=0."
+    },
+    "sea_2016_grid": {
+      "pass": true,
+      "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+    },
+    "sea_2016_nodata_value": {
+      "pass": true,
+      "detail": "nodata=255.0."
+    },
+    "sea_2016_classes": {
+      "pass": true,
+      "detail": "Nilai unik: [0, 1, 255]."
+    },
+    "sea_2016_valid_mask": {
+      "pass": true,
+      "detail": "Piksel valid=109901, valid mask=109901, selisih=0."
+    },
+    "probability_2016_grid": {
+      "pass": true,
+      "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+    },
+    "probability_2016_valid_mask": {
+      "pass": true,
+      "detail": "Piksel probabilitas valid=109901, valid mask=109901."
+    },
+    "probability_2016_range": {
+      "pass": true,
+      "detail": "Rentang probabilitas: [0.0000, 1.0000]."
+    },
+    "class_2026_grid": {
+      "pass": true,
+      "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+    },
+    "class_2026_nodata_value": {
+      "pass": true,
+      "detail": "nodata=255.0."
+    },
+    "class_2026_classes": {
+      "pass": true,
+      "detail": "Nilai unik: [0, 1, 255]."
+    },
+    "class_2026_valid_mask": {
+      "pass": true,
+      "detail": "Piksel valid=107060, valid mask=107060, selisih=0."
+    },
+    "clean_2026_grid": {
+      "pass": true,
+      "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+    },
+    "clean_2026_nodata_value": {
+      "pass": true,
+      "detail": "nodata=255.0."
+    },
+    "clean_2026_classes": {
+      "pass": true,
+      "detail": "Nilai unik: [0, 1, 255]."
+    },
+    "clean_2026_valid_mask": {
+      "pass": true,
+      "detail": "Piksel valid=107060, valid mask=107060, selisih=0."
+    },
+    "sea_2026_grid": {
+      "pass": true,
+      "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+    },
+    "sea_2026_nodata_value": {
+      "pass": true,
+      "detail": "nodata=255.0."
+    },
+    "sea_2026_classes": {
+      "pass": true,
+      "detail": "Nilai unik: [0, 1, 255]."
+    },
+    "sea_2026_valid_mask": {
+      "pass": true,
+      "detail": "Piksel valid=107060, valid mask=107060, selisih=0."
+    },
+    "probability_2026_grid": {
+      "pass": true,
+      "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+    },
+    "probability_2026_valid_mask": {
+      "pass": true,
+      "detail": "Piksel probabilitas valid=107060, valid mask=107060."
+    },
+    "probability_2026_range": {
+      "pass": true,
+      "detail": "Rentang probabilitas: [0.0000, 1.0000]."
+    },
+    "shoreline_rf_2016_exists": {
+      "pass": true,
+      "detail": "outputs\\shoreline\\EXPLORATORY_PROVISIONAL\\shoreline_rf_2016.geojson"
+    },
+    "shoreline_rf_2016_crs": {
+      "pass": true,
+      "detail": "CRS=EPSG:32649."
+    },
+    "shoreline_rf_2016_nonempty": {
+      "pass": true,
+      "detail": "Segmen=35, panjang total=112280.39999999998 m."
+    },
+    "shoreline_mndwi_a2_2016_exists": {
+      "pass": true,
+      "detail": "outputs\\shoreline\\shoreline_2016.geojson"
+    },
+    "shoreline_mndwi_a2_2016_crs": {
+      "pass": true,
+      "detail": "CRS=EPSG:32649."
+    },
+    "shoreline_mndwi_a2_2016_nonempty": {
+      "pass": true,
+      "detail": "Segmen=35, panjang total=73720.29999999999 m."
+    },
+    "shoreline_rf_2026_exists": {
+      "pass": true,
+      "detail": "outputs\\shoreline\\EXPLORATORY_PROVISIONAL\\shoreline_rf_2026.geojson"
+    },
+    "shoreline_rf_2026_crs": {
+      "pass": true,
+      "detail": "CRS=EPSG:32649."
+    },
+    "shoreline_rf_2026_nonempty": {
+      "pass": true,
+      "detail": "Segmen=49, panjang total=42344.0 m."
+    },
+    "shoreline_mndwi_a2_2026_exists": {
+      "pass": true,
+      "detail": "outputs\\shoreline\\shoreline_2026.geojson"
+    },
+    "shoreline_mndwi_a2_2026_crs": {
+      "pass": true,
+      "detail": "CRS=EPSG:32649."
+    },
+    "shoreline_mndwi_a2_2026_nonempty": {
+      "pass": true,
+      "detail": "Segmen=61, panjang total=41260.6 m."
+    },
+    "final_model_not_created": {
+      "pass": true,
+      "detail": "outputs\\model\\random_forest.joblib tidak ada (sesuai status BLOCKED)."
+    },
+    "final_eval_not_created": {
+      "pass": true,
+      "detail": "outputs\\metrics\\rf_evaluation.json tidak ada (sesuai status BLOCKED)."
+    },
+    "a2_comparison_outputs_exist": {
+      "pass": true,
+      "detail": "Semua output pembanding A2 ada."
+    },
+    "human_labels_still_zero": {
+      "pass": true,
+      "detail": "Label manusia terisi=0; final RF tetap BLOCKED."
+    }
+  },
+  "problems": [],
+  "warnings": [],
+  "n_checks": 47,
+  "n_pass": 47
+}

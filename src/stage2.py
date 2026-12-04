@@ -18,7 +18,8 @@ PRIMARY_INDEX = "MNDWI"
 PRIMARY_METHOD = "zero"
 # Alasan: histogram MNDWI bimodal tetapi sangat tidak seimbang (air ~80% AOI); Otsu jatuh di dalam
 # mode air (0.27-0.32) dan mengklasifikasikan plume air keruh sebagai daratan. Ambang 0 (Xu 2006)
-# berada di lembah histogram (lihat histogram_valley di segmentation_thresholds.csv).
+# terletak pada lantai lembah yang lebar dan datar (minimum numerik histogram_valley di 0.165 [2016]
+# dan 0.025 [2026]; lihat segmentation_thresholds.csv).
 
 
 def histogram_valley(index, bins=200):
@@ -45,15 +46,17 @@ def run(years=C.YEARS):
     seg["histogram_valley"] = [histogram_valley(indices.load_index(r.year, r["index"])[0]) for _, r in seg.iterrows()]
     seg.to_csv(C.METRICS_DIR / "segmentation_thresholds.csv", index=False)
 
-    # Kesepakatan NDWI vs MNDWI (Otsu) per tahun
+    # Kesepakatan NDWI vs MNDWI (ambang 0 dan Otsu) per tahun
     agree = []
-    for y in years:
-        a, _ = segmentation.load_mask(y, "NDWI", "otsu")
-        b, _ = segmentation.load_mask(y, "MNDWI", "otsu")
-        v = (a != 255) & (b != 255)
-        agree.append({"year": y, "pixel_agreement": round(float((a[v] == b[v]).mean()), 4),
-                      "ndwi_water_mndwi_land": int(((a == 1) & (b == 0)).sum()),
-                      "ndwi_land_mndwi_water": int(((a == 0) & (b == 1)).sum())})
+    for method in ["zero", "otsu"]:
+        for y in years:
+            a, _ = segmentation.load_mask(y, "NDWI", method)
+            b, _ = segmentation.load_mask(y, "MNDWI", method)
+            v = (a != 255) & (b != 255)
+            agree.append({"year": y, "method": method,
+                          "pixel_agreement": round(float((a[v] == b[v]).mean()), 4),
+                          "ndwi_water_mndwi_land": int(((a == 1) & (b == 0)).sum()),
+                          "ndwi_land_mndwi_water": int(((a == 0) & (b == 1)).sum())})
     pd.DataFrame(agree).to_csv(C.METRICS_DIR / "ndwi_vs_mndwi_agreement.csv", index=False)
 
     for y in years:
@@ -69,7 +72,7 @@ def run(years=C.YEARS):
     baseline = gpd.read_file(C.BASELINE_PATH).to_crs(prof["crs"]).geometry.iloc[0]
     zones = gpd.read_file(C.ZONES_PATH).to_crs(prof["crs"])
     tr = measurement.build_transects(baseline, prof["crs"])
-    res = measurement.measure_transects(tr, sea_arr, prof["transform"], (y0, y1), zones)
+    res = measurement.measure_transects(tr, sea_arr, prof["transform"], (y0, y1), zones, shores=shores)
     res.to_file(C.SHORELINE_DIR / f"transects_{y0}_{y1}.geojson", driver="GeoJSON")
     res.drop(columns="geometry").to_csv(C.METRICS_DIR / f"transect_distances_{y0}_{y1}.csv", index=False)
     tsum = {"semua": measurement.transect_summary(res)}
@@ -77,11 +80,17 @@ def run(years=C.YEARS):
         tsum[z] = measurement.transect_summary(g)
 
     area = {}
+    tol_mask = measurement.zone_raster_mask(zones, (prof["height"], prof["width"]), prof["transform"])
     for kind in ["water", "sea"]:
         m0, _ = segmentation.load_mask(y0, PRIMARY_INDEX, PRIMARY_METHOD, kind)
         m1, _ = segmentation.load_mask(y1, PRIMARY_INDEX, PRIMARY_METHOD, kind)
         s, chg = measurement.area_change(m0, m1)
         area[kind] = s
+        if kind == "water":
+            s_tol, _ = measurement.area_change(m0, m1, region_mask=tol_mask)
+            s_nat, _ = measurement.area_change(m0, m1, region_mask=~tol_mask)
+            area["water_tanggul_laut_tol"] = s_tol
+            area["water_pesisir_alami"] = s_nat
         p = prof.copy(); p.update(dtype="uint8", nodata=255, count=1, compress="deflate")
         with rasterio.open(C.MASKS_DIR / f"change_{y0}_{y1}_{PRIMARY_INDEX}_{kind}.tif", "w", **p) as d:
             d.write(chg, 1)
@@ -89,8 +98,10 @@ def run(years=C.YEARS):
     pd.DataFrame(area).T.rename_axis("mask").to_csv(C.METRICS_DIR / f"area_change_{y0}_{y1}.csv")
 
     summary = {"primary": f"{PRIMARY_INDEX} {PRIMARY_METHOD}", "years": [y0, y1],
-               "baseline_length_m": round(baseline.length, 1), "baseline": "aoi/baseline_offshore_DRAFT.geojson", "transects": tsum, "area_change_ha": area,
-               "shoreline_segments": {str(y): int(len(g)) for y, g in shores.items()}}
+               "baseline_length_m": round(baseline.length, 1), "baseline": "aoi/baseline_offshore_DRAFT.geojson",
+               "transects": tsum, "area_change_ha": area,
+               "shoreline_segments": {str(y): int(len(g)) for y, g in shores.items()},
+               "shoreline_total_length_m": {str(y): round(float(g.length_m.sum()), 1) for y, g in shores.items()}}
     (C.METRICS_DIR / "stage2_summary.json").write_text(json.dumps(summary, indent=2, default=float), encoding="utf-8")
     return seg, pd.DataFrame(agree), summary
 

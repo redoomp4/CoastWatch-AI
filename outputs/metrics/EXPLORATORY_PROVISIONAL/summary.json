@@ -1,0 +1,1873 @@
+{
+  "status": "EXPLORATORY_PROVISIONAL",
+  "not_final": true,
+  "note": "EKSPLORATIF: label sumber berstatus AI_PROVISIONAL/UNCERTAIN dan belum diverifikasi manusia. Metrik tidak boleh disebut akurasi penelitian atau bukti superioritas Random Forest.",
+  "created_utc": "2026-12-03T14:13:33.684632+00:00",
+  "ai_validation": {
+    "status": "PASS",
+    "n_rows": 400,
+    "n_points": 200,
+    "per_year": {
+      "2016": {
+        "n": 200,
+        "land": 32,
+        "water": 165,
+        "uncertain": 3,
+        "confidence": {
+          "High": 99,
+          "Medium": 65,
+          "Low": 33,
+          "Uncertain": 3
+        }
+      },
+      "2026": {
+        "n": 200,
+        "land": 38,
+        "water": 160,
+        "uncertain": 2,
+        "confidence": {
+          "High": 93,
+          "Medium": 67,
+          "Low": 38,
+          "Uncertain": 2
+        }
+      }
+    },
+    "class_counts": {
+      "Water": 325,
+      "Land": 70,
+      "Uncertain": 5
+    },
+    "confidence_counts": {
+      "High": 192,
+      "Medium": 132,
+      "Low": 71,
+      "Uncertain": 5
+    },
+    "status_counts": {
+      "AI_PROVISIONAL": 395,
+      "UNCERTAIN": 5
+    },
+    "spatial_blocks_1km": 85,
+    "valid_feature_points": {
+      "2016": 200,
+      "2026": 200
+    },
+    "review_queue_rows": 78,
+    "blocking_problems": [],
+    "warnings": [],
+    "note": "PASS berarti skema/integritas rekomendasi valid, BUKAN berarti label telah tervalidasi manusia."
+  },
+  "primary_experiment": {
+    "status": "EXPLORATORY_PROVISIONAL",
+    "not_final": true,
+    "variant": "all_provisional",
+    "created_utc": "2026-12-03T14:13:54.410380+00:00",
+    "note": "EKSPLORATIF: label sumber berstatus AI_PROVISIONAL/UNCERTAIN dan belum diverifikasi manusia. Metrik tidak boleh disebut akurasi penelitian atau bukti superioritas Random Forest.",
+    "label_source": "dataset\\labels\\ai_label_recommendations.csv",
+    "label_status": "AI_PROVISIONAL",
+    "confidence_counts": {
+      "High": 192,
+      "Medium": 132,
+      "Low": 71
+    },
+    "n_samples": 395,
+    "n_train": 254,
+    "n_test": 141,
+    "features": [
+      "SR_B2",
+      "SR_B3",
+      "SR_B4",
+      "SR_B5",
+      "SR_B6",
+      "SR_B7",
+      "NDWI",
+      "MNDWI"
+    ],
+    "rf_params": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": "balanced",
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "log2",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 200,
+      "n_jobs": 1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "tuning": {
+      "cv": "StratifiedGroupKFold",
+      "n_splits": 3,
+      "scoring": "f1_macro",
+      "best_score_cv_f1_macro": 0.9882824778201907,
+      "best_params": {
+        "max_depth": null,
+        "max_features": "log2",
+        "min_samples_leaf": 1,
+        "n_estimators": 200
+      },
+      "n_candidates": 24,
+      "top5": [
+        {
+          "rank_test_score": 1,
+          "mean_test_score": 0.9882824778201907,
+          "std_test_score": 0.008290724654930031,
+          "mean_train_score": 1.0,
+          "params": {
+            "max_depth": null,
+            "max_features": "log2",
+            "min_samples_leaf": 1,
+            "n_estimators": 400
+          }
+        },
+        {
+          "rank_test_score": 1,
+          "mean_test_score": 0.9882824778201907,
+          "std_test_score": 0.008290724654930031,
+          "mean_train_score": 0.9941850702428061,
+          "params": {
+            "max_depth": null,
+            "max_features": "log2",
+            "min_samples_leaf": 3,
+            "n_estimators": 200
+          }
+        },
+        {
+          "rank_test_score": 1,
+          "mean_test_score": 0.9882824778201907,
+          "std_test_score": 0.008290724654930031,
+          "mean_train_score": 1.0,
+          "params": {
+            "max_depth": null,
+            "max_features": "log2",
+            "min_samples_leaf": 1,
+            "n_estimators": 200
+          }
+        },
+        {
+          "rank_test_score": 1,
+          "mean_test_score": 0.9882824778201907,
+          "std_test_score": 0.008290724654930031,
+          "mean_train_score": 1.0,
+          "params": {
+            "max_depth": 10,
+            "max_features": "log2",
+            "min_samples_leaf": 1,
+            "n_estimators": 400
+          }
+        },
+        {
+          "rank_test_score": 1,
+          "mean_test_score": 0.9882824778201907,
+          "std_test_score": 0.008290724654930031,
+          "mean_train_score": 0.9941850702428061,
+          "params": {
+            "max_depth": 10,
+            "max_features": "log2",
+            "min_samples_leaf": 3,
+            "n_estimators": 200
+          }
+        }
+      ]
+    },
+    "split": {
+      "split_method": "GroupShuffleSplit blok spasial 1000 m",
+      "test_fraction": 0.3,
+      "random_seed_used": 42,
+      "n_samples": 395,
+      "n_train": 254,
+      "n_test": 141,
+      "n_blocks_train": 59,
+      "n_blocks_test": 26,
+      "train_blocks": [
+        43799233,
+        43799234,
+        43799235,
+        43799238,
+        43799239,
+        43799240,
+        43799241,
+        43899238,
+        43899241,
+        43999231,
+        43999232,
+        43999233,
+        43999235,
+        43999236,
+        43999237,
+        43999240,
+        44099232,
+        44099233,
+        44099234,
+        44099236,
+        44099238,
+        44099240,
+        44099241,
+        44199233,
+        44199235,
+        44199237,
+        44199238,
+        44299231,
+        44299233,
+        44299234,
+        44299235,
+        44299236,
+        44299238,
+        44399232,
+        44399233,
+        44399235,
+        44399236,
+        44399240,
+        44399241,
+        44499232,
+        44499233,
+        44499234,
+        44499236,
+        44499237,
+        44499238,
+        44499240,
+        44599233,
+        44599235,
+        44599236,
+        44599237,
+        44599240,
+        44599241,
+        44699232,
+        44699233,
+        44699237,
+        44699238,
+        44699239,
+        44699241,
+        44799233
+      ],
+      "test_blocks": [
+        43799232,
+        43799237,
+        43899232,
+        43899233,
+        43899236,
+        43899237,
+        43999234,
+        43999239,
+        44099237,
+        44099239,
+        44199232,
+        44199234,
+        44199239,
+        44199240,
+        44299232,
+        44299237,
+        44299239,
+        44399237,
+        44399238,
+        44499239,
+        44599232,
+        44599234,
+        44599238,
+        44699234,
+        44699236,
+        44699240
+      ],
+      "block_overlap": [],
+      "per_year": {
+        "2016": {
+          "train": {
+            "n": 127,
+            "land": 27,
+            "water": 100
+          },
+          "test": {
+            "n": 70,
+            "land": 5,
+            "water": 65
+          }
+        },
+        "2026": {
+          "train": {
+            "n": 127,
+            "land": 27,
+            "water": 100
+          },
+          "test": {
+            "n": 71,
+            "land": 11,
+            "water": 60
+          }
+        }
+      },
+      "class_counts": {
+        "train": {
+          "Perairan": 200,
+          "Daratan": 54
+        },
+        "test": {
+          "Perairan": 125,
+          "Daratan": 16
+        }
+      }
+    },
+    "metrics_test": {
+      "n": 141,
+      "accuracy": 0.9858156028368794,
+      "balanced_accuracy": 0.96475,
+      "precision_land": 0.9375,
+      "recall_land": 0.9375,
+      "f1_land": 0.9375,
+      "precision_water": 0.992,
+      "recall_water": 0.992,
+      "f1_water": 0.992,
+      "f1_macro": 0.96475,
+      "f1_weighted": 0.9858156028368794,
+      "mcc": 0.9295,
+      "cohen_kappa": 0.9295,
+      "confusion_matrix": [
+        [
+          15,
+          1
+        ],
+        [
+          1,
+          124
+        ]
+      ],
+      "roc_auc_water": 0.96475
+    },
+    "bootstrap_ci": {
+      "accuracy": {
+        "metric": "accuracy",
+        "ci95_low": 0.9645390070921985,
+        "ci95_high": 1.0,
+        "n_boot_valid": 1000
+      },
+      "f1_macro": {
+        "metric": "f1_macro",
+        "ci95_low": 0.8976034858387799,
+        "ci95_high": 1.0,
+        "n_boot_valid": 1000
+      }
+    },
+    "method_comparison_test": [
+      {
+        "method": "Random Forest",
+        "scope": "all",
+        "n": 141,
+        "accuracy": 0.9858156028368794,
+        "balanced_accuracy": 0.96475,
+        "precision_land": 0.9375,
+        "recall_land": 0.9375,
+        "f1_land": 0.9375,
+        "precision_water": 0.992,
+        "recall_water": 0.992,
+        "f1_water": 0.992,
+        "f1_macro": 0.96475,
+        "f1_weighted": 0.9858156028368794,
+        "mcc": 0.9295,
+        "cohen_kappa": 0.9295,
+        "roc_auc_water": 0.96475,
+        "confusion_matrix": "[[15, 1], [1, 124]]"
+      },
+      {
+        "method": "MNDWI > 0",
+        "scope": "all",
+        "n": 141,
+        "accuracy": 0.9858156028368794,
+        "balanced_accuracy": 0.9375,
+        "precision_land": 1.0,
+        "recall_land": 0.875,
+        "f1_land": 0.9333333333333333,
+        "precision_water": 0.984251968503937,
+        "recall_water": 1.0,
+        "f1_water": 0.9920634920634921,
+        "f1_macro": 0.9626984126984127,
+        "f1_weighted": 0.9853990768884386,
+        "mcc": 0.928019650891588,
+        "cohen_kappa": 0.9254362771020624,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[14, 2], [0, 125]]"
+      },
+      {
+        "method": "NDWI > 0",
+        "scope": "all",
+        "n": 141,
+        "accuracy": 0.9929078014184397,
+        "balanced_accuracy": 0.96875,
+        "precision_land": 1.0,
+        "recall_land": 0.9375,
+        "f1_land": 0.967741935483871,
+        "precision_water": 0.9920634920634921,
+        "recall_water": 1.0,
+        "f1_water": 0.9960159362549801,
+        "f1_macro": 0.9818789358694255,
+        "f1_weighted": 0.9928075390043576,
+        "mcc": 0.9643959372630745,
+        "cohen_kappa": 0.9637625289128758,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[15, 1], [0, 125]]"
+      },
+      {
+        "method": "MNDWI Otsu",
+        "scope": "all",
+        "n": 141,
+        "accuracy": 0.950354609929078,
+        "balanced_accuracy": 0.94475,
+        "precision_land": 0.7142857142857143,
+        "recall_land": 0.9375,
+        "f1_land": 0.8108108108108109,
+        "precision_water": 0.9916666666666667,
+        "recall_water": 0.952,
+        "f1_water": 0.9714285714285714,
+        "f1_macro": 0.8911196911196911,
+        "f1_weighted": 0.9532024425641448,
+        "mcc": 0.7924295822703383,
+        "cohen_kappa": 0.7828382838283828,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[15, 1], [6, 119]]"
+      },
+      {
+        "method": "NDWI Otsu",
+        "scope": "all",
+        "n": 141,
+        "accuracy": 0.9432624113475178,
+        "balanced_accuracy": 0.968,
+        "precision_land": 0.6666666666666666,
+        "recall_land": 1.0,
+        "f1_land": 0.8,
+        "precision_water": 1.0,
+        "recall_water": 0.936,
+        "f1_water": 0.9669421487603306,
+        "f1_macro": 0.8834710743801653,
+        "f1_weighted": 0.9479983588300804,
+        "mcc": 0.7899367063252599,
+        "cohen_kappa": 0.7684729064039408,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[16, 0], [8, 117]]"
+      },
+      {
+        "method": "Random Forest",
+        "scope": "2016",
+        "n": 70,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_land": 1.0,
+        "recall_land": 1.0,
+        "f1_land": 1.0,
+        "precision_water": 1.0,
+        "recall_water": 1.0,
+        "f1_water": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "roc_auc_water": 1.0,
+        "confusion_matrix": "[[5, 0], [0, 65]]"
+      },
+      {
+        "method": "MNDWI > 0",
+        "scope": "2016",
+        "n": 70,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_land": 1.0,
+        "recall_land": 1.0,
+        "f1_land": 1.0,
+        "precision_water": 1.0,
+        "recall_water": 1.0,
+        "f1_water": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[5, 0], [0, 65]]"
+      },
+      {
+        "method": "NDWI > 0",
+        "scope": "2016",
+        "n": 70,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_land": 1.0,
+        "recall_land": 1.0,
+        "f1_land": 1.0,
+        "precision_water": 1.0,
+        "recall_water": 1.0,
+        "f1_water": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[5, 0], [0, 65]]"
+      },
+      {
+        "method": "MNDWI Otsu",
+        "scope": "2016",
+        "n": 70,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_land": 1.0,
+        "recall_land": 1.0,
+        "f1_land": 1.0,
+        "precision_water": 1.0,
+        "recall_water": 1.0,
+        "f1_water": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[5, 0], [0, 65]]"
+      },
+      {
+        "method": "NDWI Otsu",
+        "scope": "2016",
+        "n": 70,
+        "accuracy": 0.9142857142857143,
+        "balanced_accuracy": 0.9538461538461538,
+        "precision_land": 0.45454545454545453,
+        "recall_land": 1.0,
+        "f1_land": 0.625,
+        "precision_water": 1.0,
+        "recall_water": 0.9076923076923077,
+        "f1_water": 0.9516129032258065,
+        "f1_macro": 0.7883064516129032,
+        "f1_weighted": 0.9282834101382489,
+        "mcc": 0.6423296759355064,
+        "cohen_kappa": 0.5841584158415841,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[5, 0], [6, 59]]"
+      },
+      {
+        "method": "Random Forest",
+        "scope": "2026",
+        "n": 71,
+        "accuracy": 0.971830985915493,
+        "balanced_accuracy": 0.9462121212121212,
+        "precision_land": 0.9090909090909091,
+        "recall_land": 0.9090909090909091,
+        "f1_land": 0.9090909090909091,
+        "precision_water": 0.9833333333333333,
+        "recall_water": 0.9833333333333333,
+        "f1_water": 0.9833333333333333,
+        "f1_macro": 0.9462121212121212,
+        "f1_weighted": 0.971830985915493,
+        "mcc": 0.8924242424242425,
+        "cohen_kappa": 0.8924242424242425,
+        "roc_auc_water": 0.9484848484848485,
+        "confusion_matrix": "[[10, 1], [1, 59]]"
+      },
+      {
+        "method": "MNDWI > 0",
+        "scope": "2026",
+        "n": 71,
+        "accuracy": 0.971830985915493,
+        "balanced_accuracy": 0.9090909090909092,
+        "precision_land": 1.0,
+        "recall_land": 0.8181818181818182,
+        "f1_land": 0.9,
+        "precision_water": 0.967741935483871,
+        "recall_water": 1.0,
+        "f1_water": 0.9836065573770492,
+        "f1_macro": 0.9418032786885246,
+        "f1_weighted": 0.9706534287693372,
+        "mcc": 0.8898251830022487,
+        "cohen_kappa": 0.88379705400982,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[9, 2], [0, 60]]"
+      },
+      {
+        "method": "NDWI > 0",
+        "scope": "2026",
+        "n": 71,
+        "accuracy": 0.9859154929577465,
+        "balanced_accuracy": 0.9545454545454546,
+        "precision_land": 1.0,
+        "recall_land": 0.9090909090909091,
+        "f1_land": 0.9523809523809523,
+        "precision_water": 0.9836065573770492,
+        "recall_water": 1.0,
+        "f1_water": 0.9917355371900827,
+        "f1_macro": 0.9720582447855175,
+        "f1_weighted": 0.9856383479943018,
+        "mcc": 0.9456150270769185,
+        "cohen_kappa": 0.9441384736428009,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[10, 1], [0, 60]]"
+      },
+      {
+        "method": "MNDWI Otsu",
+        "scope": "2026",
+        "n": 71,
+        "accuracy": 0.9014084507042254,
+        "balanced_accuracy": 0.9045454545454545,
+        "precision_land": 0.625,
+        "recall_land": 0.9090909090909091,
+        "f1_land": 0.7407407407407407,
+        "precision_water": 0.9818181818181818,
+        "recall_water": 0.9,
+        "f1_water": 0.9391304347826087,
+        "f1_macro": 0.8399355877616748,
+        "f1_weighted": 0.9083940033113334,
+        "mcc": 0.7006932812437732,
+        "cohen_kappa": 0.6824281150159744,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[10, 1], [6, 54]]"
+      },
+      {
+        "method": "NDWI Otsu",
+        "scope": "2026",
+        "n": 71,
+        "accuracy": 0.971830985915493,
+        "balanced_accuracy": 0.9833333333333334,
+        "precision_land": 0.8461538461538461,
+        "recall_land": 1.0,
+        "f1_land": 0.9166666666666666,
+        "precision_water": 1.0,
+        "recall_water": 0.9666666666666667,
+        "f1_water": 0.9830508474576272,
+        "f1_macro": 0.9498587570621468,
+        "f1_weighted": 0.9727659743773375,
+        "mcc": 0.9044051735526052,
+        "cohen_kappa": 0.8998589562764456,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[11, 0], [2, 58]]"
+      }
+    ],
+    "feature_importance": {
+      "SR_B2": 0.0008,
+      "SR_B3": 0.0025,
+      "SR_B4": 0.0064,
+      "SR_B5": 0.2568,
+      "SR_B6": 0.1776,
+      "SR_B7": 0.07,
+      "NDWI": 0.392,
+      "MNDWI": 0.0939
+    },
+    "classification_report": {
+      "Daratan": {
+        "precision": 0.9375,
+        "recall": 0.9375,
+        "f1-score": 0.9375,
+        "support": 16.0
+      },
+      "Perairan": {
+        "precision": 0.992,
+        "recall": 0.992,
+        "f1-score": 0.992,
+        "support": 125.0
+      },
+      "accuracy": 0.9858156028368794,
+      "macro avg": {
+        "precision": 0.96475,
+        "recall": 0.96475,
+        "f1-score": 0.96475,
+        "support": 141.0
+      },
+      "weighted avg": {
+        "precision": 0.9858156028368794,
+        "recall": 0.9858156028368794,
+        "f1-score": 0.9858156028368794,
+        "support": 141.0
+      }
+    },
+    "model_path": "outputs\\model\\EXPLORATORY_PROVISIONAL\\random_forest.joblib",
+    "caveats": [
+      "Label sumber adalah rekomendasi AI provisional; tidak ada label manusia terverifikasi.",
+      "Split memakai blok spasial 1 km, tetapi blok yang berdekatan masih dapat berkorelasi spasial.",
+      "Metrik hanya berlaku untuk sampel uji provisional, bukan populasi peta.",
+      "Perbandingan dengan NDWI/MNDWI/Otsu tidak bebas sirkularitas karena label AI memakai bukti indeks.",
+      "Model tidak mendeteksi abrasi; model hanya mengklasifikasikan daratan/perairan."
+    ],
+    "predictions": {
+      "status": "EXPLORATORY_PROVISIONAL",
+      "not_final": true,
+      "predictions": [
+        {
+          "year": 2016,
+          "class_raster": "outputs\\classification\\EXPLORATORY_PROVISIONAL\\rf_landwater_2016.tif",
+          "probability_raster": "outputs\\classification\\EXPLORATORY_PROVISIONAL\\rf_water_probability_2016.tif",
+          "n_valid": 109901,
+          "class_counts": {
+            "0": 18335,
+            "1": 91566,
+            "255": 988
+          },
+          "metadata": {
+            "crs": "EPSG:32649",
+            "transform": [
+              30.0,
+              0.0,
+              438105.0,
+              0.0,
+              -30.0,
+              -758295.0
+            ],
+            "width": 333,
+            "height": 333,
+            "nodata": "255.0",
+            "dtype": "uint8",
+            "unique": [
+              0,
+              1,
+              255
+            ],
+            "n_valid": 109901,
+            "counts": {
+              "0": 18335,
+              "1": 91566,
+              "255": 988
+            }
+          }
+        },
+        {
+          "year": 2026,
+          "class_raster": "outputs\\classification\\EXPLORATORY_PROVISIONAL\\rf_landwater_2026.tif",
+          "probability_raster": "outputs\\classification\\EXPLORATORY_PROVISIONAL\\rf_water_probability_2026.tif",
+          "n_valid": 107060,
+          "class_counts": {
+            "0": 17770,
+            "1": 89290,
+            "255": 3829
+          },
+          "metadata": {
+            "crs": "EPSG:32649",
+            "transform": [
+              30.0,
+              0.0,
+              438105.0,
+              0.0,
+              -30.0,
+              -758295.0
+            ],
+            "width": 333,
+            "height": 333,
+            "nodata": "255.0",
+            "dtype": "uint8",
+            "unique": [
+              0,
+              1,
+              255
+            ],
+            "n_valid": 107060,
+            "counts": {
+              "0": 17770,
+              "1": 89290,
+              "255": 3829
+            }
+          }
+        }
+      ],
+      "cleaning": [
+        {
+          "year": 2016,
+          "clean_raster": "outputs\\classification\\EXPLORATORY_PROVISIONAL\\rf_landwater_clean_2016.tif",
+          "water_pixels": 91038,
+          "land_pixels": 18863,
+          "nodata_pixels": 988
+        },
+        {
+          "year": 2026,
+          "clean_raster": "outputs\\classification\\EXPLORATORY_PROVISIONAL\\rf_landwater_clean_2026.tif",
+          "water_pixels": 88332,
+          "land_pixels": 18728,
+          "nodata_pixels": 3829
+        }
+      ]
+    },
+    "pixel_comparison": {
+      "pixel_agreement": [
+        {
+          "year": 2016,
+          "method_a": "Random Forest",
+          "method_b": "Random Forest (clean)",
+          "n_valid": 109901,
+          "agreement": 0.9726
+        },
+        {
+          "year": 2016,
+          "method_a": "Random Forest",
+          "method_b": "MNDWI > 0",
+          "n_valid": 109901,
+          "agreement": 0.9412
+        },
+        {
+          "year": 2016,
+          "method_a": "Random Forest",
+          "method_b": "NDWI > 0",
+          "n_valid": 109901,
+          "agreement": 0.9673
+        },
+        {
+          "year": 2016,
+          "method_a": "Random Forest",
+          "method_b": "MNDWI Otsu",
+          "n_valid": 109901,
+          "agreement": 0.9603
+        },
+        {
+          "year": 2016,
+          "method_a": "Random Forest",
+          "method_b": "NDWI Otsu",
+          "n_valid": 109901,
+          "agreement": 0.9111
+        },
+        {
+          "year": 2016,
+          "method_a": "Random Forest (clean)",
+          "method_b": "MNDWI > 0",
+          "n_valid": 109901,
+          "agreement": 0.9406
+        },
+        {
+          "year": 2016,
+          "method_a": "Random Forest (clean)",
+          "method_b": "NDWI > 0",
+          "n_valid": 109901,
+          "agreement": 0.9854
+        },
+        {
+          "year": 2016,
+          "method_a": "Random Forest (clean)",
+          "method_b": "MNDWI Otsu",
+          "n_valid": 109901,
+          "agreement": 0.9704
+        },
+        {
+          "year": 2016,
+          "method_a": "Random Forest (clean)",
+          "method_b": "NDWI Otsu",
+          "n_valid": 109901,
+          "agreement": 0.9196
+        },
+        {
+          "year": 2016,
+          "method_a": "MNDWI > 0",
+          "method_b": "NDWI > 0",
+          "n_valid": 109901,
+          "agreement": 0.9491
+        },
+        {
+          "year": 2016,
+          "method_a": "MNDWI > 0",
+          "method_b": "MNDWI Otsu",
+          "n_valid": 109901,
+          "agreement": 0.956
+        },
+        {
+          "year": 2016,
+          "method_a": "MNDWI > 0",
+          "method_b": "NDWI Otsu",
+          "n_valid": 109901,
+          "agreement": 0.861
+        },
+        {
+          "year": 2016,
+          "method_a": "NDWI > 0",
+          "method_b": "MNDWI Otsu",
+          "n_valid": 109901,
+          "agreement": 0.9637
+        },
+        {
+          "year": 2016,
+          "method_a": "NDWI > 0",
+          "method_b": "NDWI Otsu",
+          "n_valid": 109901,
+          "agreement": 0.9091
+        },
+        {
+          "year": 2016,
+          "method_a": "MNDWI Otsu",
+          "method_b": "NDWI Otsu",
+          "n_valid": 109901,
+          "agreement": 0.9046
+        },
+        {
+          "year": 2026,
+          "method_a": "Random Forest",
+          "method_b": "Random Forest (clean)",
+          "n_valid": 107060,
+          "agreement": 0.9796
+        },
+        {
+          "year": 2026,
+          "method_a": "Random Forest",
+          "method_b": "MNDWI > 0",
+          "n_valid": 107060,
+          "agreement": 0.9558
+        },
+        {
+          "year": 2026,
+          "method_a": "Random Forest",
+          "method_b": "NDWI > 0",
+          "n_valid": 107060,
+          "agreement": 0.9762
+        },
+        {
+          "year": 2026,
+          "method_a": "Random Forest",
+          "method_b": "MNDWI Otsu",
+          "n_valid": 107060,
+          "agreement": 0.8745
+        },
+        {
+          "year": 2026,
+          "method_a": "Random Forest",
+          "method_b": "NDWI Otsu",
+          "n_valid": 107060,
+          "agreement": 0.9249
+        },
+        {
+          "year": 2026,
+          "method_a": "Random Forest (clean)",
+          "method_b": "MNDWI > 0",
+          "n_valid": 107060,
+          "agreement": 0.9556
+        },
+        {
+          "year": 2026,
+          "method_a": "Random Forest (clean)",
+          "method_b": "NDWI > 0",
+          "n_valid": 107060,
+          "agreement": 0.9882
+        },
+        {
+          "year": 2026,
+          "method_a": "Random Forest (clean)",
+          "method_b": "MNDWI Otsu",
+          "n_valid": 107060,
+          "agreement": 0.8835
+        },
+        {
+          "year": 2026,
+          "method_a": "Random Forest (clean)",
+          "method_b": "NDWI Otsu",
+          "n_valid": 107060,
+          "agreement": 0.9364
+        },
+        {
+          "year": 2026,
+          "method_a": "MNDWI > 0",
+          "method_b": "NDWI > 0",
+          "n_valid": 107060,
+          "agreement": 0.9613
+        },
+        {
+          "year": 2026,
+          "method_a": "MNDWI > 0",
+          "method_b": "MNDWI Otsu",
+          "n_valid": 107060,
+          "agreement": 0.8669
+        },
+        {
+          "year": 2026,
+          "method_a": "MNDWI > 0",
+          "method_b": "NDWI Otsu",
+          "n_valid": 107060,
+          "agreement": 0.8924
+        },
+        {
+          "year": 2026,
+          "method_a": "NDWI > 0",
+          "method_b": "MNDWI Otsu",
+          "n_valid": 107060,
+          "agreement": 0.8769
+        },
+        {
+          "year": 2026,
+          "method_a": "NDWI > 0",
+          "method_b": "NDWI Otsu",
+          "n_valid": 107060,
+          "agreement": 0.9273
+        },
+        {
+          "year": 2026,
+          "method_a": "MNDWI Otsu",
+          "method_b": "NDWI Otsu",
+          "n_valid": 107060,
+          "agreement": 0.8345
+        }
+      ],
+      "area": [
+        {
+          "year": 2016,
+          "method": "Random Forest",
+          "valid_pixels": 109901,
+          "valid_ha": 9891.09,
+          "water_pixels": 91566,
+          "water_ha": 8240.94,
+          "land_pixels": 18335,
+          "land_ha": 1650.15
+        },
+        {
+          "year": 2016,
+          "method": "Random Forest (clean)",
+          "valid_pixels": 109901,
+          "valid_ha": 9891.09,
+          "water_pixels": 91038,
+          "water_ha": 8193.42,
+          "land_pixels": 18863,
+          "land_ha": 1697.67
+        },
+        {
+          "year": 2016,
+          "method": "MNDWI > 0",
+          "valid_pixels": 109901,
+          "valid_ha": 9891.09,
+          "water_pixels": 97479,
+          "water_ha": 8773.11,
+          "land_pixels": 12422,
+          "land_ha": 1117.98
+        },
+        {
+          "year": 2016,
+          "method": "NDWI > 0",
+          "valid_pixels": 109901,
+          "valid_ha": 9891.09,
+          "water_pixels": 92199,
+          "water_ha": 8297.91,
+          "land_pixels": 17702,
+          "land_ha": 1593.18
+        },
+        {
+          "year": 2016,
+          "method": "MNDWI Otsu",
+          "valid_pixels": 109901,
+          "valid_ha": 9891.09,
+          "water_pixels": 92640,
+          "water_ha": 8337.6,
+          "land_pixels": 17261,
+          "land_ha": 1553.49
+        },
+        {
+          "year": 2016,
+          "method": "NDWI Otsu",
+          "valid_pixels": 109901,
+          "valid_ha": 9891.09,
+          "water_pixels": 82206,
+          "water_ha": 7398.54,
+          "land_pixels": 27695,
+          "land_ha": 2492.55
+        },
+        {
+          "year": 2026,
+          "method": "Random Forest",
+          "valid_pixels": 107060,
+          "valid_ha": 9635.4,
+          "water_pixels": 89290,
+          "water_ha": 8036.1,
+          "land_pixels": 17770,
+          "land_ha": 1599.3
+        },
+        {
+          "year": 2026,
+          "method": "Random Forest (clean)",
+          "valid_pixels": 107060,
+          "valid_ha": 9635.4,
+          "water_pixels": 88332,
+          "water_ha": 7949.88,
+          "land_pixels": 18728,
+          "land_ha": 1685.52
+        },
+        {
+          "year": 2026,
+          "method": "MNDWI > 0",
+          "valid_pixels": 107060,
+          "valid_ha": 9635.4,
+          "water_pixels": 93044,
+          "water_ha": 8373.96,
+          "land_pixels": 14016,
+          "land_ha": 1261.44
+        },
+        {
+          "year": 2026,
+          "method": "NDWI > 0",
+          "valid_pixels": 107060,
+          "valid_ha": 9635.4,
+          "water_pixels": 89299,
+          "water_ha": 8036.91,
+          "land_pixels": 17761,
+          "land_ha": 1598.49
+        },
+        {
+          "year": 2026,
+          "method": "MNDWI Otsu",
+          "valid_pixels": 107060,
+          "valid_ha": 9635.4,
+          "water_pixels": 78799,
+          "water_ha": 7091.91,
+          "land_pixels": 28261,
+          "land_ha": 2543.49
+        },
+        {
+          "year": 2026,
+          "method": "NDWI Otsu",
+          "valid_pixels": 107060,
+          "valid_ha": 9635.4,
+          "water_pixels": 81521,
+          "water_ha": 7336.89,
+          "land_pixels": 25539,
+          "land_ha": 2298.51
+        }
+      ],
+      "area_change": [
+        {
+          "method": "Random Forest (clean)",
+          "stable_land_ha": 1265.67,
+          "stable_water_ha": 7578.18,
+          "land_to_water_ha": 371.7,
+          "water_to_land_ha": 414.9,
+          "valid_area_ha": 9630.45,
+          "net_land_change_ha": 43.2
+        },
+        {
+          "method": "MNDWI > 0",
+          "stable_land_ha": 886.77,
+          "stable_water_ha": 8178.3,
+          "land_to_water_ha": 195.66,
+          "water_to_land_ha": 369.72,
+          "valid_area_ha": 9630.45,
+          "net_land_change_ha": 174.06
+        },
+        {
+          "method": "NDWI > 0",
+          "stable_land_ha": 1176.3,
+          "stable_water_ha": 7676.01,
+          "land_to_water_ha": 360.9,
+          "water_to_land_ha": 417.24,
+          "valid_area_ha": 9630.45,
+          "net_land_change_ha": 56.34
+        },
+        {
+          "method": "MNDWI Otsu",
+          "stable_land_ha": 1175.4,
+          "stable_water_ha": 6766.83,
+          "land_to_water_ha": 325.08,
+          "water_to_land_ha": 1363.14,
+          "valid_area_ha": 9630.45,
+          "net_land_change_ha": 1038.06
+        },
+        {
+          "method": "NDWI Otsu",
+          "stable_land_ha": 1815.21,
+          "stable_water_ha": 6761.79,
+          "land_to_water_ha": 575.1,
+          "water_to_land_ha": 478.35,
+          "valid_area_ha": 9630.45,
+          "net_land_change_ha": -96.75
+        }
+      ]
+    },
+    "shoreline": {
+      "status": "EXPLORATORY_PROVISIONAL",
+      "not_final": true,
+      "per_year": {
+        "2016": {
+          "rf_shoreline": "outputs\\shoreline\\EXPLORATORY_PROVISIONAL\\shoreline_rf_2016.geojson",
+          "rf_segments": 35,
+          "rf_total_length_m": 112280.4,
+          "mndwi_segments": 35,
+          "mndwi_total_length_m": 73720.3,
+          "rf_to_mndwi": {
+            "n_points": 3760,
+            "mean_m": 146.18,
+            "median_m": 46.63,
+            "p90_m": 447.31,
+            "max_m": 1098.98
+          },
+          "mndwi_to_rf": {
+            "n_points": 2475,
+            "mean_m": 38.3,
+            "median_m": 22.31,
+            "p90_m": 106.07,
+            "max_m": 324.66
+          },
+          "hausdorff_m": 1100.23
+        },
+        "2026": {
+          "rf_shoreline": "outputs\\shoreline\\EXPLORATORY_PROVISIONAL\\shoreline_rf_2026.geojson",
+          "rf_segments": 49,
+          "rf_total_length_m": 42344.0,
+          "mndwi_segments": 61,
+          "mndwi_total_length_m": 41260.6,
+          "rf_to_mndwi": {
+            "n_points": 1440,
+            "mean_m": 94.22,
+            "median_m": 21.21,
+            "p90_m": 258.57,
+            "max_m": 1029.08
+          },
+          "mndwi_to_rf": {
+            "n_points": 1410,
+            "mean_m": 97.56,
+            "median_m": 21.21,
+            "p90_m": 222.93,
+            "max_m": 1335.34
+          },
+          "hausdorff_m": 1345.16
+        }
+      },
+      "transects": {
+        "path": "outputs\\shoreline\\EXPLORATORY_PROVISIONAL\\transects_rf_2016_2026.geojson",
+        "summary": {
+          "all": {
+            "n_transects": 103,
+            "n_measured": 93,
+            "n_unmeasured": 10,
+            "mean_m": 306.1,
+            "median_m": 0.0,
+            "min_m": -3954.8,
+            "max_m": 2689.4,
+            "n_retreat": 46,
+            "n_advance": 44,
+            "n_zero": 3,
+            "mean_retreat_m": -463.7,
+            "mean_advance_m": 1131.7,
+            "mean_rate_m_per_yr": 30.61
+          },
+          "pesisir_alami": {
+            "n_transects": 58,
+            "n_measured": 51,
+            "n_unmeasured": 7,
+            "mean_m": -341.0,
+            "median_m": -138.1,
+            "min_m": -3954.8,
+            "max_m": 378.1,
+            "n_retreat": 42,
+            "n_advance": 6,
+            "n_zero": 3,
+            "mean_retreat_m": -434.2,
+            "mean_advance_m": 140.6,
+            "mean_rate_m_per_yr": -34.1
+          },
+          "tanggul_laut_tol": {
+            "n_transects": 45,
+            "n_measured": 42,
+            "n_unmeasured": 3,
+            "mean_m": 1091.9,
+            "median_m": 1197.6,
+            "min_m": -1433.6,
+            "max_m": 2689.4,
+            "n_retreat": 4,
+            "n_advance": 38,
+            "n_zero": 0,
+            "mean_retreat_m": -773.1,
+            "mean_advance_m": 1288.2,
+            "mean_rate_m_per_yr": 109.19
+          }
+        }
+      },
+      "transect_comparison": {
+        "n_transects_compared": 103,
+        "n_with_both_nsm": 83,
+        "mean_diff_m": -134.5,
+        "median_diff_m": -42.2,
+        "p10_diff_m": -988.3,
+        "p90_diff_m": 39.6,
+        "n_abs_diff_gt_100m": 38,
+        "note": "Perbedaan posisi/NSM eksploratif; bukan bukti RF lebih baik."
+      }
+    }
+  },
+  "sensitivity_high_medium": {
+    "n_samples": 324,
+    "n_train": 220,
+    "n_test": 104,
+    "metrics_test": {
+      "n": 104,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "precision_land": 1.0,
+      "recall_land": 1.0,
+      "f1_land": 1.0,
+      "precision_water": 1.0,
+      "recall_water": 1.0,
+      "f1_water": 1.0,
+      "f1_macro": 1.0,
+      "f1_weighted": 1.0,
+      "mcc": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion_matrix": [
+        [
+          7,
+          0
+        ],
+        [
+          0,
+          97
+        ]
+      ],
+      "roc_auc_water": 1.0
+    },
+    "method_comparison_test": [
+      {
+        "method": "Random Forest",
+        "scope": "all",
+        "n": 104,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_land": 1.0,
+        "recall_land": 1.0,
+        "f1_land": 1.0,
+        "precision_water": 1.0,
+        "recall_water": 1.0,
+        "f1_water": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "roc_auc_water": 1.0,
+        "confusion_matrix": "[[7, 0], [0, 97]]"
+      },
+      {
+        "method": "MNDWI > 0",
+        "scope": "all",
+        "n": 104,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_land": 1.0,
+        "recall_land": 1.0,
+        "f1_land": 1.0,
+        "precision_water": 1.0,
+        "recall_water": 1.0,
+        "f1_water": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[7, 0], [0, 97]]"
+      },
+      {
+        "method": "NDWI > 0",
+        "scope": "all",
+        "n": 104,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_land": 1.0,
+        "recall_land": 1.0,
+        "f1_land": 1.0,
+        "precision_water": 1.0,
+        "recall_water": 1.0,
+        "f1_water": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[7, 0], [0, 97]]"
+      },
+      {
+        "method": "MNDWI Otsu",
+        "scope": "all",
+        "n": 104,
+        "accuracy": 0.9711538461538461,
+        "balanced_accuracy": 0.9845360824742269,
+        "precision_land": 0.7,
+        "recall_land": 1.0,
+        "f1_land": 0.8235294117647058,
+        "precision_water": 1.0,
+        "recall_water": 0.9690721649484536,
+        "f1_water": 0.9842931937172775,
+        "f1_macro": 0.9039113027409917,
+        "f1_weighted": 0.9734725545473929,
+        "mcc": 0.8236203709622033,
+        "cohen_kappa": 0.8083538083538083,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[7, 0], [3, 94]]"
+      },
+      {
+        "method": "NDWI Otsu",
+        "scope": "all",
+        "n": 104,
+        "accuracy": 0.9423076923076923,
+        "balanced_accuracy": 0.9690721649484536,
+        "precision_land": 0.5384615384615384,
+        "recall_land": 1.0,
+        "f1_land": 0.7,
+        "precision_water": 1.0,
+        "recall_water": 0.9381443298969072,
+        "f1_water": 0.9680851063829787,
+        "f1_macro": 0.8340425531914893,
+        "f1_weighted": 0.9500409165302782,
+        "mcc": 0.7107423155935333,
+        "cohen_kappa": 0.6712328767123288,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[7, 0], [6, 91]]"
+      },
+      {
+        "method": "Random Forest",
+        "scope": "2016",
+        "n": 53,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_land": 1.0,
+        "recall_land": 1.0,
+        "f1_land": 1.0,
+        "precision_water": 1.0,
+        "recall_water": 1.0,
+        "f1_water": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "roc_auc_water": 1.0,
+        "confusion_matrix": "[[2, 0], [0, 51]]"
+      },
+      {
+        "method": "MNDWI > 0",
+        "scope": "2016",
+        "n": 53,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_land": 1.0,
+        "recall_land": 1.0,
+        "f1_land": 1.0,
+        "precision_water": 1.0,
+        "recall_water": 1.0,
+        "f1_water": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[2, 0], [0, 51]]"
+      },
+      {
+        "method": "NDWI > 0",
+        "scope": "2016",
+        "n": 53,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_land": 1.0,
+        "recall_land": 1.0,
+        "f1_land": 1.0,
+        "precision_water": 1.0,
+        "recall_water": 1.0,
+        "f1_water": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[2, 0], [0, 51]]"
+      },
+      {
+        "method": "MNDWI Otsu",
+        "scope": "2016",
+        "n": 53,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_land": 1.0,
+        "recall_land": 1.0,
+        "f1_land": 1.0,
+        "precision_water": 1.0,
+        "recall_water": 1.0,
+        "f1_water": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[2, 0], [0, 51]]"
+      },
+      {
+        "method": "NDWI Otsu",
+        "scope": "2016",
+        "n": 53,
+        "accuracy": 0.9622641509433962,
+        "balanced_accuracy": 0.9803921568627452,
+        "precision_land": 0.5,
+        "recall_land": 1.0,
+        "f1_land": 0.6666666666666666,
+        "precision_water": 1.0,
+        "recall_water": 0.9607843137254902,
+        "f1_water": 0.98,
+        "f1_macro": 0.8233333333333333,
+        "f1_weighted": 0.9681761006289308,
+        "mcc": 0.6931032800836721,
+        "cohen_kappa": 0.6490066225165563,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[2, 0], [2, 49]]"
+      },
+      {
+        "method": "Random Forest",
+        "scope": "2026",
+        "n": 51,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_land": 1.0,
+        "recall_land": 1.0,
+        "f1_land": 1.0,
+        "precision_water": 1.0,
+        "recall_water": 1.0,
+        "f1_water": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "roc_auc_water": 1.0,
+        "confusion_matrix": "[[5, 0], [0, 46]]"
+      },
+      {
+        "method": "MNDWI > 0",
+        "scope": "2026",
+        "n": 51,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_land": 1.0,
+        "recall_land": 1.0,
+        "f1_land": 1.0,
+        "precision_water": 1.0,
+        "recall_water": 1.0,
+        "f1_water": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[5, 0], [0, 46]]"
+      },
+      {
+        "method": "NDWI > 0",
+        "scope": "2026",
+        "n": 51,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision_land": 1.0,
+        "recall_land": 1.0,
+        "f1_land": 1.0,
+        "precision_water": 1.0,
+        "recall_water": 1.0,
+        "f1_water": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[5, 0], [0, 46]]"
+      },
+      {
+        "method": "MNDWI Otsu",
+        "scope": "2026",
+        "n": 51,
+        "accuracy": 0.9411764705882353,
+        "balanced_accuracy": 0.9673913043478262,
+        "precision_land": 0.625,
+        "recall_land": 1.0,
+        "f1_land": 0.7692307692307693,
+        "precision_water": 1.0,
+        "recall_water": 0.9347826086956522,
+        "f1_water": 0.9662921348314607,
+        "f1_macro": 0.867761452031115,
+        "f1_weighted": 0.9469723931059028,
+        "mcc": 0.7643553692064854,
+        "cohen_kappa": 0.7375643224699828,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[5, 0], [3, 43]]"
+      },
+      {
+        "method": "NDWI Otsu",
+        "scope": "2026",
+        "n": 51,
+        "accuracy": 0.9215686274509803,
+        "balanced_accuracy": 0.9565217391304348,
+        "precision_land": 0.5555555555555556,
+        "recall_land": 1.0,
+        "f1_land": 0.7142857142857143,
+        "precision_water": 1.0,
+        "recall_water": 0.9130434782608695,
+        "f1_water": 0.9545454545454546,
+        "f1_macro": 0.8344155844155845,
+        "f1_weighted": 0.9309905780494017,
+        "mcc": 0.7122123116119197,
+        "cohen_kappa": 0.6730769230769231,
+        "roc_auc_water": NaN,
+        "confusion_matrix": "[[5, 0], [4, 42]]"
+      }
+    ],
+    "tuning": {
+      "cv": "StratifiedGroupKFold",
+      "n_splits": 3,
+      "scoring": "f1_macro",
+      "best_score_cv_f1_macro": 1.0,
+      "best_params": {
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "n_estimators": 200
+      },
+      "n_candidates": 24,
+      "top5": [
+        {
+          "rank_test_score": 1,
+          "mean_test_score": 1.0,
+          "std_test_score": 0.0,
+          "mean_train_score": 1.0,
+          "params": {
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 1,
+            "n_estimators": 200
+          }
+        },
+        {
+          "rank_test_score": 1,
+          "mean_test_score": 1.0,
+          "std_test_score": 0.0,
+          "mean_train_score": 1.0,
+          "params": {
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 1,
+            "n_estimators": 400
+          }
+        },
+        {
+          "rank_test_score": 1,
+          "mean_test_score": 1.0,
+          "std_test_score": 0.0,
+          "mean_train_score": 1.0,
+          "params": {
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 3,
+            "n_estimators": 200
+          }
+        },
+        {
+          "rank_test_score": 1,
+          "mean_test_score": 1.0,
+          "std_test_score": 0.0,
+          "mean_train_score": 1.0,
+          "params": {
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 3,
+            "n_estimators": 400
+          }
+        },
+        {
+          "rank_test_score": 1,
+          "mean_test_score": 1.0,
+          "std_test_score": 0.0,
+          "mean_train_score": 1.0,
+          "params": {
+            "max_depth": null,
+            "max_features": "log2",
+            "min_samples_leaf": 1,
+            "n_estimators": 200
+          }
+        }
+      ]
+    }
+  },
+  "output_validation": {
+    "status": "PASS",
+    "not_final": true,
+    "note": "QA teknis output eksploratif; bukan validasi akurasi atau validasi label.",
+    "checks": {
+      "exploratory_rasters_exist": {
+        "pass": true,
+        "detail": "Semua raster eksploratif ada."
+      },
+      "class_2016_grid": {
+        "pass": true,
+        "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+      },
+      "class_2016_nodata_value": {
+        "pass": true,
+        "detail": "nodata=255.0."
+      },
+      "class_2016_classes": {
+        "pass": true,
+        "detail": "Nilai unik: [0, 1, 255]."
+      },
+      "class_2016_valid_mask": {
+        "pass": true,
+        "detail": "Piksel valid=109901, valid mask=109901, selisih=0."
+      },
+      "clean_2016_grid": {
+        "pass": true,
+        "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+      },
+      "clean_2016_nodata_value": {
+        "pass": true,
+        "detail": "nodata=255.0."
+      },
+      "clean_2016_classes": {
+        "pass": true,
+        "detail": "Nilai unik: [0, 1, 255]."
+      },
+      "clean_2016_valid_mask": {
+        "pass": true,
+        "detail": "Piksel valid=109901, valid mask=109901, selisih=0."
+      },
+      "sea_2016_grid": {
+        "pass": true,
+        "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+      },
+      "sea_2016_nodata_value": {
+        "pass": true,
+        "detail": "nodata=255.0."
+      },
+      "sea_2016_classes": {
+        "pass": true,
+        "detail": "Nilai unik: [0, 1, 255]."
+      },
+      "sea_2016_valid_mask": {
+        "pass": true,
+        "detail": "Piksel valid=109901, valid mask=109901, selisih=0."
+      },
+      "probability_2016_grid": {
+        "pass": true,
+        "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+      },
+      "probability_2016_valid_mask": {
+        "pass": true,
+        "detail": "Piksel probabilitas valid=109901, valid mask=109901."
+      },
+      "probability_2016_range": {
+        "pass": true,
+        "detail": "Rentang probabilitas: [0.0000, 1.0000]."
+      },
+      "class_2026_grid": {
+        "pass": true,
+        "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+      },
+      "class_2026_nodata_value": {
+        "pass": true,
+        "detail": "nodata=255.0."
+      },
+      "class_2026_classes": {
+        "pass": true,
+        "detail": "Nilai unik: [0, 1, 255]."
+      },
+      "class_2026_valid_mask": {
+        "pass": true,
+        "detail": "Piksel valid=107060, valid mask=107060, selisih=0."
+      },
+      "clean_2026_grid": {
+        "pass": true,
+        "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+      },
+      "clean_2026_nodata_value": {
+        "pass": true,
+        "detail": "nodata=255.0."
+      },
+      "clean_2026_classes": {
+        "pass": true,
+        "detail": "Nilai unik: [0, 1, 255]."
+      },
+      "clean_2026_valid_mask": {
+        "pass": true,
+        "detail": "Piksel valid=107060, valid mask=107060, selisih=0."
+      },
+      "sea_2026_grid": {
+        "pass": true,
+        "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+      },
+      "sea_2026_nodata_value": {
+        "pass": true,
+        "detail": "nodata=255.0."
+      },
+      "sea_2026_classes": {
+        "pass": true,
+        "detail": "Nilai unik: [0, 1, 255]."
+      },
+      "sea_2026_valid_mask": {
+        "pass": true,
+        "detail": "Piksel valid=107060, valid mask=107060, selisih=0."
+      },
+      "probability_2026_grid": {
+        "pass": true,
+        "detail": "CRS/transform/shape: EPSG:32649, (30.0, 0.0, 438105.0, 0.0, -30.0, -758295.0), (333, 333)."
+      },
+      "probability_2026_valid_mask": {
+        "pass": true,
+        "detail": "Piksel probabilitas valid=107060, valid mask=107060."
+      },
+      "probability_2026_range": {
+        "pass": true,
+        "detail": "Rentang probabilitas: [0.0000, 1.0000]."
+      },
+      "shoreline_rf_2016_exists": {
+        "pass": true,
+        "detail": "outputs\\shoreline\\EXPLORATORY_PROVISIONAL\\shoreline_rf_2016.geojson"
+      },
+      "shoreline_rf_2016_crs": {
+        "pass": true,
+        "detail": "CRS=EPSG:32649."
+      },
+      "shoreline_rf_2016_nonempty": {
+        "pass": true,
+        "detail": "Segmen=35, panjang total=112280.39999999998 m."
+      },
+      "shoreline_mndwi_a2_2016_exists": {
+        "pass": true,
+        "detail": "outputs\\shoreline\\shoreline_2016.geojson"
+      },
+      "shoreline_mndwi_a2_2016_crs": {
+        "pass": true,
+        "detail": "CRS=EPSG:32649."
+      },
+      "shoreline_mndwi_a2_2016_nonempty": {
+        "pass": true,
+        "detail": "Segmen=35, panjang total=73720.29999999999 m."
+      },
+      "shoreline_rf_2026_exists": {
+        "pass": true,
+        "detail": "outputs\\shoreline\\EXPLORATORY_PROVISIONAL\\shoreline_rf_2026.geojson"
+      },
+      "shoreline_rf_2026_crs": {
+        "pass": true,
+        "detail": "CRS=EPSG:32649."
+      },
+      "shoreline_rf_2026_nonempty": {
+        "pass": true,
+        "detail": "Segmen=49, panjang total=42344.0 m."
+      },
+      "shoreline_mndwi_a2_2026_exists": {
+        "pass": true,
+        "detail": "outputs\\shoreline\\shoreline_2026.geojson"
+      },
+      "shoreline_mndwi_a2_2026_crs": {
+        "pass": true,
+        "detail": "CRS=EPSG:32649."
+      },
+      "shoreline_mndwi_a2_2026_nonempty": {
+        "pass": true,
+        "detail": "Segmen=61, panjang total=41260.6 m."
+      },
+      "final_model_not_created": {
+        "pass": true,
+        "detail": "outputs\\model\\random_forest.joblib tidak ada (sesuai status BLOCKED)."
+      },
+      "final_eval_not_created": {
+        "pass": true,
+        "detail": "outputs\\metrics\\rf_evaluation.json tidak ada (sesuai status BLOCKED)."
+      },
+      "a2_comparison_outputs_exist": {
+        "pass": true,
+        "detail": "Semua output pembanding A2 ada."
+      },
+      "human_labels_still_zero": {
+        "pass": true,
+        "detail": "Label manusia terisi=0; final RF tetap BLOCKED."
+      }
+    },
+    "problems": [],
+    "warnings": [],
+    "n_checks": 47,
+    "n_pass": 47
+  }
+}

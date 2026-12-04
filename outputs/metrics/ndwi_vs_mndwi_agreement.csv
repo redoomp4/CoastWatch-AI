@@ -1,3 +1,5 @@
-year,pixel_agreement,ndwi_water_mndwi_land,ndwi_land_mndwi_water
-2016,0.9046,23,10457
-2026,0.8345,10219,7497
+year,method,pixel_agreement,ndwi_water_mndwi_land,ndwi_land_mndwi_water
+2016,zero,0.9491,158,5438
+2026,zero,0.9613,200,3945
+2016,otsu,0.9046,23,10457
+2026,otsu,0.8345,10219,7497

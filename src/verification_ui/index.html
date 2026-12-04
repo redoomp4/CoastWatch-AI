@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoastWatch AI — Verifikasi Label</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">CW</div>
+      <div>
+        <h1>CoastWatch AI</h1>
+        <p>Verifikasi manusia — label daratan / perairan</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <label class="reviewer-field">
+        <span>Nama pemeriksa</span>
+        <input id="reviewerInput" type="text" maxlength="80" autocomplete="name" placeholder="Contoh: Ridho">
+      </label>
+      <span id="healthBadge" class="badge badge-muted" title="Status data">memeriksa…</span>
+    </div>
+  </header>
+
+  <div id="healthBanner" class="banner banner-error" hidden>
+    <strong>Data belum siap.</strong>
+    <span id="healthBannerText"></span>
+    <button id="healthRetry" class="btn btn-small" type="button">Periksa lagi</button>
+  </div>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="Daftar sampel">
+      <section class="card progress-card">
+        <div class="card-title-row">
+          <h2>Progres</h2>
+          <span id="progressPercent" class="pill">0%</span>
+        </div>
+        <div class="progress-block">
+          <div class="progress-label"><span>Target minimum</span><strong id="minProgressText">0 / 246</strong></div>
+          <div class="progress-track"><div id="minProgressBar" class="progress-fill fill-min"></div></div>
+        </div>
+        <div class="progress-block">
+          <div class="progress-label"><span>Uji independen</span><strong id="testProgressText">0 / 106</strong></div>
+          <div class="progress-track"><div id="testProgressBar" class="progress-fill fill-test"></div></div>
+        </div>
+        <div class="progress-block">
+          <div class="progress-label"><span>Latih minimum</span><strong id="trainProgressText">0 / 140</strong></div>
+          <div class="progress-track"><div id="trainProgressBar" class="progress-fill fill-train"></div></div>
+        </div>
+        <div class="progress-block">
+          <div class="progress-label"><span>Seluruh data (disarankan)</span><strong id="allProgressText">0 / 400</strong></div>
+          <div class="progress-track"><div id="allProgressBar" class="progress-fill fill-all"></div></div>
+        </div>
+        <div id="progressNote" class="small-note">Progres tersimpan otomatis setelah setiap keputusan.</div>
+      </section>
+
+      <section class="card filters-card">
+        <div class="card-title-row">
+          <h2>Sampel</h2>
+          <button id="continueBtn" class="btn btn-small btn-primary" type="button">Lanjutkan</button>
+        </div>
+        <div class="filter-grid">
+          <label>Status
+            <select id="filterStatus">
+              <option value="all">Semua</option>
+              <option value="open">Belum diperiksa</option>
+              <option value="done">Sudah diperiksa</option>
+            </select>
+          </label>
+          <label>Tahun
+            <select id="filterYear">
+              <option value="all">Semua</option>
+              <option value="2016">2016</option>
+              <option value="2026">2026</option>
+            </select>
+          </label>
+          <label>Kelompok
+            <select id="filterGroup">
+              <option value="all">Semua</option>
+              <option value="A">A — periksa dulu</option>
+              <option value="B">B — uji independen</option>
+              <option value="C">C — latih minimum</option>
+              <option value="D">D — tambahan</option>
+            </select>
+          </label>
+          <label>Peran
+            <select id="filterSplit">
+              <option value="all">Semua</option>
+              <option value="TEST">Uji (TEST)</option>
+              <option value="TRAIN">Latih (TRAIN)</option>
+            </select>
+          </label>
+        </div>
+        <input id="searchInput" class="search-input" type="search" placeholder="Cari nomor titik…" inputmode="numeric">
+        <div class="list-summary"><span id="listCount">0 sampel</span><span id="listHint">Klik untuk membuka</span></div>
+        <div id="sampleList" class="sample-list" role="listbox" aria-label="Daftar titik"></div>
+      </section>
+    </aside>
+
+    <section class="workspace" aria-live="polite">
+      <div id="emptyState" class="empty-state card">
+        <div class="empty-mark">◎</div>
+        <h2>Pilih sampel untuk mulai</h2>
+        <p>Gunakan tombol <strong>Lanjutkan</strong> atau pilih titik di daftar kiri. Citra diambil dari raster Landsat proyek, bukan gambar internet.</p>
+        <p class="small-note">Rekomendasi AI disembunyikan sampai Anda menyimpan keputusan pertama.</p>
+      </div>
+
+      <div id="sampleView" hidden>
+        <div class="sample-head card">
+          <div>
+            <div class="eyebrow">Titik pemeriksaan</div>
+            <h2><span id="pointTitle">Titik</span> <span id="yearBadge" class="year-badge">2016</span></h2>
+            <div class="meta-line">
+              <span id="coordText">—</span>
+              <span class="dot">·</span>
+              <span id="strataText">—</span>
+              <span class="dot">·</span>
+              <span id="splitText">—</span>
+            </div>
+          </div>
+          <div class="sample-head-actions">
+            <span id="phaseBadge" class="badge">—</span>
+            <a id="pairLink" class="btn btn-small" href="#">Lihat tahun pasangan</a>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <div class="card image-card">
+            <div class="image-toolbar">
+              <div class="segmented" role="group" aria-label="Mode citra">
+                <button class="seg-btn active" data-mode="rgb" type="button">Citra asli</button>
+                <button class="seg-btn" data-mode="falsecolor" type="button">False color</button>
+              </div>
+              <div class="zoom-controls" aria-label="Perbesaran">
+                <button id="zoomOut" class="icon-btn" type="button" title="Perkecil">−</button>
+                <input id="zoomRange" type="range" min="1" max="4" step="0.25" value="1" aria-label="Zoom">
+                <button id="zoomIn" class="icon-btn" type="button" title="Perbesar">+</button>
+                <button id="zoomReset" class="btn btn-small" type="button">Reset</button>
+                <span id="zoomLabel" class="zoom-label">1.0×</span>
+              </div>
+            </div>
+
+            <div id="imageError" class="image-error" hidden>
+              <strong>Citra tidak dapat dimuat.</strong>
+              <span id="imageErrorText"></span>
+            </div>
+
+            <div id="imageScroll" class="image-scroll">
+              <div id="imageStage" class="image-stage">
+                <img id="mainImage" alt="Potongan citra satelit di sekitar titik pemeriksaan" draggable="false">
+                <div class="marker" aria-hidden="true">
+                  <span class="marker-ring"></span>
+                  <span class="marker-h"></span>
+                  <span class="marker-v"></span>
+                  <span class="marker-label">titik</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="image-caption">
+              <span id="imageCaption">—</span>
+              <span id="imageSource">Sumber: Landsat 8 OLI C2 L2 (USGS).</span>
+            </div>
+            <p class="image-legend"><strong>False color:</strong> air biasanya biru/cyan, daratan dan vegetasi gelap/hijau, tambak terlihat sebagai pola geometris. <strong>Citra asli:</strong> warna mendekati tampilan mata; air keruh bisa tampak hijau.</p>
+
+            <div class="context-row">
+              <img id="contextImage" class="context-image" alt="Konteks area sekitar 4 km">
+              <div>
+                <strong>Konteks area sekitar</strong>
+                <p class="small-note">Kotak kecil di tengah adalah posisi titik. Gunakan tampilan utama untuk detail; konteks membantu membedakan laut, tambak, dan daratan.</p>
+                <p id="sceneInfo" class="small-note">—</p>
+                <p id="contextError" class="small-note" style="color:var(--danger)" hidden></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-stack">
+            <section class="card location-card">
+              <h2>Lokasi</h2>
+              <dl class="kv">
+                <div><dt>Koordinat UTM</dt><dd id="utmText">—</dd></div>
+                <div><dt>Lintang / bujur</dt><dd id="latlonText">—</dd></div>
+                <div><dt>Blok 1 km</dt><dd id="blockText">—</dd></div>
+                <div><dt>Citra</dt><dd id="dateText">—</dd></div>
+              </dl>
+            </section>
+
+            <section class="card spectral-card">
+              <details id="spectralDetails">
+                <summary><span>Nilai spektral</span><span class="summary-hint">dari raster asli</span></summary>
+                <div class="table-wrap">
+                  <table class="spectral-table">
+                    <thead><tr><th>Saluran</th><th>Pusat</th><th>Median 5×5</th></tr></thead>
+                    <tbody id="spectralBody"></tbody>
+                  </table>
+                </div>
+                <p id="spectralNote" class="small-note">Reflectance permukaan (0–1), bukan DN.</p>
+              </details>
+            </section>
+
+            <section class="card decision-card">
+              <div class="card-title-row">
+                <h2>Keputusan Anda</h2>
+                <span id="saveState" class="badge badge-muted">Belum disimpan</span>
+              </div>
+              <p id="blindHint" class="blind-hint">Rekomendasi AI disembunyikan. Tentukan dari citra dan konteks terlebih dahulu.</p>
+
+              <div class="decision-buttons" role="group" aria-label="Pilih kelas">
+                <button class="decision-btn land" data-decision="LAND" type="button">
+                  <span class="decision-icon">▰</span>
+                  <span>LAND</span>
+                  <small>daratan</small>
+                </button>
+                <button class="decision-btn water" data-decision="WATER" type="button">
+                  <span class="decision-icon">≈</span>
+                  <span>WATER</span>
+                  <small>perairan</small>
+                </button>
+                <button class="decision-btn uncertain" data-decision="UNCERTAIN" type="button">
+                  <span class="decision-icon">?</span>
+                  <span>UNCERTAIN</span>
+                  <small>ragu</small>
+                </button>
+              </div>
+
+              <div class="form-grid">
+                <label>Keyakinan
+                  <select id="confidenceSelect">
+                    <option value="">— pilih —</option>
+                    <option value="tinggi">Tinggi</option>
+                    <option value="sedang">Sedang</option>
+                    <option value="rendah">Rendah</option>
+                  </select>
+                </label>
+                <label class="notes-field">Catatan (opsional)
+                  <textarea id="notesInput" rows="2" maxlength="2000" placeholder="Contoh: batas tambak, piksel campuran, bayangan…"></textarea>
+                </label>
+              </div>
+
+              <div class="decision-actions">
+                <button id="saveBtn" class="btn btn-primary" type="button">Simpan keputusan</button>
+                <button id="saveNextBtn" class="btn" type="button">Simpan &amp; lanjut</button>
+              </div>
+              <p class="small-note keyboard-note">Pintasan: <kbd>1</kbd> LAND · <kbd>2</kbd> WATER · <kbd>3</kbd> UNCERTAIN · <kbd>S</kbd> simpan · <kbd>N</kbd> simpan &amp; lanjut</p>
+            </section>
+
+            <section id="aiCard" class="card ai-card" hidden>
+              <div class="ai-head">
+                <h2>Rekomendasi AI</h2>
+                <span class="badge badge-ai">AI_PROVISIONAL</span>
+              </div>
+              <p class="ai-disclaimer">Pembanding saja. Rekomendasi ini tidak otomatis menjadi jawaban manusia dan tidak mengubah keputusan Anda.</p>
+              <dl class="kv">
+                <div><dt>Kelas AI</dt><dd id="aiClass">—</dd></div>
+                <div><dt>Confidence</dt><dd id="aiConfidence">—</dd></div>
+                <div><dt>Prioritas review</dt><dd id="aiPriority">—</dd></div>
+              </dl>
+              <div class="ai-reason"><strong>Alasan AI</strong><p id="aiReason">—</p></div>
+              <div class="ai-reason"><strong>Catatan ketidakpastian</strong><p id="aiUncertainty">—</p></div>
+              <p class="small-note">Anda dapat mengoreksi pilihan di atas lalu menyimpan lagi. Setiap perubahan dicatat di riwayat revisi.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="reviewerModal" class="modal" hidden>
+    <div class="modal-card">
+      <h2>Selamat datang</h2>
+      <p>Isi nama Anda. Nama ini dicatat pada setiap label agar keputusan dapat ditelusuri.</p>
+      <label>Nama pemeriksa
+        <input id="modalReviewerInput" type="text" maxlength="80" placeholder="Contoh: Ridho">
+      </label>
+      <div class="modal-actions">
+        <button id="modalStartBtn" class="btn btn-primary" type="button">Mulai memeriksa</button>
+      </div>
+      <p class="small-note">Data disimpan lokal di komputer ini. Tidak ada unggahan ke internet.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
