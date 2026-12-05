@@ -1,0 +1,19 @@
+{
+  "status": "READY_FOR_HUMAN_REVIEW",
+  "note": "Paket bukti Tahap 9 read-only terhadap dataset/labels/; label manusia diisi lewat verification_app atau 02b.",
+  "n_zones": 5,
+  "human_labels_in_reference_csv": {
+    "2016": 2,
+    "2026": 0,
+    "total": 2
+  },
+  "priority_counts": {
+    "P1": 7,
+    "P2": 102,
+    "P3_train_min": 137,
+    "TEST_holdout": 106,
+    "ai_uncertain": 5
+  },
+  "evidence_figure": "outputs/figures/stage9/01_human_validation_evidence_pack.png",
+  "checklist_csv": "outputs/metrics/stage9_doubtful_zones_checklist.csv"
+}

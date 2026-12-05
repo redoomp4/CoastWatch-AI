@@ -1,0 +1,13 @@
+mask_family,scope,sensor,transition_agreement_pct,stable_land_ha,stable_water_ha,land_to_water_ha,water_to_land_ha,valid_area_ha,net_land_change_ha
+water_vs_clean_water,all_common_valid,landsat,95.73,815.59,7367.81,189.39,341.76,8714.55,152.37
+water_vs_clean_water,all_common_valid,sentinel2,95.73,807.9,7321.06,249.17,336.42,8714.55,87.25
+water_vs_clean_water,pesisir_alami_common_valid,landsat,96.25,462.57,6086.97,175.19,136.49,6861.22,-38.7
+water_vs_clean_water,pesisir_alami_common_valid,sentinel2,96.25,462.61,6043.92,219.28,135.41,6861.22,-83.87
+water_vs_clean_water,tanggul_laut_tol_common_valid,landsat,93.8,353.02,1280.84,14.2,205.27,1853.33,191.07
+water_vs_clean_water,tanggul_laut_tol_common_valid,sentinel2,93.8,345.29,1277.14,29.89,201.01,1853.33,171.12
+sea,all_common_valid,landsat,90.01,921.72,6588.76,149.96,1054.11,8714.55,904.15
+sea,all_common_valid,sentinel2,90.01,910.79,6996.73,269.82,537.21,8714.55,267.39
+sea,pesisir_alami_common_valid,landsat,94.95,545.24,5967.19,148.79,200.0,6861.22,51.21
+sea,pesisir_alami_common_valid,sentinel2,94.95,551.15,5942.31,233.8,133.96,6861.22,-99.84
+sea,tanggul_laut_tol_common_valid,landsat,71.72,376.48,621.57,1.17,854.11,1853.33,852.94
+sea,tanggul_laut_tol_common_valid,sentinel2,71.72,359.64,1054.42,36.02,403.25,1853.33,367.23

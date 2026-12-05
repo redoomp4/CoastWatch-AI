@@ -376,3 +376,27 @@ Alasan keputusan:
 **Langkah berikutnya:**
 1. Lanjutkan **Tahap 8**: pengukuran jarak transek Sentinel-2, perbandingan luas daratan valid-bersama, serta perbandingan NSM/EPR Landsat vs Sentinel-2.
 2. Untuk **Anggota 3 (Muhammad Ridho)**: lengkapi label manusia via `python -m src.verification_app`, lalu jalankan `python -m src.classification validate` dan `train --holdout-plan dataset/labels/verification_plan.csv`.
+
+---
+
+## Pembaruan Status Setelah Tahap 8–12 — 2026-12-05
+
+> Bagian ini **menambah**, tidak mengganti, riwayat audit di atas. Rincian lengkap: `documentation/stage_8_measurement_and_multisensor_evaluation.md`, `documentation/stage_9_human_validation_pack.md`, dan `documentation/stage_11_final_report.md`.
+
+### Perubahan status 8 ketentuan tugas PCD
+
+| Ketentuan | Status sebelum (Tahap 7) | **Status kini (Tahap 8–12)** | Bukti baru | Catatan terbuka |
+|---|---|---|---|---|
+| 1–7. Citra, NDWI/MNDWI, Thresholding, Deteksi tepi, Kontur, Chain Code, Fourier | **PASS** | **PASS** (terjaga) | Tervalidasi ulang (`sentinel2_validation` 66/66, `stage7` 46/46) | AOI/baseline/zona masih `DRAFT`; datum pasut belum terkalibrasi |
+| 8. Pengukuran jarak antargaris | PARTIAL | **PASS** | `src/stage8.py`, `outputs/sentinel2/shoreline/s2_transects_2016_2026.geojson`, `s2_transect_distances_2016_2026.csv`, `s2_transect_sensitivity_2016_2026.csv`, `multisensor_transect_comparison_2016_2026.csv`, `multisensor_area_comparison_2016_2026.csv`, figur `stage8/01..04_*.png`; **46/46 PASS** (`r=0,9638`, `88,73%` kesesuaian arah pada 71 transek berpasangan) | Validasi posisi GNSS/orthophoto lapangan di luar lingkup data tersedia |
+
+### Pembaruan tabel progres tim (Tahap 1–12)
+
+| Tahap (rencana tim) | Status kini | Catatan |
+|---|---|---|
+| 1–7 | **DONE** | Seluruh pipeline akuisisi, preprocessing, segmentasi, deteksi tepi, kontur, Chain Code, dan Fourier Descriptor Landsat & Sentinel-2 tervalidasi |
+| 8. Pengukuran & evaluasi lintas sensor | **DONE** | 46/46 cek `stage8` PASS + `tests/stage8_test.py` LULUS |
+| 9. Validasi manusia & paket bukti | **READY / IN PROGRESS** | `src/stage9_evidence.py` (5 zona meragukan + figur bukti `stage9/01_*.png`) + UI lokal/Colab (`http://127.0.0.1:8765/`); pelabelan manusia oleh tim sedang berlangsung |
+| 10. Random Forest (Anggota 3) | **READY (BLOCKED oleh ambang label)** | Pipeline final (`classification.py`, `03_random_forest_training.ipynb`) dan QA eksploratif 47/47 PASS siap; otomatis terbuka begitu `>= 100` label manusia terisi |
+| 11. Laporan & presentasi | **DONE (draf lengkap)** | `documentation/stage_11_final_report.md` & `documentation/stage_11_presentation_outline.md` (12 slide, siap diperbarui angka RF final setelah Tahap 10) |
+| 12. Integrasi Google Colab | **DONE** | Ke-5 notebook (`01`, `02`, `02b`, `03`, `04_ringkasan_akhir_tahap1_12.ipynb`) berjalan end-to-end dengan auto-sync Drive & `scikit-image` cross-version compat |

@@ -6,3 +6,5 @@ __pycache__/
 credentials
 *.json.key
 .config/
+*.sqlite-shm
+*.sqlite-wal

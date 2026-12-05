@@ -1,0 +1,47 @@
+scope,check,status,detail
+s2_transects,jumlah transek = 103 & CRS EPSG:32649,PASS,n=103
+s2_transects,minimal 75% transek terukur lintas 2016-2026,PASS,measured=82/103
+s2_transects,transek dengan NoData dekat pantai (<500m) ditolak sebagai NaN,PASS,
+s2_transects,rata-rata NSM zona tanggul tol > zona pesisir alami,PASS,
+s2_area,konservasi luas clean_water_all,PASS,sum=8988.96 vs valid=8988.96
+s2_area,konservasi luas clean_water_pesisir_alami,PASS,sum=7050.38 vs valid=7050.38
+s2_area,konservasi luas clean_water_tanggul_laut_tol,PASS,sum=1938.58 vs valid=1938.58
+s2_area,konservasi luas sea_all,PASS,sum=8988.96 vs valid=8988.96
+s2_area,konservasi luas sea_pesisir_alami,PASS,sum=7050.38 vs valid=7050.38
+s2_area,konservasi luas sea_tanggul_laut_tol,PASS,sum=1938.58 vs valid=1938.58
+multisensor_area,konservasi 4-way water_vs_clean_water:all_common_valid:landsat,PASS,valid=8714.55
+multisensor_area,konservasi 4-way water_vs_clean_water:all_common_valid:sentinel2,PASS,valid=8714.55
+multisensor_area,konservasi 4-way water_vs_clean_water:pesisir_alami_common_valid:landsat,PASS,valid=6861.22
+multisensor_area,konservasi 4-way water_vs_clean_water:pesisir_alami_common_valid:sentinel2,PASS,valid=6861.22
+multisensor_area,konservasi 4-way water_vs_clean_water:tanggul_laut_tol_common_valid:landsat,PASS,valid=1853.33
+multisensor_area,konservasi 4-way water_vs_clean_water:tanggul_laut_tol_common_valid:sentinel2,PASS,valid=1853.33
+multisensor_area,konservasi 4-way sea:all_common_valid:landsat,PASS,valid=8714.55
+multisensor_area,konservasi 4-way sea:all_common_valid:sentinel2,PASS,valid=8714.55
+multisensor_area,konservasi 4-way sea:pesisir_alami_common_valid:landsat,PASS,valid=6861.22
+multisensor_area,konservasi 4-way sea:pesisir_alami_common_valid:sentinel2,PASS,valid=6861.22
+multisensor_area,konservasi 4-way sea:tanggul_laut_tol_common_valid:landsat,PASS,valid=1853.33
+multisensor_area,konservasi 4-way sea:tanggul_laut_tol_common_valid:sentinel2,PASS,valid=1853.33
+multisensor_area,luas valid-bersama identik antara LS dan S2 (water_vs_clean_water:all_common_valid),PASS,
+multisensor_area,luas valid-bersama identik antara LS dan S2 (sea:all_common_valid),PASS,
+multisensor_area,luas valid-bersama identik antara LS dan S2 (water_vs_clean_water:pesisir_alami_common_valid),PASS,
+multisensor_area,luas valid-bersama identik antara LS dan S2 (sea:pesisir_alami_common_valid),PASS,
+multisensor_area,luas valid-bersama identik antara LS dan S2 (water_vs_clean_water:tanggul_laut_tol_common_valid),PASS,
+multisensor_area,luas valid-bersama identik antara LS dan S2 (sea:tanggul_laut_tol_common_valid),PASS,
+multisensor_tr,jumlah transek berpasangan LS vs S2 >= 65,PASS,n_paired=71
+multisensor_tr,korelasi NSM Landsat vs Sentinel-2 r >= 0.70,PASS,r=0.9638
+multisensor_tr,kesesuaian arah perubahan >= 75%,PASS,agree=0.8873
+figures,figur 01_s2_transects_and_nsm_2016_2026.png ada & valid,PASS,bytes=1975117
+figures,figur 02_s2_change_map_2016_2026.png ada & valid,PASS,bytes=213316
+figures,figur 03_landsat_vs_sentinel2_transects.png ada & valid,PASS,bytes=422405
+figures,figur 04_landsat_vs_sentinel2_area_change.png ada & valid,PASS,bytes=202455
+artifacts,file transect_distances_2016_2026.csv tersedia,PASS,
+artifacts,file area_change_2016_2026.csv tersedia,PASS,
+artifacts,file stage2_summary.json tersedia,PASS,
+artifacts,file s2_transects_2016_2026.geojson tersedia,PASS,
+artifacts,file s2_transect_distances_2016_2026.csv tersedia,PASS,
+artifacts,file s2_area_change_2016_2026.csv tersedia,PASS,
+artifacts,file s2_transect_sensitivity_2016_2026.csv tersedia,PASS,
+artifacts,file multisensor_transect_comparison_2016_2026.csv tersedia,PASS,
+artifacts,file multisensor_area_comparison_2016_2026.csv tersedia,PASS,
+artifacts,file stage8_uncertainty_budget.csv tersedia,PASS,
+sensitivity,tabel sensitivitas mencakup 5 varian (termasuk Landsat),PASS,variants=5

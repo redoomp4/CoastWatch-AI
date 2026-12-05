@@ -9,18 +9,17 @@ Tugas Besar Pengolahan Citra Digital, Kelompok 4, Informatika ITK, Gasal 2026/20
 > - Semua angka jarak transek dan luas perubahan (mis. 195,66 ha daratan→perairan, 369,72 ha perairan→daratan) **belum divalidasi**: belum ada label referensi manusia, data pasang surut, maupun pemeriksaan lapangan. Angka ini juga akan berubah jika AOI, baseline, atau zona dikoreksi. Jangan dikutip sebagai hasil final.
 > - Random Forest **final** belum dilatih karena label manusia belum ada. Eksperimen RF eksploratif dengan label AI provisional sudah dijalankan, tetapi hasilnya **bukan** metrik penelitian dan tidak boleh dikutip sebagai hasil final. Lihat `documentation/member_3_random_forest_report.md`.
 
-## Status singkat (2026-12-04)
+## Status singkat (2026-12-05)
 | Tahap | Status |
 |---|---|
 | Tahap 1–4: AOI, Landsat 8, preprocessing, NDWI/MNDWI, garis pantai, transek | DONE (AOI/baseline/zona masih DRAFT) |
 | Tahap 5–6: Dataset & preprocessing Sentinel-2 L2A (2016 & 2026) | DONE (`66/66 PASS`, selisih 3–4 hari dari Landsat) |
 | Tahap 7: Segmentasi final S2, Deteksi Tepi, Kontur S2, Chain Code, Fourier | DONE (`46/46 PASS`, `tests/stage7_test.py` LULUS) |
-| Tahap 8: Pengukuran jarak transek Sentinel-2 & evaluasi lintas sensor | PARTIAL (Landsat selesai; S2 selanjutnya) |
-| Rekomendasi label AI (200 titik × 2 tahun) & Rencana Verifikasi (`400` baris) | DONE — provisional (`395 AI_PROVISIONAL + 5 UNCERTAIN`) |
-| Aplikasi verifikasi manusia (`src.verification_app`, lokal & Colab) | SIAP — terisi **1 / 400** keputusan manusia |
-| Random Forest final (Anggota 3) | **BLOCKED**: menunggu minimal 100–246 label manusia |
-| Random Forest eksploratif | DONE — `EXPLORATORY_PROVISIONAL`, QA `47/47 PASS` |
-| Google Colab & Notebook (`01`, `02`, `02b`, `03`) | DONE — dieksekusi penuh (`colab_setup.py` + `verification_app` proxy/iframe) |
+| Tahap 8: Pengukuran transek Sentinel-2, perubahan luas & evaluasi lintas sensor | **DONE** (`46/46 PASS`, `r=0,9638` LS vs S2, `tests/stage8_test.py` LULUS) |
+| Tahap 9: Paket bukti validasi manusia (`src.stage9_evidence`) & UI verifikasi (`src.verification_app`) | **READY / SEDANG BERJALAN** (pelabelan aktif via browser/Colab) |
+| Tahap 10: Random Forest final (Anggota 3) | **READY (`BLOCKED`)**: menunggu minimal 100–246 label manusia; QA eksploratif `47/47 PASS` |
+| Tahap 11: Laporan akhir & dek presentasi (`stage_11_final_report.md`, `stage_11_presentation_outline.md`) | **DONE (draf lengkap)** (diperbarui angka RF final pasca Tahap 10) |
+| Tahap 12: Integrasi Google Colab (`01`, `02`, `02b`, `03`, `04_ringkasan_akhir_tahap1_12.ipynb`) | **DONE** — dieksekusi penuh (`colab_setup.py` + kompatibilitas `scikit-image`) |
 
 Rincian lengkap ada di `documentation/execution_log.md`. Metode dan hasil ada di `documentation/methodology.md`.
 
@@ -35,6 +34,8 @@ py -3.11 -m venv .venv
 .venv\Scripts\python -m src.sentinel2_acquisition     # 4a. dataset Sentinel-2 (opsional bila sudah ada)
 .venv\Scripts\python -m src.sentinel2_preprocessing   # 4b. preprocessing & indeks Sentinel-2
 .venv\Scripts\python -m src.stage7                    # 4c. segmentasi S2, deteksi tepi, chain code, fourier
+.venv\Scripts\python -m src.stage8                    # 4d. pengukuran transek S2 & evaluasi lintas sensor
+.venv\Scripts\python -m src.stage9_evidence           # 4e. paket bukti 5 zona meragukan Tahap 9
 .venv\Scripts\python -m src.classification template   # 5. template label (sekali saja; tidak menimpa label terisi)
 .venv\Scripts\python -m src.member3_audit             # 6. audit fitur/dataset A3
 .venv\Scripts\python -m src.ai_labeling build         # 7. rekomendasi label AI (provisional)
@@ -49,9 +50,10 @@ py -3.11 -m venv .venv
 .venv\Scripts\python tests\member3_test.py            # test integrasi A3
 .venv\Scripts\python tests\sentinel2_test.py          # test Sentinel-2
 .venv\Scripts\python tests\stage7_test.py             # test Tahap 7 (edge, chain code, fourier)
+.venv\Scripts\python tests\stage8_test.py             # test Tahap 8 (transek S2, luas, lintas sensor)
 ```
 ### Menjalankan di Google Colab
-Seluruh notebook (`notebooks/01_acquisition_preprocessing.ipynb`, `02_segmentation_shoreline.ipynb`, `02b_labeling_interaktif.ipynb`, `03_random_forest_training.ipynb`) sudah dilengkapi bootstrap otomatis di sel pertama (`src/colab_setup.py`) yang memasang paket geospasial yang belum ada, meng-clone repository (atau membaca dari Google Drive bila `USE_GOOGLE_DRIVE = True`), dan menyetel `COASTWATCH_ROOT`.
+Seluruh 5 notebook (`notebooks/01_acquisition_preprocessing.ipynb`, `02_segmentation_shoreline.ipynb`, `02b_labeling_interaktif.ipynb`, `03_random_forest_training.ipynb`, `04_ringkasan_akhir_tahap1_12.ipynb`) sudah dilengkapi bootstrap otomatis di sel pertama (`src/colab_setup.py`, `USE_GOOGLE_DRIVE = True`) yang memasang paket geospasial yang belum ada, meng-clone atau memperbarui kode `src/` dari branch `main` ke Google Drive, dan menyetel `COASTWATCH_ROOT`.
 - Untuk **pelabelan Anggota 3 di Google Colab**, buka `notebooks/02b_labeling_interaktif.ipynb`, set `LAUNCH_WEB_UI = True` (otomatis memakai `proxyPort` / iframe Colab), lalu lanjutkan ke `notebooks/03_random_forest_training.ipynb` setelah label manusia mencukupi.
 - Untuk jalur GEE, lihat `documentation/gee_auth.md`.
 
@@ -76,7 +78,8 @@ src/                 config, stac_acquisition, gee_acquisition, preprocessing, i
                      shoreline, measurement, stage2, classification, figures,
                      ai_labeling, member3_audit, exploratory_rf, verification_plan, verification_app
 src/verification_ui/ UI browser verifikasi manusia (HTML/CSS/JS)
-notebooks/           01_acquisition_preprocessing, 02_segmentation_shoreline, 03_random_forest_training
+notebooks/           01_acquisition_preprocessing, 02_segmentation_shoreline, 02b_labeling_interaktif,
+                     03_random_forest_training, 04_ringkasan_akhir_tahap1_12
 outputs/             preprocessed/, indices/, masks/, shoreline/, classification/, metrics/, figures/, model/
                      (hasil RF eksploratif di subfolder EXPLORATORY_PROVISIONAL/)
 documentation/       metadata.csv, scene_candidates.csv, methodology.md, execution_log.md, labeling_guide.md,

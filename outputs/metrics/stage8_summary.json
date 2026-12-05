@@ -1,0 +1,141 @@
+{
+  "status": "DONE",
+  "checks": {
+    "total_checks": 46,
+    "pass": 46,
+    "fail": 0
+  },
+  "s2_transects": {
+    "semua": {
+      "n_transects": 103,
+      "n_measured": 82,
+      "n_unmeasured": 21,
+      "mean_m": 178.0,
+      "median_m": 49.8,
+      "min_m": -4031.6,
+      "max_m": 2979.3,
+      "n_retreat": 37,
+      "n_advance": 44,
+      "n_zero": 1,
+      "mean_retreat_m": -1048.4,
+      "mean_advance_m": 1213.4,
+      "mean_rate_m_per_yr": 17.8
+    },
+    "pesisir_alami": {
+      "n_transects": 60,
+      "n_measured": 43,
+      "n_unmeasured": 17,
+      "mean_m": -689.8,
+      "median_m": -105.5,
+      "min_m": -4031.6,
+      "max_m": 1534.7,
+      "n_retreat": 33,
+      "n_advance": 9,
+      "n_zero": 1,
+      "mean_retreat_m": -1085.2,
+      "mean_advance_m": 683.6,
+      "mean_rate_m_per_yr": -68.98
+    },
+    "tanggul_laut_tol": {
+      "n_transects": 43,
+      "n_measured": 39,
+      "n_unmeasured": 4,
+      "mean_m": 1134.9,
+      "median_m": 1450.1,
+      "min_m": -1390.8,
+      "max_m": 2979.3,
+      "n_retreat": 4,
+      "n_advance": 35,
+      "n_zero": 0,
+      "mean_retreat_m": -744.3,
+      "mean_advance_m": 1349.6,
+      "mean_rate_m_per_yr": 113.49
+    },
+    "flags_2016": {
+      "ok": 47,
+      "ok_cirrus_lepas_pantai": 40,
+      "nodata_dekat_pantai": 9,
+      "baseline bukan di laut": 3,
+      "nodata/di luar AOI": 2,
+      "tidak ada daratan": 2
+    },
+    "flags_2026": {
+      "ok": 93,
+      "baseline bukan di laut": 3,
+      "tidak ada daratan": 3,
+      "nodata_dekat_pantai": 2,
+      "ok_cirrus_lepas_pantai": 1,
+      "nodata/di luar AOI": 1
+    }
+  },
+  "multisensor_transect_comparison": {
+    "n_paired": 71,
+    "pearson_r_nsm": 0.9638,
+    "mae_nsm_m": 176.1,
+    "median_diff_nsm_m": 0.5,
+    "same_direction_pct": 88.73,
+    "n_discrepancy_gt_90m": 19,
+    "pesisir_alami_paired_n": 34,
+    "pesisir_alami_mean_ls_m": -548.5,
+    "pesisir_alami_mean_s2_m": -537.9,
+    "tanggul_tol_paired_n": 37,
+    "tanggul_tol_mean_ls_m": 1308.3,
+    "tanggul_tol_mean_s2_m": 1175.4
+  },
+  "s2_area_change_ha": {
+    "clean_water_all": {
+      "stable_land_ha": 849.93,
+      "stable_water_ha": 7526.65,
+      "land_to_water_ha": 258.15,
+      "water_to_land_ha": 354.23,
+      "valid_area_ha": 8988.96,
+      "net_land_change_ha": 96.08
+    },
+    "clean_water_pesisir_alami": {
+      "stable_land_ha": 497.81,
+      "stable_water_ha": 6181.88,
+      "land_to_water_ha": 228.12,
+      "water_to_land_ha": 142.57,
+      "valid_area_ha": 7050.38,
+      "net_land_change_ha": -85.55
+    },
+    "clean_water_tanggul_laut_tol": {
+      "stable_land_ha": 352.12,
+      "stable_water_ha": 1344.77,
+      "land_to_water_ha": 30.03,
+      "water_to_land_ha": 211.66,
+      "valid_area_ha": 1938.58,
+      "net_land_change_ha": 181.63
+    },
+    "sea_all": {
+      "stable_land_ha": 953.71,
+      "stable_water_ha": 7201.43,
+      "land_to_water_ha": 278.14,
+      "water_to_land_ha": 555.68,
+      "valid_area_ha": 8988.96,
+      "net_land_change_ha": 277.54
+    },
+    "sea_pesisir_alami": {
+      "stable_land_ha": 587.24,
+      "stable_water_ha": 6080.04,
+      "land_to_water_ha": 241.98,
+      "water_to_land_ha": 141.12,
+      "valid_area_ha": 7050.38,
+      "net_land_change_ha": -100.86
+    },
+    "sea_tanggul_laut_tol": {
+      "stable_land_ha": 366.47,
+      "stable_water_ha": 1121.39,
+      "land_to_water_ha": 36.16,
+      "water_to_land_ha": 414.56,
+      "valid_area_ha": 1938.58,
+      "net_land_change_ha": 378.4
+    }
+  },
+  "figures": [
+    "01_s2_transects_and_nsm_2016_2026.png",
+    "02_s2_change_map_2016_2026.png",
+    "03_landsat_vs_sentinel2_transects.png",
+    "04_landsat_vs_sentinel2_area_change.png"
+  ]
+}

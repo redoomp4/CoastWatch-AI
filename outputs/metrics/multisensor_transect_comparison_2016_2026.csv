@@ -1,0 +1,104 @@
+transect_id,zone,context_ls,d2016_ls,d2026_ls,flag_2016_ls,flag_2026_ls,nsm_ls_m,d2016_s2,d2026_s2,flag_2016_s2,flag_2026_s2,nsm_s2_m,nsm_s2_strict_m,context_s2,diff_2016_m,diff_2026_m,diff_nsm_m,abs_diff_nsm_m,same_direction,discrepancy_flag
+0,tanggul_laut_tol,konstruksi_tanggul_tol,3889.6,2234.5,ok,ok,1655.1,3925.1,2241.1,ok_cirrus_lepas_pantai,ok,1684.0,,konstruksi_tanggul_tol,35.5,6.6,28.9,28.9,True,
+1,tanggul_laut_tol,konstruksi_tanggul_tol,3467.1,2286.5,ok,ok,1180.6,,2279.4,nodata_dekat_pantai,ok,,,konstruksi_tanggul_tol,,-7.1,,,,
+2,tanggul_laut_tol,konstruksi_tanggul_tol,2936.3,2327.2,ok,ok,609.1,,2333.8,nodata_dekat_pantai,ok,,,konstruksi_tanggul_tol,,6.6,,,,
+3,tanggul_laut_tol,konstruksi_tanggul_tol,2819.9,2373.5,ok,ok,446.4,,2366.9,nodata_dekat_pantai,ok,,,konstruksi_tanggul_tol,,-6.6,,,,
+4,tanggul_laut_tol,konstruksi_tanggul_tol,2703.5,2391.4,ok,ok,312.1,2726.5,2400.1,ok_cirrus_lepas_pantai,ok,326.4,,konstruksi_tanggul_tol,23.0,8.7,14.3,14.3,True,
+5,tanggul_laut_tol,konstruksi_tanggul_tol,2511.4,2426.7,ok,ok,84.7,2518.5,2433.3,ok_cirrus_lepas_pantai,ok,85.2,,konstruksi_tanggul_tol,7.1,6.6,0.5,0.5,True,
+6,tanggul_laut_tol,konstruksi_tanggul_tol,2503.8,2461.3,ok,ok,42.5,2518.0,2461.3,ok_cirrus_lepas_pantai,ok,56.7,,konstruksi_tanggul_tol,14.2,0.0,14.2,14.2,True,
+7,tanggul_laut_tol,konstruksi_tanggul_tol,2519.4,2479.8,ok,ok,39.6,2539.1,2496.2,ok_cirrus_lepas_pantai,ok,42.9,,konstruksi_tanggul_tol,19.7,16.4,3.3,3.3,True,
+8,tanggul_laut_tol,konstruksi_tanggul_tol,2684.4,2526.2,ok,ok,158.2,2717.3,2532.8,ok_cirrus_lepas_pantai,ok,184.5,,konstruksi_tanggul_tol,32.9,6.6,26.3,26.3,True,
+9,tanggul_laut_tol,konstruksi_tanggul_tol,2693.8,,ok,nodata/di luar AOI,,2700.9,2537.8,ok_cirrus_lepas_pantai,ok,163.1,,konstruksi_tanggul_tol,7.1,,,,,
+10,tanggul_laut_tol,konstruksi_tanggul_tol,2920.2,2539.8,ok,ok,380.4,2770.5,2546.4,ok_cirrus_lepas_pantai,ok,224.1,,konstruksi_tanggul_tol,-149.7,6.6,-156.3,156.3,True,SELISIH_BESAR_GT_90M
+11,tanggul_laut_tol,konstruksi_tanggul_tol,4247.1,2572.3,ok,ok,1674.8,2975.0,2558.1,ok_cirrus_lepas_pantai,ok,416.9,,pulau_2016_ke_tanggul_2026,-1272.1,-14.2,-1257.9,1257.9,True,SELISIH_BESAR_GT_90M
+12,tanggul_laut_tol,konstruksi_tanggul_tol,4530.8,2586.0,ok,ok,1944.8,4511.0,2586.0,ok_cirrus_lepas_pantai,ok,1925.0,,konstruksi_tanggul_tol,-19.8,0.0,-19.8,19.8,True,
+13,tanggul_laut_tol,konstruksi_tanggul_tol,4735.3,2599.7,ok,ok,2135.6,4702.4,2599.7,ok_cirrus_lepas_pantai,ok,2102.7,,konstruksi_tanggul_tol,-32.9,0.0,-32.9,32.9,True,
+14,tanggul_laut_tol,konstruksi_tanggul_tol,4860.8,2634.6,ok,ok,2226.2,4893.7,2626.3,ok_cirrus_lepas_pantai,ok,2267.4,,konstruksi_tanggul_tol,32.9,-8.3,41.2,41.2,True,
+15,tanggul_laut_tol,konstruksi_tanggul_tol,5025.8,2652.9,ok,ok,2372.9,5032.3,2659.5,ok_cirrus_lepas_pantai,ok,2372.8,,konstruksi_tanggul_tol,6.5,6.6,-0.1,0.1,True,
+16,tanggul_laut_tol,konstruksi_tanggul_tol,5230.3,2699.2,ok,ok,2531.1,5223.7,2692.6,ok_cirrus_lepas_pantai,ok,2531.1,,konstruksi_tanggul_tol,-6.6,-6.6,0.0,0.0,True,
+17,tanggul_laut_tol,konstruksi_tanggul_tol,4824.4,2745.6,ok,ok,2078.8,4927.1,2746.6,ok_cirrus_lepas_pantai,ok,2180.5,,konstruksi_tanggul_tol,102.7,1.0,101.7,101.7,True,SELISIH_BESAR_GT_90M
+18,tanggul_laut_tol,konstruksi_tanggul_tol,4849.0,2791.9,ok,ok,2057.1,,2788.6,baseline bukan di laut,ok,,,konstruksi_tanggul_tol,,-3.3,,,,
+19,tanggul_laut_tol,konstruksi_tanggul_tol,4697.0,2809.4,ok,ok,1887.6,4637.7,2809.4,ok_cirrus_lepas_pantai,ok,1828.3,,konstruksi_tanggul_tol,-59.3,0.0,-59.3,59.3,True,
+20,tanggul_laut_tol,konstruksi_tanggul_tol,4941.1,2780.6,ok,ok,2160.5,4910.6,2773.5,ok_cirrus_lepas_pantai,ok,2137.1,,konstruksi_tanggul_tol,-30.5,-7.1,-23.4,23.4,True,
+21,tanggul_laut_tol,konstruksi_tanggul_tol,5106.1,2750.2,ok,ok,2355.9,5099.5,2742.5,ok_cirrus_lepas_pantai,ok,2357.0,,konstruksi_tanggul_tol,-6.6,-7.7,1.1,1.1,True,
+22,tanggul_laut_tol,konstruksi_tanggul_tol,5318.3,2744.1,ok,ok,2574.2,5264.5,2733.4,ok_cirrus_lepas_pantai,ok,2531.1,,konstruksi_tanggul_tol,-53.8,-10.7,-43.1,43.1,True,
+23,tanggul_laut_tol,konstruksi_tanggul_tol,4359.0,2786.4,ok,ok,1572.6,4382.0,2814.5,ok_cirrus_lepas_pantai,ok,1567.5,,konstruksi_tanggul_tol,23.0,28.1,-5.1,5.1,True,
+24,tanggul_laut_tol,konstruksi_tanggul_tol,4335.6,3109.6,ok,ok,1226.0,4331.6,3089.8,ok_cirrus_lepas_pantai,ok,1241.8,,konstruksi_tanggul_tol,-4.0,-19.8,15.8,15.8,True,
+25,tanggul_laut_tol,konstruksi_tanggul_tol,4912.6,3125.6,ok,ok,1787.0,4941.0,3123.0,ok_cirrus_lepas_pantai,ok,1818.0,,konstruksi_tanggul_tol,28.4,-2.6,31.0,31.0,True,
+26,tanggul_laut_tol,konstruksi_tanggul_tol,5154.5,3160.5,ok,ok,1994.0,5107.2,3160.5,ok_cirrus_lepas_pantai,ok,1946.7,,konstruksi_tanggul_tol,-47.3,0.0,-47.3,47.3,True,
+27,tanggul_laut_tol,konstruksi_tanggul_tol,5429.3,3174.2,ok,ok,2255.1,5430.3,3188.4,ok_cirrus_lepas_pantai,ok,2241.9,,konstruksi_tanggul_tol,1.0,14.2,-13.2,13.2,True,
+28,tanggul_laut_tol,konstruksi_tanggul_tol,5470.1,3187.9,ok,ok,2282.2,3830.6,3196.1,ok_cirrus_lepas_pantai,ok,634.5,,pulau_2016_ke_tanggul_2026,-1639.5,8.2,-1647.7,1647.7,True,SELISIH_BESAR_GT_90M
+29,tanggul_laut_tol,konstruksi_tanggul_tol,5456.1,,ok,nodata/di luar AOI,,3809.3,3202.9,ok_cirrus_lepas_pantai,ok,606.4,,pulau_2016_ke_tanggul_2026,-1646.8,,,,,
+30,tanggul_laut_tol,pulau_2016_ke_tanggul_2026,3313.9,3229.5,ok,ok,84.4,3209.7,3262.4,ok_cirrus_lepas_pantai,ok,-52.7,,pulau_2016_ke_tanggul_2026,-104.2,32.9,-137.1,137.1,False,SELISIH_BESAR_GT_90M
+31,tanggul_laut_tol,pulau_2016_ke_tanggul_2026,3292.8,3207.7,ok,ok,85.1,3295.6,3216.5,ok_cirrus_lepas_pantai,ok,79.1,,pulau_2016_ke_tanggul_2026,2.8,8.8,-6.0,6.0,True,
+32,tanggul_laut_tol,pulau_2016_ke_tanggul_2026,3361.7,3221.4,ok,ok,140.3,3381.5,3223.3,ok_cirrus_lepas_pantai,ok,158.2,,pulau_2016_ke_tanggul_2026,19.8,1.9,17.9,17.9,True,
+33,tanggul_laut_tol,pulau_2016_ke_tanggul_2026,3566.3,3213.8,ok,ok,352.5,3546.5,3228.0,ok_cirrus_lepas_pantai,ok,318.5,,konstruksi_tanggul_tol,-19.8,14.2,-34.0,34.0,True,
+34,tanggul_laut_tol,konstruksi_tanggul_tol,6205.9,3227.5,ok,ok,2978.4,3685.1,3236.9,ok_cirrus_lepas_pantai,ok,448.2,,pulau_2016_ke_tanggul_2026,-2520.8,9.4,-2530.2,2530.2,True,SELISIH_BESAR_GT_90M
+35,tanggul_laut_tol,konstruksi_tanggul_tol,6198.3,3262.4,ok,ok,2935.9,6223.0,3243.7,ok_cirrus_lepas_pantai,ok,2979.3,,konstruksi_tanggul_tol,24.7,-18.7,43.4,43.4,True,
+36,tanggul_laut_tol,pulau_2016_ke_tanggul_2026,4825.3,3297.4,ok,ok,1527.9,4802.3,3290.0,ok_cirrus_lepas_pantai,ok,1512.3,,konstruksi_tanggul_tol,-23.0,-7.4,-15.6,15.6,True,
+37,tanggul_laut_tol,pulau_2016_ke_tanggul_2026,3603.9,3316.6,ok,ok,287.3,4786.5,3336.4,ok_cirrus_lepas_pantai,ok,1450.1,,konstruksi_tanggul_tol,1182.6,19.8,1162.8,1162.8,True,SELISIH_BESAR_GT_90M
+38,tanggul_laut_tol,pulau_2016_ke_tanggul_2026,2612.7,3367.3,ok,ok,-754.6,2666.4,3369.6,ok_cirrus_lepas_pantai,ok,-703.2,,pulau_2016_ke_tanggul_2026,53.7,2.3,51.4,51.4,True,
+39,tanggul_laut_tol,pulau_2016_ke_tanggul_2026,2660.6,3448.9,ok,ok,-788.3,2625.0,3455.5,ok_cirrus_lepas_pantai,ok,-830.5,,pulau_2016_ke_tanggul_2026,-35.6,6.6,-42.2,42.2,True,
+40,tanggul_laut_tol,konstruksi_tanggul_tol,6224.2,3534.8,ok,ok,2689.4,5748.6,3541.4,ok_cirrus_lepas_pantai,ok,2207.2,,konstruksi_tanggul_tol,-475.6,6.6,-482.2,482.2,True,SELISIH_BESAR_GT_90M
+41,tanggul_laut_tol,konstruksi_tanggul_tol,6270.4,3660.2,ok,ok,2610.2,6263.8,3653.6,ok_cirrus_lepas_pantai,ok,2610.2,,konstruksi_tanggul_tol,-6.6,-6.6,0.0,0.0,True,
+42,tanggul_laut_tol,konstruksi_tanggul_tol,6356.3,3825.2,ok,ok,2531.1,,,nodata/di luar AOI,baseline bukan di laut,,,pesisir_kontinu,,,,,,
+43,tanggul_laut_tol,pulau_2016_ke_tanggul_2026,2675.2,4148.4,ok,ok,-1473.2,2698.3,4089.1,ok_cirrus_lepas_pantai,ok,-1390.8,,pulau_2016_ke_tanggul_2026,23.1,-59.3,82.4,82.4,True,
+44,tanggul_laut_tol,pulau_2016_ke_tanggul_2026,2641.0,,ok,nodata/di luar AOI,,2648.1,6679.7,ok_cirrus_lepas_pantai,ok_cirrus_lepas_pantai,-4031.6,,hilang_pulau_lepas_pantai,7.1,,,,,
+45,pesisir_alami,pesisir_kontinu,2580.5,,ok,nodata/di luar AOI,,2618.9,,ok,nodata_dekat_pantai,,,pesisir_kontinu,38.4,,,,,
+46,pesisir_alami,pesisir_kontinu,2586.9,,ok,nodata/di luar AOI,,2583.3,,ok,nodata_dekat_pantai,,,pesisir_kontinu,-3.6,,,,,
+47,pesisir_alami,pesisir_kontinu,2762.0,,ok,nodata/di luar AOI,,2597.0,,ok,baseline bukan di laut,,,pesisir_kontinu,-165.0,,,,,
+48,pesisir_alami,hilang_pulau_lepas_pantai,2560.9,6436.6,ok,ok,-3875.7,2567.5,6337.8,ok,ok,-3770.3,-3770.3,hilang_pulau_lepas_pantai,6.6,-98.8,105.4,105.4,True,SELISIH_BESAR_GT_90M
+49,pesisir_alami,hilang_pulau_lepas_pantai,2686.4,6496.3,ok,ok,-3809.9,2706.1,6502.8,ok,ok,-3796.7,-3796.7,hilang_pulau_lepas_pantai,19.7,6.5,13.2,13.2,True,
+50,pesisir_alami,hilang_pulau_lepas_pantai,2689.0,6213.0,ok,ok,-3524.0,2712.1,5812.2,ok,ok,-3100.1,-3100.1,hilang_pulau_lepas_pantai,23.1,-400.8,423.9,423.9,True,SELISIH_BESAR_GT_90M
+51,pesisir_alami,hilang_pulau_lepas_pantai,2858.2,5903.4,ok,ok,-3045.2,2902.6,5910.0,ok,ok,-3007.4,-3007.4,hilang_pulau_lepas_pantai,44.4,6.6,37.8,37.8,True,
+52,pesisir_alami,hilang_pulau_lepas_pantai,3251.5,5877.8,ok,ok,-2626.3,3174.8,5884.9,ok,ok,-2710.1,-2710.1,hilang_pulau_lepas_pantai,-76.7,7.1,-83.8,83.8,True,
+53,pesisir_alami,hilang_pulau_lepas_pantai,3352.7,6035.6,ok,ok,-2682.9,3375.7,6029.0,ok,ok,-2653.3,-2653.3,hilang_pulau_lepas_pantai,23.0,-6.6,29.6,29.6,True,
+54,pesisir_alami,pesisir_kontinu,3115.9,,ok,nodata/di luar AOI,,3109.3,6451.5,ok,ok,-3342.2,-3342.2,hilang_pulau_lepas_pantai,-6.6,,,,,
+55,pesisir_alami,hilang_pulau_lepas_pantai,3083.1,6919.3,ok,ok,-3836.2,2971.1,6411.7,ok,ok,-3440.6,-3440.6,hilang_pulau_lepas_pantai,-112.0,-507.6,395.6,395.6,True,SELISIH_BESAR_GT_90M
+56,pesisir_alami,pesisir_kontinu,,,tidak ada daratan,tidak ada daratan,,,,tidak ada daratan,tidak ada daratan,,,pesisir_kontinu,,,,,,
+57,pesisir_alami,pesisir_kontinu,,,tidak ada daratan,tidak ada daratan,,,,tidak ada daratan,tidak ada daratan,,,pesisir_kontinu,,,,,,
+58,pesisir_alami,pesisir_kontinu,,,tidak ada daratan,tidak ada daratan,,2670.8,,ok,tidak ada daratan,,,pesisir_kontinu,,,,,,
+59,pesisir_alami,pesisir_kontinu,2635.7,,ok,nodata/di luar AOI,,2642.3,,ok,baseline bukan di laut,,,pesisir_kontinu,6.6,,,,,
+60,pesisir_alami,pesisir_kontinu,2761.2,,ok,tidak ada daratan,,2781.0,2912.8,ok,ok,-131.8,-131.8,pesisir_kontinu,19.8,,,,,
+61,pesisir_alami,hilang_pulau_lepas_pantai,2788.6,2965.7,ok,ok,-177.1,2800.9,2965.9,ok,ok,-165.0,-165.0,pesisir_kontinu,12.3,0.2,12.1,12.1,True,
+62,pesisir_alami,hilang_pulau_lepas_pantai,2765.3,3051.6,ok,ok,-286.3,2788.4,2900.0,ok,ok,-111.6,-111.6,pesisir_kontinu,23.1,-151.6,174.7,174.7,True,SELISIH_BESAR_GT_90M
+63,pesisir_alami,hilang_pulau_lepas_pantai,2741.0,2925.2,ok,ok,-184.2,2759.3,2901.1,ok,ok,-141.8,-141.8,muncul_pematang_lepas_pantai,18.3,-24.1,42.4,42.4,True,
+64,pesisir_alami,pesisir_kontinu,2670.6,2854.8,ok,ok,-184.2,2616.9,2886.4,ok,ok,-269.5,-269.5,pesisir_kontinu,-53.7,31.6,-85.3,85.3,True,
+65,pesisir_alami,pesisir_kontinu,2554.2,2738.4,ok,ok,-184.2,2592.6,2776.7,ok,ok,-184.1,-184.1,pesisir_kontinu,38.4,38.3,0.1,0.1,True,
+66,pesisir_alami,pesisir_kontinu,2604.3,,ok,nodata/di luar AOI,,2584.5,5484.2,ok,ok,-2899.7,-2899.7,pesisir_kontinu,-19.8,,,,,
+67,pesisir_alami,pesisir_kontinu,6373.0,,ok,nodata/di luar AOI,,6104.8,6150.6,ok,ok,-45.8,-45.8,pesisir_kontinu,-268.2,,,,,
+68,pesisir_alami,pesisir_kontinu,3586.2,3263.9,ok,ok,322.3,6394.7,6447.4,ok,ok,-52.7,-52.7,pesisir_kontinu,2808.5,3183.5,-375.0,375.0,False,SELISIH_BESAR_GT_90M
+69,pesisir_alami,hilang_pulau_lepas_pantai,2871.2,2940.7,ok,ok,-69.5,2926.5,2940.7,ok,ok,-14.2,-14.2,pesisir_kontinu,55.3,0.0,55.3,55.3,True,
+70,pesisir_alami,pesisir_kontinu,2826.7,,ok,nodata/di luar AOI,,2822.6,2928.1,ok,ok,-105.5,-105.5,pesisir_kontinu,-4.1,,,,,
+71,pesisir_alami,pesisir_kontinu,2822.6,,ok,nodata/di luar AOI,,2855.8,3014.0,ok,ok,-158.2,-158.2,pesisir_kontinu,33.2,,,,,
+72,pesisir_alami,pesisir_kontinu,2706.1,,ok,nodata/di luar AOI,,,,baseline bukan di laut,nodata/di luar AOI,,,pesisir_kontinu,,,,,,
+73,pesisir_alami,pesisir_kontinu,2543.7,,ok,nodata/di luar AOI,,2447.5,3093.5,ok,ok,-646.0,-646.0,pesisir_kontinu,-96.2,,,,,
+74,pesisir_alami,pesisir_kontinu,2540.0,2583.7,ok,ok,-43.7,2546.6,2583.7,ok,ok,-37.1,-37.1,pesisir_kontinu,6.6,0.0,6.6,6.6,True,
+75,pesisir_alami,hilang_pulau_lepas_pantai,2554.8,2495.0,ok,ok,59.8,2576.1,2505.2,ok,ok,70.9,70.9,pesisir_kontinu,21.3,10.2,11.1,11.1,True,
+76,pesisir_alami,hilang_pulau_lepas_pantai,2121.7,2793.0,ok,ok,-671.3,2151.5,2140.7,ok,ok,10.8,10.8,pesisir_kontinu,29.8,-652.3,682.1,682.1,False,SELISIH_BESAR_GT_90M
+77,pesisir_alami,hilang_pulau_lepas_pantai,2362.7,2170.1,ok,ok,192.6,2105.6,2184.7,ok,ok,-79.1,-79.1,pesisir_kontinu,-257.1,14.6,-271.7,271.7,False,SELISIH_BESAR_GT_90M
+78,pesisir_alami,hilang_pulau_lepas_pantai,2646.3,2132.2,ok,ok,514.1,2059.7,2165.1,ok,ok,-105.4,-105.4,pesisir_kontinu,-586.6,32.9,-619.5,619.5,False,SELISIH_BESAR_GT_90M
+79,pesisir_alami,hilang_pulau_lepas_pantai,2259.5,2257.6,ok,ok,1.9,2251.9,2303.8,ok,ok,-51.9,-51.9,pesisir_kontinu,-7.6,46.2,-53.8,53.8,False,
+80,pesisir_alami,hilang_pulau_lepas_pantai,1866.9,2197.7,ok,ok,-330.8,1859.2,2196.8,ok,ok,-337.6,-337.6,pesisir_kontinu,-7.7,-0.9,-6.8,6.8,True,
+81,pesisir_alami,pesisir_kontinu,1828.5,1934.9,ok,ok,-106.4,1835.6,1948.3,ok,ok,-112.7,-112.7,pesisir_kontinu,7.1,13.4,-6.3,6.3,True,
+82,pesisir_alami,pesisir_kontinu,1882.6,1961.7,ok,ok,-79.1,1902.3,1981.4,ok,ok,-79.1,-79.1,pesisir_kontinu,19.7,19.7,0.0,0.0,True,
+83,pesisir_alami,pesisir_kontinu,,2087.1,nodata/di luar AOI,ok,,,2093.7,nodata/di luar AOI,ok,,,pesisir_kontinu,,6.6,,,,
+84,pesisir_alami,pesisir_kontinu,1769.5,1856.6,ok,ok,-87.1,1761.9,1763.2,ok,ok,-1.3,-1.3,pesisir_kontinu,-7.6,-93.4,85.8,85.8,True,
+85,pesisir_alami,pesisir_kontinu,1713.1,1837.3,ok,ok,-124.2,1741.4,1829.6,ok,ok,-88.2,-88.2,pesisir_kontinu,28.3,-7.7,36.0,36.0,True,
+86,pesisir_alami,pesisir_kontinu,1791.1,1769.3,ok,ok,21.8,1804.8,1769.3,ok,ok,35.5,35.5,muncul_pematang_lepas_pantai,13.7,0.0,13.7,13.7,True,
+87,pesisir_alami,hilang_pulau_lepas_pantai,2249.0,1758.4,ok,ok,490.6,2272.0,1658.2,ok,ok,613.8,613.8,muncul_pematang_lepas_pantai,23.0,-100.2,123.2,123.2,True,SELISIH_BESAR_GT_90M
+88,pesisir_alami,pesisir_kontinu,2279.3,1534.1,ok,ok,745.2,2259.5,1548.5,ok,ok,711.0,711.0,muncul_pematang_lepas_pantai,-19.8,14.4,-34.2,34.2,True,
+89,pesisir_alami,pesisir_kontinu,2760.7,1384.9,ok,ok,1375.8,,1392.0,nodata_dekat_pantai,ok,,,pesisir_kontinu,,7.1,,,,
+90,pesisir_alami,muncul_pematang_lepas_pantai,2807.0,1334.7,ok,ok,1472.3,2826.8,1339.6,ok,ok,1487.2,1487.2,muncul_pematang_lepas_pantai,19.8,4.9,14.9,14.9,True,
+91,pesisir_alami,muncul_pematang_lepas_pantai,2813.8,1311.0,ok,ok,1502.8,2807.2,1315.3,ok,ok,1491.9,1491.9,muncul_pematang_lepas_pantai,-6.6,4.3,-10.9,10.9,True,
+92,pesisir_alami,muncul_pematang_lepas_pantai,2851.3,1357.4,ok,ok,1493.9,2856.3,1321.6,ok,ok,1534.7,1534.7,muncul_pematang_lepas_pantai,5.0,-35.8,40.8,40.8,True,
+93,pesisir_alami,muncul_pematang_lepas_pantai,2482.1,1443.2,ok,ok,1038.9,,1297.8,nodata_dekat_pantai,ok,,,pesisir_kontinu,,-145.4,,,,
+94,pesisir_alami,pesisir_kontinu,2474.5,1432.0,ok,ok,1042.5,,1247.7,nodata_dekat_pantai,ok,,,pesisir_kontinu,,-184.3,,,,
+95,pesisir_alami,pesisir_kontinu,2211.6,1417.3,ok,ok,794.3,,1356.0,nodata_dekat_pantai,ok,,,pesisir_kontinu,,-61.3,,,,
+96,pesisir_alami,pesisir_kontinu,2030.0,2012.5,ok,ok,17.5,,2019.6,baseline bukan di laut,ok,,,pesisir_kontinu,,7.1,,,,
+97,pesisir_alami,hilang_pulau_lepas_pantai,1867.5,1867.5,ok,ok,0.0,1714.3,1844.5,ok,ok,-130.2,-130.2,muncul_pematang_lepas_pantai,-153.2,-23.0,-130.2,130.2,False,SELISIH_BESAR_GT_90M
+98,pesisir_alami,hilang_pulau_lepas_pantai,1520.9,1359.1,ok,ok,161.8,1574.6,1378.4,ok,ok,196.2,196.2,muncul_pematang_lepas_pantai,53.7,19.3,34.4,34.4,True,
+99,pesisir_alami,hilang_pulau_lepas_pantai,1523.6,1223.9,ok,ok,299.7,1227.0,1227.0,ok,ok,0.0,0.0,muncul_pematang_lepas_pantai,-296.6,3.1,-299.7,299.7,False,SELISIH_BESAR_GT_90M
+100,pesisir_alami,pesisir_kontinu,,1216.3,nodata/di luar AOI,ok,,1207.4,1219.0,ok,ok,-11.6,-11.6,muncul_pematang_lepas_pantai,,2.7,,,,
+101,pesisir_alami,hilang_pulau_lepas_pantai,2046.4,1171.7,ok,ok,874.7,,1164.0,nodata_dekat_pantai,ok,,,pesisir_kontinu,,-7.7,,,,
+102,pesisir_alami,hilang_pulau_lepas_pantai,1669.2,1101.3,ok,ok,567.9,,1137.3,nodata_dekat_pantai,ok,,,pesisir_kontinu,,36.0,,,,

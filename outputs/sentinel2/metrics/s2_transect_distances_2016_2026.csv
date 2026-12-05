@@ -1,0 +1,104 @@
+transect_id,base_x,base_y,lx,ly,dist_baseline_2016_m,dist_baseline_2026_m,flag_2016,flag_2026,nodata_dist_2016_m,nodata_dist_2026_m,zone,offshore_island_2016,offshore_island_2026,change_context,distance_m,distance_strict_m,rate_m_per_yr,direction
+0,438200.0,-765000.0,0.651591914527529,-0.7585696915395114,3925.1,2241.1,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,1684.0,,168.4,maju ke laut (akresi)
+1,438275.856969154,-764934.8408085472,0.651591914527529,-0.7585696915395114,,2279.4,nodata_dekat_pantai,ok,0.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,,,,tidak terukur
+2,438351.7139383079,-764869.6816170944,0.651591914527529,-0.7585696915395114,,2333.8,nodata_dekat_pantai,ok,260.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,,,,tidak terukur
+3,438427.57090746186,-764804.5224256418,0.651591914527529,-0.7585696915395114,,2366.9,nodata_dekat_pantai,ok,0.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,,,,tidak terukur
+4,438503.4278766158,-764739.363234189,0.651591914527529,-0.7585696915395114,2726.5,2400.1,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,326.4,,32.64,maju ke laut (akresi)
+5,438579.28484576975,-764674.2040427362,0.651591914527529,-0.7585696915395114,2518.5,2433.3,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,85.2,,8.52,maju ke laut (akresi)
+6,438655.1418149237,-764609.0448512834,0.651591914527529,-0.7585696915395114,2518.0,2461.3,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,56.7,,5.67,maju ke laut (akresi)
+7,438730.99878407764,-764543.8856598308,0.651591914527529,-0.7585696915395114,2539.1,2496.2,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,42.9,,4.29,maju ke laut (akresi)
+8,438806.8557532316,-764478.726468378,0.651591914527529,-0.7585696915395114,2717.3,2532.8,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,184.5,,18.45,maju ke laut (akresi)
+9,438882.71272238554,-764413.5672769252,0.651591914527529,-0.7585696915395114,2700.9,2537.8,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,163.1,,16.31,maju ke laut (akresi)
+10,438958.5696915395,-764348.4080854724,0.651591914527529,-0.7585696915395114,2770.5,2546.4,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,224.1,,22.41,maju ke laut (akresi)
+11,439034.4266606935,-764283.2488940198,0.651591914527529,-0.7585696915395114,2975.0,2558.1,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,True,False,pulau_2016_ke_tanggul_2026,416.9,,41.69,maju ke laut (akresi)
+12,439110.2836298474,-764218.089702567,0.651591914527529,-0.7585696915395114,4511.0,2586.0,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,1925.0,,192.5,maju ke laut (akresi)
+13,439186.1405990014,-764152.9305111142,0.651591914527529,-0.7585696915395114,4702.4,2599.7,ok_cirrus_lepas_pantai,ok,10.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,2102.7,,210.27,maju ke laut (akresi)
+14,439261.9975681553,-764087.7713196614,0.651591914527529,-0.7585696915395114,4893.7,2626.3,ok_cirrus_lepas_pantai,ok,70.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,2267.4,,226.74,maju ke laut (akresi)
+15,439337.85453730926,-764022.6121282087,0.651591914527529,-0.7585696915395114,5032.3,2659.5,ok_cirrus_lepas_pantai,ok,105.0,,tanggul_laut_tol,False,True,konstruksi_tanggul_tol,2372.8,,237.28,maju ke laut (akresi)
+16,439413.71150646324,-763957.452936756,0.651591914527529,-0.7585696915395114,5223.7,2692.6,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,True,konstruksi_tanggul_tol,2531.1,,253.11,maju ke laut (akresi)
+17,439489.56847561715,-763892.2937453032,0.651591914527529,-0.7585696915395114,4927.1,2746.6,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,True,konstruksi_tanggul_tol,2180.5,,218.05,maju ke laut (akresi)
+18,439565.4254447711,-763827.1345538504,0.651591914527529,-0.7585696915395114,,2788.6,baseline bukan di laut,ok,,,tanggul_laut_tol,False,True,konstruksi_tanggul_tol,,,,tidak terukur
+19,439641.28241392504,-763761.9753623977,0.651591914527529,-0.7585696915395114,4637.7,2809.4,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,True,konstruksi_tanggul_tol,1828.3,,182.83,maju ke laut (akresi)
+20,439717.139383079,-763696.816170945,0.651591914527529,-0.7585696915395114,4910.6,2773.5,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,True,konstruksi_tanggul_tol,2137.1,,213.71,maju ke laut (akresi)
+21,439792.996352233,-763631.6569794922,0.651591914527529,-0.7585696915395114,5099.5,2742.5,ok_cirrus_lepas_pantai,ok,290.0,,tanggul_laut_tol,False,True,konstruksi_tanggul_tol,2357.0,,235.7,maju ke laut (akresi)
+22,439868.8533213869,-763566.4977880394,0.651591914527529,-0.7585696915395114,5264.5,2733.4,ok_cirrus_lepas_pantai,ok,110.0,,tanggul_laut_tol,False,True,konstruksi_tanggul_tol,2531.1,,253.11,maju ke laut (akresi)
+23,439944.7102905409,-763501.3385965867,0.651591914527529,-0.7585696915395114,4382.0,2814.5,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,True,konstruksi_tanggul_tol,1567.5,,156.75,maju ke laut (akresi)
+24,440020.5672596948,-763436.1794051339,0.651591914527529,-0.7585696915395114,4331.6,3089.8,ok_cirrus_lepas_pantai,ok,35.0,,tanggul_laut_tol,False,True,konstruksi_tanggul_tol,1241.8,,124.18,maju ke laut (akresi)
+25,440096.4242288488,-763371.0202136812,0.651591914527529,-0.7585696915395114,4941.0,3123.0,ok_cirrus_lepas_pantai,ok,120.0,,tanggul_laut_tol,False,True,konstruksi_tanggul_tol,1818.0,,181.8,maju ke laut (akresi)
+26,440172.28119800275,-763305.8610222284,0.651591914527529,-0.7585696915395114,5107.2,3160.5,ok_cirrus_lepas_pantai,ok,15.0,,tanggul_laut_tol,False,True,konstruksi_tanggul_tol,1946.7,,194.67,maju ke laut (akresi)
+27,440248.13816715666,-763240.7018307757,0.651591914527529,-0.7585696915395114,5430.3,3188.4,ok_cirrus_lepas_pantai,ok,0.0,,tanggul_laut_tol,False,True,konstruksi_tanggul_tol,2241.9,,224.19,maju ke laut (akresi)
+28,440323.99513631064,-763175.5426393229,0.651591914527529,-0.7585696915395114,3830.6,3196.1,ok_cirrus_lepas_pantai,ok,25.0,,tanggul_laut_tol,True,True,pulau_2016_ke_tanggul_2026,634.5,,63.45,maju ke laut (akresi)
+29,440399.85210546455,-763110.3834478701,0.651591914527529,-0.7585696915395114,3809.3,3202.9,ok_cirrus_lepas_pantai,ok,225.0,,tanggul_laut_tol,True,True,pulau_2016_ke_tanggul_2026,606.4,,60.64,maju ke laut (akresi)
+30,440475.7090746185,-763045.2242564174,0.651591914527529,-0.7585696915395114,3209.7,3262.4,ok_cirrus_lepas_pantai,ok,100.0,,tanggul_laut_tol,True,False,pulau_2016_ke_tanggul_2026,-52.7,,-5.27,mundur ke darat
+31,440551.5660437725,-762980.0650649647,0.651591914527529,-0.7585696915395114,3295.6,3216.5,ok_cirrus_lepas_pantai,ok,690.0,,tanggul_laut_tol,True,True,pulau_2016_ke_tanggul_2026,79.1,,7.91,maju ke laut (akresi)
+32,440627.4230129264,-762914.9058735119,0.651591914527529,-0.7585696915395114,3381.5,3223.3,ok_cirrus_lepas_pantai,ok,695.0,,tanggul_laut_tol,True,False,pulau_2016_ke_tanggul_2026,158.2,,15.82,maju ke laut (akresi)
+33,440703.2799820804,-762849.7466820591,0.651591914527529,-0.7585696915395114,3546.5,3228.0,ok_cirrus_lepas_pantai,ok,330.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,318.5,,31.85,maju ke laut (akresi)
+34,440779.13695123437,-762784.5874906064,0.651591914527529,-0.7585696915395114,3685.1,3236.9,ok_cirrus_lepas_pantai,ok,495.0,,tanggul_laut_tol,True,True,pulau_2016_ke_tanggul_2026,448.2,,44.82,maju ke laut (akresi)
+35,440854.9939203883,-762719.4282991537,0.651591914527529,-0.7585696915395114,6223.0,3243.7,ok_cirrus_lepas_pantai,ok,470.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,2979.3,,297.93,maju ke laut (akresi)
+36,440930.85088954226,-762654.2691077009,0.651591914527529,-0.7585696915395114,4802.3,3290.0,ok_cirrus_lepas_pantai,ok,510.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,1512.3,,151.23,maju ke laut (akresi)
+37,441006.7078586962,-762589.1099162481,0.651591914527529,-0.7585696915395114,4786.5,3336.4,ok_cirrus_lepas_pantai,ok,1175.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,1450.1,,145.01,maju ke laut (akresi)
+38,441082.56482785015,-762523.9507247953,0.651591914527529,-0.7585696915395114,2666.4,3369.6,ok_cirrus_lepas_pantai,ok,1195.0,,tanggul_laut_tol,True,False,pulau_2016_ke_tanggul_2026,-703.2,,-70.32,mundur ke darat
+39,441158.4217970041,-762458.7915333427,0.651591914527529,-0.7585696915395114,2625.0,3455.5,ok_cirrus_lepas_pantai,ok,1215.0,,tanggul_laut_tol,True,False,pulau_2016_ke_tanggul_2026,-830.5,,-83.05,mundur ke darat
+40,441234.27876615804,-762393.6323418899,0.651591914527529,-0.7585696915395114,5748.6,3541.4,ok_cirrus_lepas_pantai,ok,1225.0,,tanggul_laut_tol,False,False,konstruksi_tanggul_tol,2207.2,,220.72,maju ke laut (akresi)
+41,441310.135735312,-762328.4731504371,0.651591914527529,-0.7585696915395114,6263.8,3653.6,ok_cirrus_lepas_pantai,ok,1275.0,,tanggul_laut_tol,False,True,konstruksi_tanggul_tol,2610.2,,261.02,maju ke laut (akresi)
+42,441385.9927044659,-762263.3139589843,0.651591914527529,-0.7585696915395114,,,nodata/di luar AOI,baseline bukan di laut,1130.0,,pesisir_alami,False,False,pesisir_kontinu,,,,tidak terukur
+43,441461.8496736199,-762198.1547675317,0.651591914527529,-0.7585696915395114,2698.3,4089.1,ok_cirrus_lepas_pantai,ok,1085.0,,tanggul_laut_tol,True,False,pulau_2016_ke_tanggul_2026,-1390.8,,-139.08,mundur ke darat
+44,441537.7066427739,-762132.9955760789,0.651591914527529,-0.7585696915395114,2648.1,6679.7,ok_cirrus_lepas_pantai,ok_cirrus_lepas_pantai,1110.0,4835.0,pesisir_alami,True,False,hilang_pulau_lepas_pantai,-4031.6,,-403.16,mundur ke darat
+45,441613.5636119278,-762067.8363846261,0.651591914527529,-0.7585696915395114,2618.9,,ok,nodata_dekat_pantai,,5345.0,pesisir_alami,True,False,pesisir_kontinu,,,,tidak terukur
+46,441689.42058108177,-762002.6771931733,0.651591914527529,-0.7585696915395114,2583.3,,ok,nodata_dekat_pantai,,5720.0,pesisir_alami,True,False,pesisir_kontinu,,,,tidak terukur
+47,441765.2775502357,-761937.5180017207,0.651591914527529,-0.7585696915395114,2597.0,,ok,baseline bukan di laut,,,pesisir_alami,True,False,pesisir_kontinu,,,,tidak terukur
+48,441841.13451938966,-761872.3588102679,0.651591914527529,-0.7585696915395114,2567.5,6337.8,ok,ok,,,pesisir_alami,True,False,hilang_pulau_lepas_pantai,-3770.3,-3770.3,-377.03,mundur ke darat
+49,441916.99148854363,-761807.1996188151,0.651591914527529,-0.7585696915395114,2706.1,6502.8,ok,ok,,,pesisir_alami,True,False,hilang_pulau_lepas_pantai,-3796.7,-3796.7,-379.67,mundur ke darat
+50,441992.84845769755,-761742.0404273623,0.651591914527529,-0.7585696915395114,2712.1,5812.2,ok,ok,,,pesisir_alami,True,False,hilang_pulau_lepas_pantai,-3100.1,-3100.1,-310.01,mundur ke darat
+51,442068.7054268515,-761676.8812359096,0.651591914527529,-0.7585696915395114,2902.6,5910.0,ok,ok,,,pesisir_alami,True,False,hilang_pulau_lepas_pantai,-3007.4,-3007.4,-300.74,mundur ke darat
+52,442144.56239600544,-761611.7220444569,0.651591914527529,-0.7585696915395114,3174.8,5884.9,ok,ok,,,pesisir_alami,True,False,hilang_pulau_lepas_pantai,-2710.1,-2710.1,-271.01,mundur ke darat
+53,442220.4193651594,-761546.5628530041,0.651591914527529,-0.7585696915395114,3375.7,6029.0,ok,ok,,,pesisir_alami,True,False,hilang_pulau_lepas_pantai,-2653.3,-2653.3,-265.33,mundur ke darat
+54,442296.2763343134,-761481.4036615513,0.651591914527529,-0.7585696915395114,3109.3,6451.5,ok,ok,,,pesisir_alami,True,False,hilang_pulau_lepas_pantai,-3342.2,-3342.2,-334.22,mundur ke darat
+55,442372.1333034673,-761416.2444700986,0.651591914527529,-0.7585696915395114,2971.1,6411.7,ok,ok,,,pesisir_alami,True,False,hilang_pulau_lepas_pantai,-3440.6,-3440.6,-344.06,mundur ke darat
+56,442447.9902726213,-761351.0852786459,0.651591914527529,-0.7585696915395114,,,tidak ada daratan,tidak ada daratan,,,pesisir_alami,False,False,pesisir_kontinu,,,,tidak terukur
+57,442523.8472417752,-761285.9260871931,0.651591914527529,-0.7585696915395114,,,tidak ada daratan,tidak ada daratan,,,pesisir_alami,False,False,pesisir_kontinu,,,,tidak terukur
+58,442599.70421092917,-761220.7668957403,0.651591914527529,-0.7585696915395114,2670.8,,ok,tidak ada daratan,,,pesisir_alami,True,False,pesisir_kontinu,,,,tidak terukur
+59,442675.56118008314,-761155.6077042876,0.651591914527529,-0.7585696915395114,2642.3,,ok,baseline bukan di laut,,,pesisir_alami,True,False,pesisir_kontinu,,,,tidak terukur
+60,442751.41814923706,-761090.4485128348,0.651591914527529,-0.7585696915395114,2781.0,2912.8,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-131.8,-131.8,-13.18,mundur ke darat
+61,442827.27511839103,-761025.2893213821,0.651591914527529,-0.7585696915395114,2800.9,2965.9,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-165.0,-165.0,-16.5,mundur ke darat
+62,442903.13208754495,-760960.1301299293,0.651591914527529,-0.7585696915395114,2788.4,2900.0,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-111.6,-111.6,-11.16,mundur ke darat
+63,442978.9890566989,-760894.9709384766,0.651591914527529,-0.7585696915395114,2759.3,2901.1,ok,ok,,,pesisir_alami,False,True,muncul_pematang_lepas_pantai,-141.8,-141.8,-14.18,mundur ke darat
+64,443054.8460258529,-760829.8117470238,0.651591914527529,-0.7585696915395114,2616.9,2886.4,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-269.5,-269.5,-26.95,mundur ke darat
+65,443130.7029950068,-760764.652555571,0.651591914527529,-0.7585696915395114,2592.6,2776.7,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-184.1,-184.1,-18.41,mundur ke darat
+66,443206.5599641608,-760699.4933641183,0.651591914527529,-0.7585696915395114,2584.5,5484.2,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-2899.7,-2899.7,-289.97,mundur ke darat
+67,443282.4169333147,-760634.3341726656,0.651591914527529,-0.7585696915395114,6104.8,6150.6,ok,ok,,,pesisir_alami,False,False,pesisir_kontinu,-45.8,-45.8,-4.58,mundur ke darat
+68,443358.2739024687,-760569.1749812128,0.651591914527529,-0.7585696915395114,6394.7,6447.4,ok,ok,,,pesisir_alami,False,False,pesisir_kontinu,-52.7,-52.7,-5.27,mundur ke darat
+69,443434.13087162265,-760504.01578976,0.651591914527529,-0.7585696915395114,2926.5,2940.7,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-14.2,-14.2,-1.42,mundur ke darat
+70,443509.98784077656,-760438.8565983073,0.651591914527529,-0.7585696915395114,2822.6,2928.1,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-105.5,-105.5,-10.55,mundur ke darat
+71,443585.84480993054,-760373.6974068546,0.651591914527529,-0.7585696915395114,2855.8,3014.0,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-158.2,-158.2,-15.82,mundur ke darat
+72,443661.70177908445,-760308.5382154018,0.651591914527529,-0.7585696915395114,,,baseline bukan di laut,nodata/di luar AOI,,6785.0,pesisir_alami,False,False,pesisir_kontinu,,,,tidak terukur
+73,443737.5587482384,-760243.379023949,0.651591914527529,-0.7585696915395114,2447.5,3093.5,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-646.0,-646.0,-64.6,mundur ke darat
+74,443813.4157173924,-760178.2198324963,0.651591914527529,-0.7585696915395114,2546.6,2583.7,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-37.1,-37.1,-3.71,mundur ke darat
+75,443889.2726865463,-760113.0606410436,0.651591914527529,-0.7585696915395114,2576.1,2505.2,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,70.9,70.9,7.09,maju ke laut (akresi)
+76,443965.1296557003,-760047.9014495908,0.651591914527529,-0.7585696915395114,2151.5,2140.7,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,10.8,10.8,1.08,maju ke laut (akresi)
+77,444040.9866248542,-759982.742258138,0.651591914527529,-0.7585696915395114,2105.6,2184.7,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-79.1,-79.1,-7.91,mundur ke darat
+78,444116.8435940082,-759917.5830666852,0.651591914527529,-0.7585696915395114,2059.7,2165.1,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-105.4,-105.4,-10.54,mundur ke darat
+79,444192.70056316216,-759852.4238752326,0.651591914527529,-0.7585696915395114,2251.9,2303.8,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-51.9,-51.9,-5.19,mundur ke darat
+80,444268.5575323161,-759787.2646837798,0.651591914527529,-0.7585696915395114,1859.2,2196.8,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-337.6,-337.6,-33.76,mundur ke darat
+81,444344.41450147005,-759722.105492327,0.651591914527529,-0.7585696915395114,1835.6,1948.3,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-112.7,-112.7,-11.27,mundur ke darat
+82,444420.271470624,-759656.9463008742,0.651591914527529,-0.7585696915395114,1902.3,1981.4,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-79.1,-79.1,-7.91,mundur ke darat
+83,444496.12843977794,-759591.7871094216,0.651591914527529,-0.7585696915395114,,2093.7,nodata/di luar AOI,ok,5505.0,,pesisir_alami,False,True,pesisir_kontinu,,,,tidak terukur
+84,444571.9854089319,-759526.6279179688,0.651591914527529,-0.7585696915395114,1761.9,1763.2,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-1.3,-1.3,-0.13,mundur ke darat
+85,444647.8423780858,-759461.468726516,0.651591914527529,-0.7585696915395114,1741.4,1829.6,ok,ok,,,pesisir_alami,True,True,pesisir_kontinu,-88.2,-88.2,-8.82,mundur ke darat
+86,444723.6993472398,-759396.3095350632,0.651591914527529,-0.7585696915395114,1804.8,1769.3,ok,ok,,,pesisir_alami,False,True,muncul_pematang_lepas_pantai,35.5,35.5,3.55,maju ke laut (akresi)
+87,444799.5563163938,-759331.1503436106,0.651591914527529,-0.7585696915395114,2272.0,1658.2,ok,ok,,,pesisir_alami,False,True,muncul_pematang_lepas_pantai,613.8,613.8,61.38,maju ke laut (akresi)
+88,444875.4132855477,-759265.9911521578,0.651591914527529,-0.7585696915395114,2259.5,1548.5,ok,ok,,,pesisir_alami,False,True,muncul_pematang_lepas_pantai,711.0,711.0,71.1,maju ke laut (akresi)
+89,444951.27025470167,-759200.831960705,0.651591914527529,-0.7585696915395114,,1392.0,nodata_dekat_pantai,ok,2610.0,,pesisir_alami,False,False,pesisir_kontinu,,,,tidak terukur
+90,445027.1272238556,-759135.6727692522,0.651591914527529,-0.7585696915395114,2826.8,1339.6,ok,ok,,,pesisir_alami,False,True,muncul_pematang_lepas_pantai,1487.2,1487.2,148.72,maju ke laut (akresi)
+91,445102.98419300956,-759070.5135777994,0.651591914527529,-0.7585696915395114,2807.2,1315.3,ok,ok,,,pesisir_alami,False,True,muncul_pematang_lepas_pantai,1491.9,1491.9,149.19,maju ke laut (akresi)
+92,445178.84116216353,-759005.3543863468,0.651591914527529,-0.7585696915395114,2856.3,1321.6,ok,ok,,,pesisir_alami,False,True,muncul_pematang_lepas_pantai,1534.7,1534.7,153.47,maju ke laut (akresi)
+93,445254.69813131745,-758940.195194894,0.651591914527529,-0.7585696915395114,,1297.8,nodata_dekat_pantai,ok,2585.0,,pesisir_alami,False,True,pesisir_kontinu,,,,tidak terukur
+94,445330.5551004714,-758875.0360034412,0.651591914527529,-0.7585696915395114,,1247.7,nodata_dekat_pantai,ok,2040.0,,pesisir_alami,False,False,pesisir_kontinu,,,,tidak terukur
+95,445406.41206962534,-758809.8768119884,0.651591914527529,-0.7585696915395114,,1356.0,nodata_dekat_pantai,ok,2020.0,,pesisir_alami,False,True,pesisir_kontinu,,,,tidak terukur
+96,445482.2690387793,-758744.7176205358,0.651591914527529,-0.7585696915395114,,2019.6,baseline bukan di laut,ok,,,pesisir_alami,False,True,pesisir_kontinu,,,,tidak terukur
+97,445558.1260079333,-758679.558429083,0.651591914527529,-0.7585696915395114,1714.3,1844.5,ok,ok,,,pesisir_alami,False,True,muncul_pematang_lepas_pantai,-130.2,-130.2,-13.02,mundur ke darat
+98,445633.9829770872,-758614.3992376302,0.651591914527529,-0.7585696915395114,1574.6,1378.4,ok,ok,,,pesisir_alami,False,True,muncul_pematang_lepas_pantai,196.2,196.2,19.62,maju ke laut (akresi)
+99,445709.8399462412,-758549.2400461774,0.651591914527529,-0.7585696915395114,1227.0,1227.0,ok,ok,,,pesisir_alami,False,True,muncul_pematang_lepas_pantai,0.0,0.0,0.0,tidak berubah
+100,445785.6969153951,-758484.0808547247,0.651591914527529,-0.7585696915395114,1207.4,1219.0,ok,ok,,,pesisir_alami,False,True,muncul_pematang_lepas_pantai,-11.6,-11.6,-1.16,mundur ke darat
+101,445861.55388454907,-758418.921663272,0.651591914527529,-0.7585696915395114,,1164.0,nodata_dekat_pantai,ok,2055.0,,pesisir_alami,False,True,pesisir_kontinu,,,,tidak terukur
+102,445937.41085370304,-758353.7624718192,0.651591914527529,-0.7585696915395114,,1137.3,nodata_dekat_pantai,ok,1695.0,,pesisir_alami,False,True,pesisir_kontinu,,,,tidak terukur

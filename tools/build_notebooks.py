@@ -142,9 +142,29 @@ nb2 = nb([
              "    C.FIGURES_DIR / 'stage7' / '07_fourier_spectra_and_rmse.png',\n"
              "]:\n"
              "    display(Image(str(fp)))"),
-    ("md", "## 4. Interpretasi & Keterbatasan\n"
-           "- Perubahan daratan→perairan bukan abrasi tunggal (dipengaruhi penurunan muka tanah, rob, pasang surut, dan alih fungsi tambak).\n"
-           "- Penambahan daratan di barat daya didominasi konstruksi tanggul laut / jalan tol Semarang–Demak.\n"
+    ("md", "## 4. Tahap 8 — Pengukuran Transek Sentinel-2, Perubahan Luas & Evaluasi Lintas Sensor\n"
+           "Membandingkan 103 transek `T000–T102` dan luas valid-bersama 4-citra antara Landsat 8 (`30 m`) dan Sentinel-2 (`10 m` / ef. `20 m`)."),
+    ("code", "from src import stage8\n"
+             "s8_chk_path = C.METRICS_DIR / 'stage8_validation_checks.csv'\n"
+             "if not s8_chk_path.exists():\n"
+             "    stage8.run()\n"
+             "s8_chk = pd.read_csv(s8_chk_path)\n"
+             "s8_sum = json.loads((C.METRICS_DIR / 'stage8_summary.json').read_text(encoding='utf-8'))\n"
+             "print('Validasi Tahap 8:', s8_chk.status.value_counts().to_dict())\n"
+             "print('Perbandingan transek LS vs S2:', json.dumps(s8_sum['multisensor_transect_comparison'], indent=2))\n"
+             "display(pd.read_csv(S2.S2_METRICS_DIR / 's2_transect_sensitivity_2016_2026.csv'))\n"
+             "display(pd.read_csv(C.METRICS_DIR / 'multisensor_area_comparison_2016_2026.csv'))\n"
+             "display(pd.read_csv(C.METRICS_DIR / 'stage8_uncertainty_budget.csv'))"),
+    ("code", "for fp in [\n"
+             "    C.FIGURES_DIR / 'stage8' / '01_s2_transects_and_nsm_2016_2026.png',\n"
+             "    C.FIGURES_DIR / 'stage8' / '02_s2_change_map_2016_2026.png',\n"
+             "    C.FIGURES_DIR / 'stage8' / '03_landsat_vs_sentinel2_transects.png',\n"
+             "    C.FIGURES_DIR / 'stage8' / '04_landsat_vs_sentinel2_area_change.png',\n"
+             "]:\n"
+             "    display(Image(str(fp)))"),
+    ("md", "## 5. Interpretasi & Keterbatasan\n"
+           "- Pesisir alami Timbulsloko mengalami kemunduran bersih rata-rata (`-315,6 m` Landsat; `-689,8 m` S2) akibat kombinasi penurunan muka tanah, rob, abrasi, dan dinamika tambak (bukan abrasi tunggal).\n"
+           "- Penambahan daratan di barat daya (`+1315,0 m` Landsat; `+1134,9 m` S2) didominasi konstruksi tanggul laut / jalan tol Semarang–Demak.\n"
            "- Ketidakpastian posisi garis pantai ~±1 piksel (30 m Landsat; efektif 20 m MNDWI Sentinel-2) serta belum ada kalibrasi datum pasang surut."),
 ])
 
@@ -154,6 +174,15 @@ nb2b = nb([
            "Land (`0`) vs Water (`1`) pada **200 titik kandidat** untuk tahun **2016 dan 2026**.\n\n"
            "**Aturan wajib:** Jangan menampilkan mask NDWI/MNDWI saat melabeli, dan jangan pernah menyalin rekomendasi AI menjadi label manusia secara otomatis."),
     ("code", SETUP),
+    ("md", "## 0. Paket Bukti Validasi Manusia (Tahap 9 — 5 Zona Meragukan)\n"
+           "AI menyiapkan 5 hotspot pemeriksaan agar validator tidak harus memeriksa seluruh piksel AOI secara acak."),
+    ("code", "from src import stage9_evidence as S9\n"
+             "s9_chk_path = C.METRICS_DIR / 'stage9_doubtful_zones_checklist.csv'\n"
+             "s9_fig_path = C.FIGURES_DIR / 'stage9' / '01_human_validation_evidence_pack.png'\n"
+             "if not s9_chk_path.exists() or not s9_fig_path.exists():\n"
+             "    S9.run()\n"
+             "display(pd.read_csv(s9_chk_path)[['zone_id', 'title', 'n_items_flagged', 'human_action']])\n"
+             "display(Image(str(s9_fig_path)))"),
     ("md", "## 1. Jalankan UI Verifikasi Interaktif (Otomatis Aktif di Google Colab)\n"
            "Di Google Colab (`IN_COLAB == True`), server UI otomatis menyala saat sel dijalankan. Jika iframe memblokir cookie browser, klik tautan `proxyPort` yang tercetak untuk membukanya di tab baru."),
     ("code", "LAUNCH_WEB_UI = IN_COLAB  # Otomatis True di Google Colab; ubah ke True di lokal jika ingin membuka dari sel ini\n"
@@ -268,11 +297,86 @@ nb3 = nb([
              "print('QA eksploratif:', qa['status'], f\"{qa['n_pass']}/{qa['n_checks']} pass\")"),
 ])
 
+nb4 = nb([
+    ("md", "# 04 - Ringkasan Akhir, Validasi End-to-End & Presentasi (Tahap 1–12)\n"
+           "Notebook sintesis untuk memverifikasi seluruh tahapan proyek **CoastWatch AI** dari akuisisi hingga laporan akhir "
+           "pada repository yang sama (lokal & Google Colab).\n\n"
+           "**Dokumen laporan & dek presentasi:**\n"
+           "- `documentation/stage_8_measurement_and_multisensor_evaluation.md`\n"
+           "- `documentation/stage_9_human_validation_pack.md`\n"
+           "- `documentation/stage_11_final_report.md`\n"
+           "- `documentation/stage_11_presentation_outline.md`"),
+    ("code", SETUP),
+    ("md", "## Bagian 1 — Audit Kesehatan Seluruh Pipeline (Tahap 1–10)"),
+    ("code", "from src import (\n"
+             "    sentinel2_config as S2,\n"
+             "    sentinel2_validation as S2V,\n"
+             "    stage7,\n"
+             "    stage8,\n"
+             "    stage9_evidence as S9,\n"
+             "    member3_audit as M3A,\n"
+             "    classification as CL,\n"
+             "    verification_app as VA,\n"
+             "    exploratory_rf as ER,\n"
+             ")\n\n"
+             "s2_chk = pd.read_csv(S2.S2_METRICS_DIR / 's2_validation_checks.csv') if (S2.S2_METRICS_DIR / 's2_validation_checks.csv').exists() else S2V.run()\n"
+             "s7_chk = pd.read_csv(C.METRICS_DIR / 'stage7_validation_checks.csv') if (C.METRICS_DIR / 'stage7_validation_checks.csv').exists() else stage7.run_validation_checks()\n"
+             "s8_chk = pd.read_csv(C.METRICS_DIR / 'stage8_validation_checks.csv') if (C.METRICS_DIR / 'stage8_validation_checks.csv').exists() else pd.DataFrame(stage8.run()['checks'], index=[0])\n"
+             "s9_sum = json.loads((C.METRICS_DIR / 'stage9_summary.json').read_text(encoding='utf-8')) if (C.METRICS_DIR / 'stage9_summary.json').exists() else S9.run()\n"
+             "m3_aud = M3A.audit()\n"
+             "rf_val = CL.validate_labels(pd.read_csv(CL.LABELS_CSV))\n"
+             "qa_exp = ER.validate_outputs()\n"
+             "store = VA.VerificationStore()\n"
+             "try:\n"
+             "    vh = store.health()\n"
+             "finally:\n"
+             "    store.close()\n\n"
+             "status_tbl = pd.DataFrame([\n"
+             "    {'Tahap': 'Tahap 5–6 (Sentinel-2)', 'Status': 'PASS' if (s2_chk.status == 'FAIL').sum() == 0 else 'FAIL', 'Detail': f\"{(s2_chk.status == 'PASS').sum()}/{len(s2_chk)} cek\"},\n"
+             "    {'Tahap': 'Tahap 7 (Edge, Chain Code, Fourier)', 'Status': 'PASS' if (s7_chk.status == 'FAIL').sum() == 0 else 'FAIL', 'Detail': f\"{(s7_chk.status == 'PASS').sum()}/{len(s7_chk)} cek\"},\n"
+             "    {'Tahap': 'Tahap 8 (Transek & Luas Multi-Sensor)', 'Status': 'PASS' if (s8_chk.status == 'FAIL').sum() == 0 else 'FAIL', 'Detail': f\"{(s8_chk.status == 'PASS').sum()}/{len(s8_chk)} cek\"},\n"
+             "    {'Tahap': 'Tahap 9 (Bukti & Aplikasi Verifikasi)', 'Status': vh['status'], 'Detail': f\"UI {vh['n_pass']}/{vh['n_checks']} | Terisi {rf_val['total_labels_filled']} label\"},\n"
+             "    {'Tahap': 'Tahap 10 (Audit Fitur & RF Final)', 'Status': rf_val['status'], 'Detail': f\"Audit fitur={m3_aud['status']} | QA eksploratif={qa_exp['n_pass']}/{qa_exp['n_checks']}\"},\n"
+             "])\n"
+             "display(status_tbl)"),
+    ("md", "## Bagian 2 — Tabel Kuantitatif Akhir Lintas Sensor (Landsat 8 vs Sentinel-2, 2016–2026)"),
+    ("code", "s8_sum = json.loads((C.METRICS_DIR / 'stage8_summary.json').read_text(encoding='utf-8'))\n"
+             "print('Ringkasan Transek Multi-Sensor:', json.dumps(s8_sum['multisensor_transect_comparison'], indent=2))\n"
+             "display(pd.read_csv(S2.S2_METRICS_DIR / 's2_transect_sensitivity_2016_2026.csv'))\n"
+             "display(pd.read_csv(C.METRICS_DIR / 'multisensor_area_comparison_2016_2026.csv'))\n"
+             "display(pd.read_csv(C.METRICS_DIR / 'chain_code_summary.csv'))\n"
+             "display(pd.read_csv(C.METRICS_DIR / 'fourier_descriptors_summary.csv')[['sensor', 'year', 'target', 'energy_ratio_K5', 'energy_ratio_K10', 'energy_ratio_K20']])\n"
+             "display(pd.read_csv(C.METRICS_DIR / 'stage8_uncertainty_budget.csv'))"),
+    ("md", "## Bagian 3 — Galeri Peta & Grafik Utama (Laporan & Presentasi Tahap 11)"),
+    ("code", "for fp in [\n"
+             "    C.FIGURES_DIR / 'stage7' / '04_shoreline_contours_landsat_vs_s2.png',\n"
+             "    C.FIGURES_DIR / 'stage8' / '01_s2_transects_and_nsm_2016_2026.png',\n"
+             "    C.FIGURES_DIR / 'stage8' / '03_landsat_vs_sentinel2_transects.png',\n"
+             "    C.FIGURES_DIR / 'stage8' / '04_landsat_vs_sentinel2_area_change.png',\n"
+             "    C.FIGURES_DIR / 'stage9' / '01_human_validation_evidence_pack.png',\n"
+             "]:\n"
+             "    display(Image(str(fp)))"),
+    ("md", "## Bagian 4 — Status Pelatihan Random Forest Final (Anggota 3) & Keluaran Laporan"),
+    ("code", "eval_path = C.METRICS_DIR / 'rf_evaluation.json'\n"
+             "if eval_path.exists():\n"
+             "    ev = json.loads(eval_path.read_text(encoding='utf-8'))\n"
+             "    print('RF Final DONE! Metrik Uji:', json.dumps(ev.get('metrics_rf_test', {}), indent=2))\n"
+             "    if (C.METRICS_DIR / 'rf_method_comparison.csv').exists():\n"
+             "        display(pd.read_csv(C.METRICS_DIR / 'rf_method_comparison.csv'))\n"
+             "else:\n"
+             "    print('RF Final masih BLOCKED — lengkapi label di 02b_labeling_interaktif.ipynb lalu jalankan 03_random_forest_training.ipynb.')\n"
+             "    print('Kekurangan label saat ini:', rf_val['blocking_problems'])\n\n"
+             "for doc in ['stage_8_measurement_and_multisensor_evaluation.md', 'stage_9_human_validation_pack.md', 'stage_11_final_report.md', 'stage_11_presentation_outline.md']:\n"
+             "    p = C.ROOT / 'documentation' / doc\n"
+             "    print('Laporan tersedia:', doc, '|', p.exists(), '| bytes:', p.stat().st_size if p.exists() else 0)"),
+])
+
 for name, n in [
     ("01_acquisition_preprocessing", nb1),
     ("02_segmentation_shoreline", nb2),
     ("02b_labeling_interaktif", nb2b),
     ("03_random_forest_training", nb3),
+    ("04_ringkasan_akhir_tahap1_12", nb4),
 ]:
     nbf.write(n, ROOT / "notebooks" / f"{name}.ipynb")
     print("ditulis", name)

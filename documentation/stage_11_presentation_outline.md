@@ -1,0 +1,20 @@
+# Rancangan Dek Presentasi — CoastWatch AI (12 Slide, Tahap 11)
+
+**Pembagian Pembicara:** Anggota 1 (Slide 2–4) · Anggota 2 (Slide 5–8) · Anggota 3 / Muhammad Ridho (Slide 9–12)
+
+---
+
+| Slide | Judul Slide | Pembicara | Isi Utama & Angka Kunci | Visualisasi Pendukung |
+|---|---|---|---|---|
+| **1** | **Judul & Rumusan Masalah** | Semua / Ketua | *Analisis Perubahan Garis Pantai Pesisir Demak (2016–2026) Menggunakan Landsat 8, Sentinel-2 & Random Forest* — Timbulsloko & Sayung | `outputs/figures/01_rgb_2016_2026.png` |
+| **2** | **Lokasi Penelitian & Desain Multi-Sensor** | Anggota 1 | AOI ~`10 × 10 km` (`EPSG:32649`), baseline lepas pantai `10.282,5 m`, pemisahan *Pesisir Alami* vs *Zona Tanggul Laut Tol*, selisih akuisisi LS vs S2 hanya `3–4 hari` | `outputs/sentinel2/figures/s2_01_rgb_2016_2026.png` |
+| **3** | **Preprocessing, Masking & Pasang Surut** | Anggota 1 | Kalibrasi L8 (`SR`) + S2 (`BOA_ADD_OFFSET -1000` sekali pada baseline `05.12`), translasi UTM `32749→32649`, masking awan `QA_PIXEL`/`SCL`, data pasut `IOC/BIG sema` (sama-sama fase pasang tinggi `84,3%` vs `92,4%`) | `outputs/sentinel2/figures/s2_03_scl_valid_mask.png` |
+| **4** | **NDWI, MNDWI & Pemilihan Threshold** | Anggota 2 | Mengapa **`MNDWI > 0` (`zero`) + morfologi + `sea_mask`** dipilih (Otsu bergeser ke `0,24–0,32` karena ~80% AOI air). Kesesuaian S2 vs Landsat: **`97,48%` (2016)** & **`98,35%` (2026)** | `outputs/figures/03_histogram_otsu.png` & `outputs/sentinel2/figures/s2_07_threshold_morphology_sea.png` |
+| **5** | **Deteksi Tepi & Kontur Garis Pantai** | Anggota 2 | Perbandingan **Sobel, Canny, & Batas Morfologi 4-tetangga** (`0` tepi palsu pada lubang `NoData`). Median jarak kontur antar-sensor **~`15,0 m`** | `outputs/figures/stage7/03_edge_vs_contour_overlay.png` & `04_shoreline_contours_landsat_vs_s2.png` |
+| **6** | **Representasi Kontur: Chain Code & Fourier** | Anggota 2 | Freeman 8-arah *lossless* (`galat = 0 px`: 2.086/1.105 langkah LS; 9.340/10.242 langkah S2). Fourier `N=512`: `>98,9%` energi di `K ≤ 10`, `RMSE = 0,0 m` di `K=256` | `outputs/figures/stage7/05_chain_code_representation.png` & `07_fourier_spectra_and_rmse.png` |
+| **7** | **Pengukuran Transek NSM/EPR (Tahap 8)** | Anggota 2 | 103 transek `T000–T102`: Pesisir alami mundur rata-rata **`-315,6 m` (LS)** / **`-689,8 m` (S2)**; Zona tol maju **`+1315,0 m` (LS)** / **`+1134,9 m` (S2)** | `outputs/figures/stage8/01_s2_transects_and_nsm_2016_2026.png` |
+| **8** | **Evaluasi Lintas Sensor & Perubahan Luas** | Anggota 2 | Korelasi NSM **`r = 0,9638`** (`n=71`), arah perubahan cocok **`88,73%`**. Luas valid-bersama (`8714,55 ha`): agreement `95,73%` (`water`), pesisir alami rugi **`-38,7` s/d `-83,9 ha`** | `outputs/figures/stage8/03_landsat_vs_sentinel2_transects.png` & `04_landsat_vs_sentinel2_area_change.png` |
+| **9** | **Paket Bukti Validasi Manusia (Tahap 9)** | Anggota 3 | 5 zona meragukan untuk validasi cepat (kanal timur bawah tol, pematang tambak `10–20 m`, beting lepas pantai 2016, tepi masking awan, & `200` titik kandidat) | `outputs/figures/stage9/01_human_validation_evidence_pack.png` |
+| **10** | **Alur Pelabelan & Desain Random Forest** | Anggota 3 | Stack `8` fitur (`B2–B7, NDWI, MNDWI`), aplikasi *blind review* (`verification_app`), holdout spasial `25` blok `1 km` (`106` uji, bebas *leakage*), status & progres label manusia | Screenshot UI `127.0.0.1:8765` + `notebooks/02b_labeling_interaktif.ipynb` |
+| **11** | **Evaluasi RF vs MNDWI & Otsu (Tahap 10)** | Anggota 3 | Confusion matrix, accuracy, precision, recall, F1-score, feature importance, serta head-to-head RF vs `MNDWI > 0` & `Otsu` *(diisi metrik final setelah >=100 label tervalidasi; jika belum, laporkan jujur status `BLOCKED`)* | `notebooks/03_random_forest_training.ipynb` |
+| **12** | **Keterbatasan, Integrasi Colab & Kesimpulan** | Semua / Anggota 3 | Multifaktorial (subsiden, rob, tambak vs abrasi), batas `DRAFT` & datum pasut, eksekusi end-to-end Google Colab (`notebooks/01..04`) dari 1 repo GitHub | `notebooks/04_ringkasan_akhir_tahap1_12.ipynb` |

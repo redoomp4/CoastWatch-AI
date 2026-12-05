@@ -192,7 +192,12 @@ def transect_summary(df: pd.DataFrame) -> dict:
     }
 
 
-def area_change(start: np.ndarray, end: np.ndarray, region_mask: np.ndarray | None = None) -> tuple[dict, np.ndarray]:
+def area_change(
+    start: np.ndarray,
+    end: np.ndarray,
+    region_mask: np.ndarray | None = None,
+    pixel_size_m: float = C.PIXEL_SIZE_M,
+) -> tuple[dict, np.ndarray]:
     """start/end: 0 darat, 1 air, 255 NoData. Kembalikan ringkasan (ha) dan raster kelas perubahan.
     Kelas perubahan: 0 tetap darat, 1 tetap air, 2 darat->air, 3 air->darat, 255 NoData."""
     valid = (start != 255) & (end != 255)
@@ -203,7 +208,7 @@ def area_change(start: np.ndarray, end: np.ndarray, region_mask: np.ndarray | No
     chg[valid & (start == 1) & (end == 1)] = 1
     chg[valid & (start == 0) & (end == 1)] = 2
     chg[valid & (start == 1) & (end == 0)] = 3
-    ha = C.PIXEL_SIZE_M ** 2 / 1e4
+    ha = (float(pixel_size_m) ** 2) / 1e4
     s = {"stable_land_ha": (chg == 0).sum() * ha, "stable_water_ha": (chg == 1).sum() * ha,
          "land_to_water_ha": (chg == 2).sum() * ha, "water_to_land_ha": (chg == 3).sum() * ha,
          "valid_area_ha": valid.sum() * ha}

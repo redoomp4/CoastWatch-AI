@@ -1,0 +1,7 @@
+mask_scope,stable_land_ha,stable_water_ha,land_to_water_ha,water_to_land_ha,valid_area_ha,net_land_change_ha
+clean_water_all,849.93,7526.65,258.15,354.23,8988.96,96.08
+clean_water_pesisir_alami,497.81,6181.88,228.12,142.57,7050.38,-85.55
+clean_water_tanggul_laut_tol,352.12,1344.77,30.03,211.66,1938.58,181.63
+sea_all,953.71,7201.43,278.14,555.68,8988.96,277.54
+sea_pesisir_alami,587.24,6080.04,241.98,141.12,7050.38,-100.86
+sea_tanggul_laut_tol,366.47,1121.39,36.16,414.56,1938.58,378.4
