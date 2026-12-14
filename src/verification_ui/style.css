@@ -46,16 +46,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--brand); }
 
 .topbar {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 12px 22px;
-  background: rgba(255, 253, 248, 0.92);
-  backdrop-filter: blur(10px);
+  padding: 10px 20px;
+  background: rgba(255, 253, 248, 0.96);
   border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -75,7 +73,7 @@ a { color: var(--brand); }
 .brand h1 { font-size: 18px; }
 .brand p { color: var(--muted); font-size: 12px; }
 .topbar-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
-.reviewer-field { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+label.reviewer-field { display: flex; flex-direction: row; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
 .reviewer-field input {
   width: 170px;
   padding: 7px 10px;
@@ -91,14 +89,14 @@ a { color: var(--brand); }
 
 .layout {
   display: grid;
-  grid-template-columns: 356px minmax(0, 1fr);
-  gap: 18px;
-  padding: 18px 22px 40px;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 20px 32px;
   max-width: 1600px;
   margin: 0 auto;
   align-items: start;
 }
-.sidebar { position: sticky; top: 78px; display: flex; flex-direction: column; gap: 14px; max-height: calc(100vh - 96px); }
+.sidebar { position: sticky; top: 14px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 28px); overflow-y: auto; padding-right: 2px; }
 .workspace { min-width: 0; }
 .card {
   background: var(--surface);
@@ -217,6 +215,9 @@ select, .search-input, textarea, input[type="text"] {
   position: relative;
   overflow: auto;
   width: 100%;
+  max-width: min(100%, 500px, 56vh);
+  max-height: min(500px, 56vh);
+  margin: 0 auto;
   aspect-ratio: 1 / 1;
   background: #d8d4cb;
   border-radius: 10px;
