@@ -1,0 +1,5 @@
+year,index,method,threshold_no_median,threshold_with_median3x3,water_ha_no_median,water_ha_with_median3x3,diff_water_ha,pixel_agreement_pct,changed_pixels
+2016,MNDWI,zero,0.0,0.0,8773.11,8836.29,63.18,99.203,876
+2016,MNDWI,otsu,0.2695,0.2773,8337.6,8426.52,88.92,98.81,1308
+2026,MNDWI,zero,0.0,0.0,8373.96,8434.71,60.75,99.214,841
+2026,MNDWI,otsu,0.3164,0.3324,7091.91,7017.21,-74.7,97.764,2394

@@ -93,9 +93,9 @@ tools/build_notebooks.py   pembuat notebook dari src/
 - Nama file memuat tahun dan jenis proses, misalnya `landsat_2026_MNDWI_zero_water.tif`.
 - Jarak dalam meter, luas dalam hektare. NSM positif = maju ke laut, negatif = mundur ke darat.
 
-## Pembagian kontribusi
-- **Anggota 1**: Data Acquisition & Preprocessing (`src/stac_acquisition.py`, `src/gee_acquisition.py`, `src/preprocessing.py`, notebook 01)
-- **Anggota 2**: Image Processing, Segmentation, Shoreline (`src/indices.py`, `segmentation.py`, `shoreline.py`, `measurement.py`, notebook 02)
-- **Anggota 3**: Pelabelan berbantuan AI, Random Forest & Evaluasi (`src/classification.py`, `src/ai_labeling.py`, `src/member3_audit.py`, `src/exploratory_rf.py`, notebook 03, `documentation/member_3_random_forest_report.md`)
+## Pembagian kontribusi & jatah verifikasi label (400 baris berurut)
+- **Anggota 1 — Thopan**: Data Acquisition & Preprocessing (`src/stac_acquisition.py`, `src/gee_acquisition.py`, `src/preprocessing.py`, `src/asis2_diagnostics.py`, notebook 01) · Jatah pelabelan: **`#1–#67`** (134 baris, 2016 & 2026)
+- **Anggota 2 — Alisha**: Image Processing, Segmentation, Shoreline, Edge, Chain Code, Fourier (`src/indices.py`, `segmentation.py`, `shoreline.py`, `measurement.py`, `stage7.py`, `stage8.py`, notebook 02) · Jatah pelabelan: **`#68–#134`** (134 baris, 2016 & 2026)
+- **Anggota 3 — Ridho (Muhammad Ridho)**: Pelabelan berbantuan AI, Random Forest & Evaluasi (`src/classification.py`, `src/ai_labeling.py`, `src/member3_audit.py`, `src/exploratory_rf.py`, `src/verification_app.py`, notebook 02b & 03, `documentation/member_3_random_forest_report.md`) · Jatah pelabelan: **`#135–#200`** (132 baris, 2016 & 2026)
 
 Landsat imagery courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data 2016/2026 (via Microsoft Planetary Computer).

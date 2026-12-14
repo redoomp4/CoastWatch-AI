@@ -62,6 +62,20 @@
           <button id="continueBtn" class="btn btn-small btn-primary" type="button">Lanjutkan</button>
         </div>
         <div class="filter-grid">
+          <label>Anggota
+            <select id="filterMember">
+              <option value="all">Semua (#1–#200)</option>
+              <option value="thopan">1 · Thopan (#1–#67)</option>
+              <option value="alisha">2 · Alisha (#68–#134)</option>
+              <option value="ridho">3 · Ridho (#135–#200)</option>
+            </select>
+          </label>
+          <label>Urutan
+            <select id="filterSort">
+              <option value="point_asc" selected>Nomor berurut (#1–#200)</option>
+              <option value="priority">Prioritas antrean</option>
+            </select>
+          </label>
           <label>Status
             <select id="filterStatus">
               <option value="all">Semua</option>
