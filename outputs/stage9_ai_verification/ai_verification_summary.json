@@ -1,0 +1,150 @@
+{
+  "pipeline_version": "stage9-ai-verification-v1.0-multisensor",
+  "generated_utc": "2026-12-09T17:26:00.500855+00:00",
+  "status": "READY_FOR_HUMAN_VALIDATION",
+  "human_validation_completed": false,
+  "scientific_disclaimer": "Hasil AI-Assisted Verification BUKAN ground truth dan TIDAK menuntaskan Tahap 9. Label HUMAN_VERIFIED hanya berasal dari keputusan manusia yang sudah ada dan tetap dipertahankan utuh.",
+  "totals": {
+    "unique_points": 200,
+    "years": [
+      2016,
+      2026
+    ],
+    "total_observations": 400,
+    "analyzed_by_ai": 400,
+    "data_unavailable": 0,
+    "dual_sensor_valid": 379,
+    "landsat_only_valid": 21,
+    "sentinel2_only_valid": 0
+  },
+  "ai_predicted_class_counts": {
+    "DARATAN": 51,
+    "PERAIRAN": 339,
+    "AMBIGU": 10,
+    "DATA_UNAVAILABLE": 0
+  },
+  "ai_status_counts": {
+    "AI_PREDICTED": 273,
+    "DATA_UNAVAILABLE": 0,
+    "NEEDS_REVIEW": 117,
+    "UNCERTAIN": 10
+  },
+  "verification_status_counts": {
+    "AI_PREDICTED": 273,
+    "DATA_UNAVAILABLE": 0,
+    "HUMAN_VERIFIED": 5,
+    "NEEDS_REVIEW": 114,
+    "UNCERTAIN": 8
+  },
+  "review_workload": {
+    "human_verified_preserved": 5,
+    "urgent_human_review_needed_NEEDS_REVIEW_plus_UNCERTAIN_plus_UNAVAIL": 122,
+    "ai_predicted_high_confidence_still_awaiting_human_approval": 273,
+    "total_remaining_unverified_by_human": 395,
+    "priority_tiers": {
+      "PRIORITAS_4_RENDAH": 265,
+      "PRIORITAS_2_TINGGI": 82,
+      "PRIORITAS_3_SEDANG": 31,
+      "PRIORITAS_1_KRITIS": 17,
+      "SELESAI_MANUSIA": 5
+    }
+  },
+  "quality_flag_counts": {
+    "flag_cloud_or_nodata": 28,
+    "flag_s2_dark_area": 8,
+    "flag_mixed_pixel": 81,
+    "flag_sensor_disagreement": 4,
+    "flag_method_disagreement": 55,
+    "flag_coastal_boundary": 65
+  },
+  "method_comparison": {
+    "ai_vs_landsat_mndwi_zero_agreement": 0.9769,
+    "ai_vs_sentinel2_mndwi_zero_agreement": 0.9946,
+    "ai_vs_existing_human_verified_agreement": 0.5,
+    "n_existing_human_verified_compared": 2
+  },
+  "by_year": {
+    "2016": {
+      "total": 200,
+      "ai_predicted_class": {
+        "DARATAN": 23,
+        "PERAIRAN": 172,
+        "AMBIGU": 5,
+        "DATA_UNAVAILABLE": 0
+      },
+      "verification_status": {
+        "AI_PREDICTED": 136,
+        "DATA_UNAVAILABLE": 0,
+        "HUMAN_VERIFIED": 4,
+        "NEEDS_REVIEW": 56,
+        "UNCERTAIN": 4
+      },
+      "landsat_valid": 200,
+      "sentinel2_valid": 181,
+      "dual_sensor_valid": 181
+    },
+    "2026": {
+      "total": 200,
+      "ai_predicted_class": {
+        "DARATAN": 28,
+        "PERAIRAN": 167,
+        "AMBIGU": 5,
+        "DATA_UNAVAILABLE": 0
+      },
+      "verification_status": {
+        "AI_PREDICTED": 137,
+        "DATA_UNAVAILABLE": 0,
+        "HUMAN_VERIFIED": 1,
+        "NEEDS_REVIEW": 58,
+        "UNCERTAIN": 4
+      },
+      "landsat_valid": 200,
+      "sentinel2_valid": 198,
+      "dual_sensor_valid": 198
+    }
+  },
+  "temporal_patterns": {
+    "STABIL_PERAIRAN": 159,
+    "STABIL_DARATAN": 14,
+    "TRANSISI_PERAIRAN_KE_DARATAN": 12,
+    "TRANSISI_DARATAN_KE_PERAIRAN": 6,
+    "TRANSISI_DARATAN_KE_AMBIGU": 3,
+    "TRANSISI_AMBIGU_KE_PERAIRAN": 2,
+    "TRANSISI_AMBIGU_KE_DARATAN": 2,
+    "STABIL_AMBIGU": 1,
+    "TRANSISI_PERAIRAN_KE_AMBIGU": 1
+  },
+  "reconciliation_audit": {
+    "sqlite_decisions": 3,
+    "human_verification_csv_non_empty": 7,
+    "reference_points_filled": 5,
+    "csv_only_missing_in_sqlite_count": 4,
+    "value_conflicts_on_overlap": 0,
+    "warning": "Ditemukan 4 keputusan manusia pada human_verification.csv/reference_points.csv yang belum tersimpan di human_verification.sqlite (0 konflik pada baris beririsan). JANGAN mengekspor ulang dari verification_app sebelum rekonsiliasi SQLite dilakukan."
+  },
+  "data_protection_verified": {
+    "source_files_unchanged": true,
+    "sha256_before": {
+      "human_verification.sqlite": "ddb2c8c7c9cfda1c2443634d608da075acb3b7c0cde42b9a12c7dcff80582665",
+      "reference_points.csv": "96fd0a5ed821241a753f2daaa038c96285d1ba9b69f29c1c80626cb203b4de86",
+      "human_verification.csv": "3d19027565638338257fb4cbbfa611b7fa0e907844829e7ff0b5f6cea207d317"
+    },
+    "sha256_after": {
+      "human_verification.sqlite": "ddb2c8c7c9cfda1c2443634d608da075acb3b7c0cde42b9a12c7dcff80582665",
+      "reference_points.csv": "96fd0a5ed821241a753f2daaa038c96285d1ba9b69f29c1c80626cb203b4de86",
+      "human_verification.csv": "3d19027565638338257fb4cbbfa611b7fa0e907844829e7ff0b5f6cea207d317"
+    }
+  },
+  "outputs": {
+    "results_csv": "outputs/stage9_ai_verification/ai_verification_results.csv",
+    "summary_json": "outputs/stage9_ai_verification/ai_verification_summary.json",
+    "priority_queue_csv": "outputs/stage9_ai_verification/priority_review_queue.csv",
+    "evidence_details_json": "outputs/stage9_ai_verification/point_evidence_details.json",
+    "reconciliation_audit_json": "outputs/stage9_ai_verification/reconciliation_audit.json",
+    "figures": [
+      "01_class_and_status_distribution.png",
+      "02_spatial_verification_map_2016_2026.png",
+      "03_priority_review_evidence_cards.png"
+    ]
+  }
+}

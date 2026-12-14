@@ -1,0 +1,96 @@
+{
+  "audited_utc": "2026-12-09T17:25:52.195326+00:00",
+  "mode": "READ_ONLY_NON_DESTRUCTIVE",
+  "sqlite": {
+    "exists": true,
+    "sha256": "ddb2c8c7c9cfda1c2443634d608da075acb3b7c0cde42b9a12c7dcff80582665",
+    "integrity_check": "ok",
+    "table_counts": {
+      "decisions": 3,
+      "revisions": 12,
+      "sqlite_sequence": 1,
+      "applied_labels": 1,
+      "meta": 0
+    }
+  },
+  "human_verification_csv": {
+    "exists": true,
+    "sha256": "3d19027565638338257fb4cbbfa611b7fa0e907844829e7ff0b5f6cea207d317",
+    "rows": 400,
+    "unique_point_year": 400
+  },
+  "reference_points_csv": {
+    "exists": true,
+    "sha256": "96fd0a5ed821241a753f2daaa038c96285d1ba9b69f29c1c80626cb203b4de86",
+    "rows": 200,
+    "unique_point_id": 200,
+    "null_coords": {
+      "x": 0,
+      "y": 0,
+      "lon": 0,
+      "lat": 0
+    }
+  },
+  "counts": {
+    "sqlite_decisions": 3,
+    "human_verification_csv_non_empty": 7,
+    "reference_points_filled_labels": 5,
+    "merged_total_human_records": 7,
+    "merged_human_verified": 5,
+    "merged_human_uncertain": 2
+  },
+  "discrepancy_summary": {
+    "overlap_keys": [
+      [
+        71,
+        2016
+      ],
+      [
+        143,
+        2016
+      ],
+      [
+        152,
+        2016
+      ]
+    ],
+    "csv_only_missing_in_sqlite": [
+      {
+        "point_id": 43,
+        "year": 2016,
+        "reviewer": "Ridho",
+        "status": "HUMAN_VERIFIED",
+        "human_label": 0,
+        "updated_at": "2026-12-05T17:35:45+00:00"
+      },
+      {
+        "point_id": 88,
+        "year": 2016,
+        "reviewer": "Ridho",
+        "status": "HUMAN_VERIFIED",
+        "human_label": 0,
+        "updated_at": "2026-12-05T17:35:59+00:00"
+      },
+      {
+        "point_id": 151,
+        "year": 2016,
+        "reviewer": "Ridho",
+        "status": "HUMAN_VERIFIED",
+        "human_label": 0,
+        "updated_at": "2026-12-05T15:38:09+00:00"
+      },
+      {
+        "point_id": 151,
+        "year": 2026,
+        "reviewer": "Ridho",
+        "status": "HUMAN_VERIFIED",
+        "human_label": 0,
+        "updated_at": "2026-12-05T17:35:17+00:00"
+      }
+    ],
+    "sqlite_only_missing_in_csv": [],
+    "value_conflicts_on_overlap": [],
+    "reference_vs_human_csv_mismatches": []
+  },
+  "warning": "Ditemukan 4 keputusan manusia pada human_verification.csv/reference_points.csv yang belum tersimpan di human_verification.sqlite (0 konflik pada baris beririsan). JANGAN mengekspor ulang dari verification_app sebelum rekonsiliasi SQLite dilakukan."
+}
