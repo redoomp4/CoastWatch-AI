@@ -5,6 +5,19 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const REVIEWER_KEY = "coastwatch_reviewer_v1";
+  const MEMBER_RANGES = {
+    thopan: { min: 1, max: 67, name: "Thopan", label: "A1 · Thopan" },
+    alisha: { min: 68, max: 134, name: "Alisha", label: "A2 · Alisha" },
+    ridho: { min: 135, max: 200, name: "Ridho", label: "A3 · Ridho" },
+  };
+
+  function ownerOfPoint(pointId) {
+    const pid = Number(pointId);
+    if (pid >= 1 && pid <= 67) return "Thopan";
+    if (pid >= 68 && pid <= 134) return "Alisha";
+    if (pid >= 135 && pid <= 200) return "Ridho";
+    return "";
+  }
 
   const state = {
     meta: null,
@@ -34,6 +47,8 @@
     sampleView: $("#sampleView"),
     sampleList: $("#sampleList"),
     listCount: $("#listCount"),
+    filterMember: $("#filterMember"),
+    filterSort: $("#filterSort"),
     filterStatus: $("#filterStatus"),
     filterYear: $("#filterYear"),
     filterGroup: $("#filterGroup"),
@@ -202,12 +217,16 @@
   }
 
   function filteredSamples() {
+    const member = els.filterMember ? els.filterMember.value : "all";
+    const sortMode = els.filterSort ? els.filterSort.value : "point_asc";
     const status = els.filterStatus.value;
     const year = els.filterYear.value;
     const group = els.filterGroup.value;
     const split = els.filterSplit.value;
     const q = els.searchInput.value.trim();
-    return state.samples.filter((s) => {
+    const range = MEMBER_RANGES[member] || null;
+    const list = state.samples.filter((s) => {
+      if (range && (s.point_id < range.min || s.point_id > range.max)) return false;
       if (status === "open" && s.decided) return false;
       if (status === "done" && !s.decided) return false;
       if (year !== "all" && String(s.year) !== year) return false;
@@ -216,6 +235,12 @@
       if (q && !String(s.point_id).includes(q)) return false;
       return true;
     });
+    if (sortMode === "priority") {
+      list.sort((a, b) => (a.priority_rank - b.priority_rank) || (a.point_id - b.point_id) || (a.year - b.year));
+    } else {
+      list.sort((a, b) => (a.point_id - b.point_id) || (a.year - b.year));
+    }
+    return list;
   }
 
   function renderSampleList() {
@@ -237,10 +262,11 @@
       b.dataset.year = s.year;
       const splitClass = s.split_role === "TEST" ? "test" : "train";
       const decision = s.human_decision ? s.human_decision : "";
+      const owner = ownerOfPoint(s.point_id);
       b.innerHTML = `
         <span>
           <span class="sample-id">#${s.point_id} · ${s.year}</span>
-          <span class="sample-sub">${s.strata} · ${s.selected_minimum ? "target minimum" : "tambahan"}</span>
+          <span class="sample-sub">${owner ? owner + " · " : ""}${s.strata} · ${s.selected_minimum ? "target minimum" : "tambahan"}</span>
         </span>
         <span class="sample-badges">
           <span class="mini-badge ${splitClass}">${s.split_role}</span>
@@ -368,7 +394,15 @@
     if (!state.samples.length) return;
     const currentRank = state.current ? state.current.priority_rank : -1;
     const pool = filteredSamples();
-    let next = pool.find((s) => !s.decided && s.priority_rank > currentRank);
+    const curIdx = state.current
+      ? pool.findIndex((s) => s.point_id === state.current.point_id && s.year === state.current.year)
+      : -1;
+    let next = null;
+    if (curIdx >= 0) {
+      for (let i = curIdx + 1; i < pool.length; i += 1) {
+        if (!pool[i].decided) { next = pool[i]; break; }
+      }
+    }
     if (!next) next = pool.find((s) => !s.decided);
     if (!next) {
       showToast("Semua sampel dalam filter ini sudah diperiksa.");
@@ -566,14 +600,28 @@
     els.modalReviewerInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") $("#modalStartBtn").click();
     });
+    if (els.filterMember) {
+      els.filterMember.addEventListener("change", () => {
+        const m = MEMBER_RANGES[els.filterMember.value];
+        if (m) {
+          els.reviewerInput.value = m.name;
+          persistReviewer();
+          showToast(`Filter ${m.label} (#${m.min}–#${m.max}). Pemeriksa diatur ke ${m.name}.`, "info", 2600);
+        }
+        renderSampleList();
+      });
+    }
+    if (els.filterSort) {
+      els.filterSort.addEventListener("change", renderSampleList);
+    }
     [els.filterStatus, els.filterYear, els.filterGroup, els.filterSplit].forEach((el) => el.addEventListener("change", renderSampleList));
     els.searchInput.addEventListener("input", renderSampleList);
     els.continueBtn.addEventListener("click", () => {
       if (state.current) nextSample();
       else {
-        const first = state.samples.find((s) => !s.decided);
+        const first = filteredSamples().find((s) => !s.decided);
         if (first) selectSample(first.point_id, first.year);
-        else showToast("Semua sampel sudah diperiksa.");
+        else showToast("Semua sampel dalam filter ini sudah diperiksa.");
       }
     });
     $$(".seg-btn").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
