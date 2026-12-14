@@ -70,10 +70,18 @@ TRANSECT_LENGTH_M = 7000   # panjang transek dari baseline ke arah darat
 BASELINE_PATH = ROOT / "aoi" / "baseline_offshore_DRAFT.geojson"
 ZONES_PATH = ROOT / "aoi" / "zona_tanggul_tol_DRAFT.geojson"
 
-# Random Forest.
+# Random Forest (teregularisasi untuk mencegah overfitting & mengaktifkan validasi OOB).
 RANDOM_STATE = 42
-RF_PARAMS = {"n_estimators": 300, "max_depth": None, "min_samples_leaf": 1,
-             "n_jobs": -1, "random_state": RANDOM_STATE, "class_weight": "balanced"}
+RF_PARAMS = {
+    "n_estimators": 300,
+    "max_depth": 12,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "oob_score": True,
+    "n_jobs": -1,
+    "random_state": RANDOM_STATE,
+    "class_weight": "balanced",
+}
 SPATIAL_BLOCK_M = 1000    # ukuran blok untuk split train/test spasial
 TEST_FRACTION = 0.3
 CLASS_NAMES = {0: "Daratan", 1: "Perairan"}

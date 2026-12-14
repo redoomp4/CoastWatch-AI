@@ -1,10 +1,10 @@
-# Laporan Akhir Penelitian — CoastWatch AI (Tahap 1–12)
+# Laporan Akhir Penelitian — CoastWatch AI (Tahap 1–12, Revisi Asistensi ke-2)
 
 **Judul Akademik:**  
 *Analisis Perubahan Garis Pantai Akibat Abrasi di Pesisir Demak Periode 2016–2026 Menggunakan Citra Satelit Landsat dan Metode Random Forest*
 
 **Tim Pengembang (Kelompok 4, Informatika ITK — Gasal 2026/2027):**
-- **Anggota 1:** Akuisisi Data & Preprocessing (`src/stac_acquisition.py`, `gee_acquisition.py`, `preprocessing.py`, `sentinel2_acquisition.py`, `sentinel2_preprocessing.py`, `notebooks/01_acquisition_preprocessing.ipynb`)
+- **Anggota 1:** Akuisisi Data & Preprocessing (`src/stac_acquisition.py`, `gee_acquisition.py`, `preprocessing.py`, `sentinel2_acquisition.py`, `sentinel2_preprocessing.py`, `src/asis2_diagnostics.py`, `notebooks/01_acquisition_preprocessing.ipynb`)
 - **Anggota 2:** Pengolahan Citra, Segmentasi, Ekstraksi Garis Pantai, Deteksi Tepi, Chain Code, Fourier Descriptor & Pengukuran (`src/indices.py`, `segmentation.py`, `sentinel2_segmentation.py`, `edge_detection.py`, `contour_representations.py`, `shoreline.py`, `measurement.py`, `stage2.py`, `stage7.py`, `stage8.py`, `notebooks/02_segmentation_shoreline.ipynb`)
 - **Anggota 3 (Muhammad Ridho):** Audit Fitur, Paket Bukti & Pelabelan Berbantuan AI, Random Forest & Evaluasi (`src/member3_audit.py`, `ai_labeling.py`, `exploratory_rf.py`, `stage9_evidence.py`, `verification_app.py`, `classification.py`, `notebooks/02b_labeling_interaktif.ipynb`, `notebooks/03_random_forest_training.ipynb`)
 
@@ -12,33 +12,48 @@
 
 ---
 
-## 1. Latar Belakang, Lokasi, dan Tujuan
-Pesisir Desa Timbulsloko, Kecamatan Sayung, Kabupaten Demak mengalami dinamika pesisir sangat cepat dalam satu dekade terakhir: di satu sisi pematang tambak dan pesisir alami terus mengalami kemunduran (*retreat*/genangan/penurunan muka tanah/rob), sementara di sisi barat daya terbangun konstruksi **tanggul laut / jalan tol Semarang–Demak** yang membentuk daratan dan struktur garis pantai baru. CoastWatch AI dibangun sebagai pipeline Pengolahan Citra Digital (PCD) terukur dan *reproducible* dari kode sumber yang sama di VS Code lokal maupun Google Colab untuk memetakan dan mengukur perubahan tersebut pada periode **2016–2026**.
+## 1. Latar Belakang, Lokasi, dan Rumusan Masalah (3 Poin Fokus)
+Pesisir Desa Timbulsloko, Kecamatan Sayung, Kabupaten Demak mengalami dinamika pesisir sangat cepat dalam satu dekade terakhir: di satu sisi pematang tambak dan pesisir alami mengalami kemunduran (*retreat*/genangan/penurunan muka tanah/rob), sementara di sisi barat daya terbangun konstruksi **tanggul laut / jalan tol Semarang–Demak** yang membentuk struktur garis pantai baru. CoastWatch AI dibangun sebagai pipeline Pengolahan Citra Digital (PCD) terukur dan *reproducible* di VS Code lokal maupun Google Colab untuk memetakan perubahan tersebut pada periode **2016–2026**.
+
+Sesuai arahan Asistensi ke-2, penelitian difokuskan pada **3 Rumusan Masalah** (tanpa klaim laju perubahan tahunan karena hanya memakai 2 titik waktu pengamatan):
+1. **RM-1 (Perubahan Posisi Garis Pantai):** Bagaimana pergeseran posisi garis pantai bersih (*Net Shoreline Movement* / NSM, satuan meter) di pesisir Timbulsloko–Sayung, Demak antara tahun **2016** dan **2026** pada zona pesisir alami dibandingkan zona tanggul laut/tol?
+2. **RM-2 (Estimasi Perubahan Luas & Konsistensi Lintas Sensor):** Berapa estimasi perubahan luas tutupan daratan dan perairan (satuan hektare) pada area valid-bersama antara tahun **2016** dan **2026**, serta bagaimana konsistensinya lintas sensor (**Landsat 8** vs **Sentinel-2** setelah penyamaan resolusi/grid)?
+3. **RM-3 (Evaluasi Metode Tambahan Random Forest):** Bagaimana kinerja klasifikasi biner **Random Forest** (`0 = Daratan`, `1 = Perairan`) yang dilatih pada sampel gabungan 2016+2026 dengan pembagian per wilayah (blok spasial 1 km) dan penanganan ketidakseimbangan kelas dibandingkan segmentasi **`MNDWI > 0`** dan **`Otsu`** saat diuji per tahun (**2016** & **2026**)?
 
 ---
 
-## 2. Dataset Multi-Sensor dan Konteks Pasang Surut
+## 2. Akuisisi Data, Eksplorasi, Persentase Awan, Jam Akuisisi, & Pasang Surut
 
-| Parameter | Landsat 8 OLI/TIRS C2 L2 | Sentinel-2 L2A (MPC STAC) |
+| Parameter | Landsat 8 OLI/TIRS C2 L2 (Utama) | Sentinel-2 L2A (Pembanding Multi-Sensor) |
 |---|---|---|
-| **Tahun & Tanggal Akuisisi** | `2016-09-04` (DOY 248) & `2026-08-31` (DOY 243) | `2016-09-01` (DOY 245, S2A) & `2026-09-04` (DOY 247, S2B) |
-| **Resolusi & Grid Analisis** | `30 m` asli (`333 × 333` px, `EPSG:32649`) | `10 m` B02/B03/B04/B08 (`998 × 998` px) & `20 m` B11/SCL (`499 × 499` px), `EPSG:32649` (translasi `-10.000.000 m` northing tanpa resampling) |
-| **Kalibrasi Radiometri** | `SR = DN × 0,0000275 − 0,2`; `QA_PIXEL` bit `{0,1,2,3,4}` | Baseline `02.12` (offset `0`) & `05.12` (`BOA_ADD_OFFSET = -1000` diterapkan tepat 1 kali); SCL kelas `{0,1,3,8,9,10}` |
-| **Fraksi Bersih AOI & Pantai** | `99,1%` (2016); `96,5%` (2026) | AOI `91,28%` (2016) / `99,59%` (2026); zona pantai 300 m **`97,94%` / `98,60%`** |
-| **Pasang Surut (`IOC/BIG sema`)** | `2016-09-04 02:48 UTC`: `1,0677 m` (`84,3%` rentang harian); `2026-08-31 02:47 UTC`: `1,6820 m` (`92,4%` rentang harian); selisih relatif harian `+0,098 m`, kedua citra pada fase pasang tinggi | Selisih akuisisi hanya `3–4 hari` dari Landsat; datum vertikal antar-tahun belum terkalibrasi (re-instalasi stasiun `2022-04-25`) |
+| **Tanggal & Jam Akuisisi (UTC / WIB)** | `2016-09-04 02:48:19 UTC` (~`09:48 WIB`, DOY 248) & `2026-08-31 02:47:56 UTC` (~`09:47 WIB`, DOY 243) — selisih jam `< 1 menit`, musim kemarau sama | `2016-09-01` (DOY 245, S2A) & `2026-09-04` (DOY 247, S2B) — selisih hanya `3–4 hari` dari Landsat |
+| **Persentase Awan Scene vs AOI** | Scene: `39,71%` (2016), `9,33%` (2026) · **AOI bersih QA_PIXEL: `99,98%` (awan/bayangan `0,02%`, 2016) & `97,39%` (awan/bayangan `2,61%`, 2026)** | AOI bersih SCL: `91,28%` (2016) / `99,59%` (2026); zona pantai 300 m **`97,94%` / `98,60%`** |
+| **Kalibrasi DN → Reflektansi & Masking** | `SR = DN × 0,0000275 − 0,2`; `QA_PIXEL` bit `{0,1,2,3,4}` | Baseline `02.12` (offset `0`) & `05.12` (`BOA_ADD_OFFSET = -1000` diterapkan 1 kali); SCL `{0,1,3,8,9,10}` |
+| **Resolusi & Penyamaan Grid** | `30 m` asli (`333 × 333` px, `EPSG:32649`), grid identik 2016 & 2026 | `10 m` B02/B03/B04/B08 & `20 m` B11/SCL (`EPSG:32649`). **Sensor tidak dicampur mentah:** perbandingan lintas sensor menyamakan resolusi & grid terlebih dahulu (`10 m` *nearest-neighbor* untuk mask biner) |
+| **Kondisi Pasang Surut (`IOC/BIG sema`)** | `2016`: `1,0677 m` (`84,3%` rentang harian); `2026`: `1,6820 m` (`92,4%` rentang harian); keduanya pada **fase pasang tinggi** dengan selisih relatif harian `+0,098 m` | Penanganan pasang surut: menyamakan musim/bulan & jam akuisisi (`~09:48 WIB`), memeriksa kurva pasut IOC/BIG, dan mencatat selisih datum pasca re-instalasi stasiun `2022-04-25` sebagai batas ketidakpastian |
 
-Atribusi resmi dataset: *Landsat imagery courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data 2016/2026 (via Microsoft Planetary Computer).*
+- **Eksplorasi True Color vs False Color & Skala Reflektansi:** Visualisasi perbandingan `True Color (SR_B4-B3-B2)` vs `False Color (SWIR1-NIR-Red)` tersimpan di `outputs/figures/asis2_02_true_vs_false_color.png` dan histogram skala reflektansi `SR_B2–SR_B7` per tahun di `outputs/figures/asis2_01_sr_reflectance_histograms.png`.
+- Atribusi resmi dataset: *Landsat imagery courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data 2016/2026 (via Microsoft Planetary Computer).*
 
 ---
 
-## 3. Metodologi Pengolahan Citra Digital
+## 3. Metodologi Pengolahan Citra Digital & Diagnosis Histogram (Revisi Asistensi ke-2)
 
-1. **Indeks Spektral Air:** Menghitung `NDWI = (Green - NIR) / (Green + NIR)` (McFeeters, 1996) dan **`MNDWI = (Green - SWIR1) / (Green + SWIR1)`** (Xu, 2006) dengan proteksi pembagi nol dan propagasi `NaN`/`NoData=255`.
-2. **Thresholding, Morfologi & `sea_mask`:** Metode utama ditetapkan **`MNDWI > 0` (`zero`)** diikuti *morphological opening/closing* `3×3`, penghapusan objek/lubang kecil setara luas `0,90 ha` (`10 px` @ 30 m / `90 px` @ 10 m / `23 px` @ 20 m), serta pemilihan komponen perairan terhubung terbesar (`sea_mask`) untuk memisahkan kolam tambak terisolasi dari laut terbuka. Metode Otsu ditolak sebagai metode utama karena histogram yang tidak seimbang (~80% perairan) menggeser ambang Otsu ke dalam air keruh (`0,24–0,32`).
-3. **Deteksi Tepi & Ekstraksi Kontur:** Evaluasi operator **Sobel**, **Canny** (`σ=1,0` Landsat; `σ=1,5` Sentinel-2), dan **batas morfologi 4-ketetanggaan** dengan jaminan **0 tepi palsu pada lubang `NoData`**. Garis pantai vektor diekstraksi dengan kontur iso-`0,5` (*marching squares*) dan difilter panjang minimum `300 m`.
-4. **Representasi Bentuk (Chain Code & Fourier Descriptor):** Kontur diubah menjadi **Freeman Chain Code 8-arah** (*Moore-Neighbor tracing*) yang bersifat *lossless* (`max_reconstruction_pixel_error = 0` di semua sensor-tahun), serta **Complex Fourier Descriptor** (`N=512`) yang invarian terhadap translasi, skala, rotasi, dan titik awal.
-5. **Pengukuran Perubahan & Evaluasi Multi-Sensor:** Pengukuran 103 transek tegak lurus baseline lepas pantai (`spacing 100 m`, NSM & EPR) disertai pemisahan **zona pesisir alami** vs **zona tanggul laut/tol**, pemeriksaan area valid-bersama 4-citra pada grid `10 m`, dan penanganan eksplisit *cirrus* jauh di laut lepas (`> 500 m`).
-6. **Validasi Manusia & Klasifikasi Random Forest (Anggota 3):** Audit `8` fitur (`SR_B2..SR_B7, NDWI, MNDWI`) pada `200` titik kandidat di `85` blok spasial `1 km`, rancangan split anti-*leakage* (`294 TRAIN` / `106 TEST` di `25` blok uji independen pada `verification_plan.csv`), aplikasi *blind review* lokal/Colab (`src.verification_app`), serta pelatihan `RandomForestClassifier` dengan perbandingan metrik (`confusion matrix`, `accuracy`, `precision`, `recall`, `F1-score`) terhadap `MNDWI > 0` dan `Otsu`.
+1. **Diagnosis Histogram NDWI Menumpuk di `1,0` vs Keunggulan MNDWI (`outputs/figures/asis2_03_histogram_diagnosis_ndwi_mndwi.png`):**
+   - Audit skala reflektansi (`outputs/metrics/asis2_reflectance_and_histogram_audit.csv`) menemukan bahwa algoritma koreksi atmosfer LaSRC pada Landsat C2 L2 menghasilkan **`SR_B5 (NIR) < 0`** pada **60,04% piksel valid (65.981 px) di 2016** dan **53,05% (56.800 px) di 2026** di atas perairan gelap Laut Jawa.
+   - Karena `Green > 0` dan `NIR < 0`, nilai `(Green - NIR) / (Green + NIR)` melebihi `+1,0` lalu terpotong oleh `clip(-1, 1)` sehingga **menumpuk tepat di `NDWI = 1,000`** (`60,04%` pada 2016; `53,05%` pada 2026).
+   - Sebaliknya, `SR_B6 (SWIR1) < 0` hanya terjadi pada **0,24% (264 px) di 2016** dan **0,02% (17 px) di 2026**, sehingga histogram **MNDWI bersih (tidak menumpuk di `1,0`)** dan dipilih sebagai indeks air utama.
+2. **Alasan Pemilihan Ambang `0,0` vs `Otsu` & Uji Filter Median `3×3`:**
+   - Pada MNDWI, karena ~80% piksel AOI adalah perairan, metode **Otsu** tertarik ke puncak perairan (`0,2695` di 2016; `0,3164` di 2026) sehingga memotong perairan pantai keruh/dangkal menjadi daratan. **Ambang tetap `0,0`** berada dekat lembah histogram dan bermakna fisika langsung (`Green > SWIR1`), diikuti morfologi *opening/closing* `3×3`, penghapusan noise `< 0,90 ha` (`10 px` @ 30 m), dan `sea_mask` untuk memisahkan tambak terisolasi dari laut terbuka.
+   - Uji sensitivitas opsional **filter median `3×3` sebelum thresholding** (`outputs/metrics/asis2_median_filter_sensitivity.csv`, `outputs/figures/asis2_04_median_filter_comparison.png`) menunjukkan kesesuaian `99,20%` (2016) dan `99,21%` (2026) untuk `MNDWI > 0` (perubahan `+63,18 ha` / `+60,75 ha` karena pematang tambak 1 piksel ikut terhaluskan), sedangkan pada Otsu justru menggeser ambang makin tinggi (`0,2773` & `0,3324`). Karena itu, pipeline utama mempertahankan `MNDWI > 0` + morfologi terkontrol pasca-thresholding.
+3. **Deteksi Tepi, Ekstraksi Kontur, Chain Code, & Fourier Descriptor:**
+   - Evaluasi **Sobel**, **Canny**, dan **batas morfologi 4-ketetanggaan** (`0` tepi palsu pada lubang `NoData`), ekstraksi kontur iso-`0,5` (*marching squares*, panjang minimum `300 m`), **Freeman Chain Code 8-arah** (*lossless*, galat `0` piksel), dan **Complex Fourier Descriptor** (`N=512`).
+4. **Pengukuran Perubahan Bersih (Tanpa Klaim Laju Tahunan):**
+   - Pengukuran 103 transek tegak lurus baseline lepas pantai (`spacing 100 m`) melaporkan **Net Shoreline Movement (NSM, meter)** dan perubahan luas **area valid-bersama (hektare)** dengan pemisahan **pesisir alami** vs **zona tanggul laut/tol**. Karena hanya menggunakan **2 titik waktu (2016 & 2026)**, penelitian ini **tidak mengklaim laju perubahan tahunan (EPR m/tahun)** sebab tidak diketahui dinamika kecepatan perubahan di tahun-tahun antara.
+5. **Validasi Manusia & Desain Random Forest (Anggota 3):**
+   - **Mengapa Random Forest:** Ringan, non-parametrik, cocok untuk 8 fitur spektral/indeks (`SR_B2..SR_B7, NDWI, MNDWI`) dengan jumlah sampel terbatas (100–400 titik), tahan multikolinearitas, serta menghasilkan *feature importance* yang transparan (tidak butuh Deep Learning).
+   - **Strategi Training & Split Wilayah:** Sampel berlabel dari **2016 dan 2026 digabung** untuk melatih satu model agar generalisasi lintas kondisi atmosfer/musim lebih kuat, lalu **diuji per tahun (2016 & 2026 secara terpisah)** serta keseluruhan (`rf_per_year_test_comparison.csv`). Pembagian Train/Test dilakukan **per wilayah (blok spasial `1 km × 1 km`)**, bukan acak per piksel, untuk mencegah *spatial data leakage* (`294 TRAIN` / `106 TEST` di `25` blok uji independen pada `verification_plan.csv`).
+   - **Penanganan Ketidakseimbangan Kelas (~80% air vs ~20% darat):** Menerapkan `class_weight="balanced"` pada `RandomForestClassifier` dan memprioritaskan evaluasi **`F1-macro`**, **`Precision/Recall/F1` per kelas (khususnya kelas minoritas Daratan)**, serta *Confusion Matrix* — bukan hanya `accuracy` global yang dapat terlihat tinggi semu akibat kelas mayoritas.
 
 ---
 
@@ -50,20 +65,21 @@ Atribusi resmi dataset: *Landsat imagery courtesy of the U.S. Geological Survey.
 - **Freeman Chain Code:** `2.086` & `1.105` langkah (Landsat 2016/2026) dan `9.340` & `10.242` langkah (Sentinel-2 2016/2026), seluruhnya dengan **galat rekonstruksi `0` piksel**.
 - **Complex Fourier Descriptor (`N=512`):** `> 98,9%` energi bentuk poligon daratan utama tertangkap pada **`K ≤ 10`** harmonik dan mencapai **`RMSE = 0,000 m`** pada **`K = 256`**. Sentinel-2 memiliki proporsi energi frekuensi tinggi (`k > 10`) lebih besar (`0,67%–1,08%`) daripada Landsat (`0,07%–0,27%`) karena detail pematang `10–20 m`.
 
-### 4.2 Tahap 8 — Dinamika Pesisir Alami vs Tanggul Laut Tol (2016–2026)
-- **Kontras dua rezim spasial:**
-  - **Pesisir Alami (sayap utara–tengah):** mengalami kemunduran garis pantai rata-rata **`-315,6 m`** pada Landsat (`-31,56 m/thn`, `n=41`) dan **`-689,8 m`** pada Sentinel-2 (`-68,98 m/thn`, `n=43`), dengan kehilangan daratan bersih pada area valid-bersama sebesar **`-38,70 ha`** (Landsat) hingga **`-83,87 ha`** (Sentinel-2, `agreement = 96,25%`).
-  - **Zona Tanggul Laut / Tol (barat daya):** garis pantai terluar maju rata-rata **`+1315,0 m`** pada Landsat (`+131,50 m/thn`, `n=42`) dan **`+1134,9 m`** pada Sentinel-2 (`+113,49 m/thn`, `n=39`), dengan penambahan daratan bersih **`+191,07 ha`** (Landsat) / **`+171,12 ha`** (Sentinel-2, `agreement = 93,80%`).
+### 4.2 Tahap 8 — Perubahan Bersih Pesisir Alami vs Tanggul Laut Tol (2016 → 2026)
+- **Kontras dua rezim spasial (perubahan bersih kumulatif 2016 → 2026, bukan laju tahunan):**
+  - **Pesisir Alami (sayap utara–tengah):** mengalami kemunduran garis pantai rata-rata **`-315,6 m`** pada Landsat (`n=41`) dan **`-689,8 m`** pada Sentinel-2 (`n=43`), dengan kehilangan daratan bersih pada area valid-bersama sebesar **`-38,70 ha`** (Landsat) hingga **`-83,87 ha`** (Sentinel-2, `agreement = 96,25%`).
+  - **Zona Tanggul Laut / Tol (barat daya):** garis pantai terluar maju rata-rata **`+1315,0 m`** pada Landsat (`n=42`) dan **`+1134,9 m`** pada Sentinel-2 (`n=39`), dengan penambahan daratan bersih **`+191,07 ha`** (Landsat) / **`+171,12 ha`** (Sentinel-2, `agreement = 93,80%`).
 - **Konsistensi Lintas Sensor (`71` transek berpasangan):** korelasi Pearson **`r = 0,9638`**, kesesuaian arah maju/mundur **`88,73%`**, median selisih `ΔNSM (S2−LS)` hanya **`+0,5 m`**.
 
 ### 4.3 Tahap 9–10 — Validasi Manusia & Status Random Forest (Anggota 3)
-- Seluruh infrastruktur audit (`member3_audit` PASS), paket bukti 5 zona (`stage9_evidence`), UI *blind review* (`verification_app --check` `9/9 PASS`), dan pipeline evaluasi `classification.py` telah diuji penuh.
+- Seluruh infrastruktur audit (`member3_audit` PASS), paket bukti 5 zona (`stage9_evidence`), UI *blind review* (`verification_app --check`), dan pipeline evaluasi `classification.py` (termasuk tabel evaluasi per tahun `rf_per_year_test_comparison.csv`) telah teruji penuh.
 - Hingga dokumen ini disusun, pelabelan manusia aktif sedang berlangsung di `reference_points.csv`, sehingga model **Random Forest final masih berstatus `BLOCKED` sesuai aturan keamanan ilmiah** hingga `>= 100` label manusia terpenuhi. Hasil eksploratif (`EXPLORATORY_PROVISIONAL`) tersedia terpisah di `outputs/metrics/EXPLORATORY_PROVISIONAL/` dan tidak diklaim sebagai hasil penelitian final.
 
 ---
 
 ## 5. Keterbatasan Ilmiah & Kesimpulan
 1. Perubahan daratan → perairan di Timbulsloko bersifat **multifaktorial** (abrasi/gelombang, penurunan muka tanah, genangan rob, dan alih fungsi tambak), bukan abrasi semata.
-2. Random Forest **hanya** mengklasifikasikan kelas piksel `daratan` vs `perairan`, bukan mendeteksi abrasi secara langsung.
-3. Belum ada koreksi elevasi pasang surut terikat datum MSL/LWS dan validasi GNSS/orthophoto lapangan; AOI, baseline, dan poligon zona masih berstatus `DRAFT`.
-4. **Kesimpulan:** Seluruh 8 ketentuan teknis PCD dan ke-12 tahapan pipeline CoastWatch AI (pengadaan multi-sensor Landsat 8 + Sentinel-2, preprocessing, NDWI/MNDWI, segmentasi, deteksi tepi, kontur, Chain Code, Fourier Descriptor, transek & luas multi-sensor, paket bukti validasi manusia, serta integrasi end-to-end Google Colab) telah terimplementasi, tervalidasi (`66/66`, `46/46`, `46/46`), dan terintegrasi pada branch `main`.
+2. Dengan 2 waktu pengamatan (2016 & 2026), sistem hanya mengukur **perubahan bersih kumulatif (NSM meter & luas hektare)**, bukan kecepatan/laju abrasi tahunan.
+3. Random Forest **hanya** mengklasifikasikan kelas piksel `daratan` vs `perairan`, bukan mendeteksi abrasi secara langsung.
+4. Belum ada koreksi elevasi pasang surut terikat datum MSL/LWS dan validasi GNSS/orthophoto lapangan; AOI, baseline, dan poligon zona masih berstatus `DRAFT`.
+5. **Kesimpulan:** Seluruh pipeline inti PCD, diagnostik Asistensi ke-2 (penyebab tumpukan histogram `NDWI = 1,0`, validasi `MNDWI > 0` vs `Otsu`, uji filter median `3×3`, jam akuisisi/awan/pasang surut, penyamaan resolusi lintas sensor, serta desain RF gabungan 2016+2026 dengan split wilayah 1 km dan `class_weight="balanced"`), serta integrasi end-to-end Google Colab telah terimplementasi dan terdokumentasi pada branch `main`.

@@ -27,7 +27,7 @@ from shapely.geometry import Point
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (ConfusionMatrixDisplay, accuracy_score, classification_report, confusion_matrix,
                              f1_score, precision_score, recall_score)
-from sklearn.model_selection import GroupShuffleSplit
+from sklearn.model_selection import GroupShuffleSplit, StratifiedGroupKFold
 
 from . import config as C
 
@@ -384,21 +384,59 @@ def train_and_evaluate(labels_csv=LABELS_CSV, out_dir=None, predict_rasters=True
     Xtr, ytr, Xte, yte = df[FEATURES].iloc[tr], df.label.iloc[tr], df[FEATURES].iloc[te], df.label.iloc[te]
     rf = RandomForestClassifier(**C.RF_PARAMS).fit(Xtr, ytr)
     pred = rf.predict(Xte)
+    # Diagnostik overfitting / underfitting (train vs test gap, OOB, & Spatial CV di dalam TRAIN)
+    m_train = metrics_dict(ytr, rf.predict(Xtr))
+    oob_acc = float(rf.oob_score_) if hasattr(rf, "oob_score_") else None
+    cv_scores = []
+    tr_groups = groups[tr]
+    n_tr_blocks = int(len(np.unique(tr_groups)))
+    if n_tr_blocks >= 3 and int(ytr.value_counts().min()) >= 3:
+        n_splits = min(3, n_tr_blocks, int(ytr.value_counts().min()))
+        sgkf = StratifiedGroupKFold(n_splits=n_splits)
+        cv_params = {k: v for k, v in C.RF_PARAMS.items() if k != "oob_score"}
+        for cv_tr, cv_va in sgkf.split(Xtr, ytr, tr_groups):
+            if ytr.iloc[cv_tr].nunique() < 2 or ytr.iloc[cv_va].nunique() < 2:
+                continue
+            m_cv = RandomForestClassifier(**cv_params).fit(Xtr.iloc[cv_tr], ytr.iloc[cv_tr])
+            cv_scores.append(float(f1_score(ytr.iloc[cv_va], m_cv.predict(Xtr.iloc[cv_va]), average="macro", zero_division=0)))
     # Baseline pembanding pada titik uji yang SAMA: MNDWI > 0, NDWI > 0, serta Otsu jika tersedia
     m = metrics_dict(yte, pred)
+    gap_f1 = round(float(m_train["f1_macro"] - m["f1_macro"]), 4)
+    gap_acc = round(float(m_train["accuracy"] - m["accuracy"]), 4)
+    if m_train["f1_macro"] < 0.75 and m["f1_macro"] < 0.75:
+        fit_diag = "PERINGATAN_UNDERFITTING"
+    elif gap_f1 > 0.10:
+        fit_diag = "PERINGATAN_OVERFITTING"
+    else:
+        fit_diag = "SEHAT (Generalisasi Baik)"
+    gen_diag = {
+        "fit_diagnosis": fit_diag,
+        "train_f1_macro": round(float(m_train["f1_macro"]), 4),
+        "test_f1_macro": round(float(m["f1_macro"]), 4),
+        "train_test_f1_macro_gap": gap_f1,
+        "train_accuracy": round(float(m_train["accuracy"]), 4),
+        "test_accuracy": round(float(m["accuracy"]), 4),
+        "train_test_accuracy_gap": gap_acc,
+        "oob_accuracy": round(oob_acc, 4) if oob_acc is not None else None,
+        "spatial_cv_folds": len(cv_scores),
+        "spatial_cv_f1_macro_mean": round(float(np.mean(cv_scores)), 4) if cv_scores else None,
+        "spatial_cv_f1_macro_std": round(float(np.std(cv_scores)), 4) if cv_scores else None,
+    }
     base_mndwi = metrics_dict(yte, (Xte["MNDWI"] > 0).astype(int))
     base_ndwi = metrics_dict(yte, (Xte["NDWI"] > 0).astype(int))
 
     seg_csv = C.METRICS_DIR / "segmentation_thresholds.csv"
     base_mndwi_otsu, base_ndwi_otsu = None, None
+    otsu_maps: dict[str, dict[int, float]] = {}
     if seg_csv.exists():
         seg_df = pd.read_csv(seg_csv)
         te_years = df["year"].iloc[te].values
         for idx_name, target_dict in [("MNDWI", "mndwi_otsu"), ("NDWI", "ndwi_otsu")]:
             th_map = dict(zip(seg_df.loc[(seg_df["index"] == idx_name) & (seg_df["method"] == "otsu"), "year"],
                               seg_df.loc[(seg_df["index"] == idx_name) & (seg_df["method"] == "otsu"), "threshold"]))
-            if all(int(y) in th_map for y in np.unique(te_years)):
-                th_vec = np.array([th_map[int(y)] for y in te_years])
+            otsu_maps[idx_name] = {int(k): float(v) for k, v in th_map.items()}
+            if all(int(y) in otsu_maps[idx_name] for y in np.unique(te_years)):
+                th_vec = np.array([otsu_maps[idx_name][int(y)] for y in te_years])
                 yp = (Xte[idx_name].values > th_vec).astype(int)
                 if target_dict == "mndwi_otsu":
                     base_mndwi_otsu = metrics_dict(yte, yp)
@@ -406,15 +444,34 @@ def train_and_evaluate(labels_csv=LABELS_CSV, out_dir=None, predict_rasters=True
                     base_ndwi_otsu = metrics_dict(yte, yp)
 
     per_year_test = {}
+    per_year_rows = []
     te_df = df.iloc[te].copy()
     te_df["pred"] = pred
     for y, gy in te_df.groupby("year"):
-        per_year_test[str(int(y))] = {
+        y_int = int(y)
+        cls_counts = {C.CLASS_NAMES[k]: int(v) for k, v in gy["label"].value_counts().items()}
+        rf_m = metrics_dict(gy["label"], gy["pred"])
+        m0_m = metrics_dict(gy["label"], (gy["MNDWI"] > 0).astype(int))
+        n0_m = metrics_dict(gy["label"], (gy["NDWI"] > 0).astype(int))
+        entry = {
             "n_test": int(len(gy)),
-            "rf": metrics_dict(gy["label"], gy["pred"]),
-            "mndwi0": metrics_dict(gy["label"], (gy["MNDWI"] > 0).astype(int)),
-            "ndwi0": metrics_dict(gy["label"], (gy["NDWI"] > 0).astype(int)),
+            "class_counts_test": cls_counts,
+            "rf": rf_m,
+            "mndwi0": m0_m,
+            "ndwi0": n0_m,
         }
+        per_year_rows.append({"year": y_int, "method": "Random Forest (gabungan 2016+2026)", "n_test": int(len(gy)), **rf_m})
+        per_year_rows.append({"year": y_int, "method": "MNDWI > 0", "n_test": int(len(gy)), **m0_m})
+        per_year_rows.append({"year": y_int, "method": "NDWI > 0", "n_test": int(len(gy)), **n0_m})
+        if y_int in otsu_maps.get("MNDWI", {}):
+            mo_m = metrics_dict(gy["label"], (gy["MNDWI"] > otsu_maps["MNDWI"][y_int]).astype(int))
+            entry["mndwi_otsu"] = mo_m
+            per_year_rows.append({"year": y_int, "method": "MNDWI Otsu", "n_test": int(len(gy)), **mo_m})
+        if y_int in otsu_maps.get("NDWI", {}):
+            no_m = metrics_dict(gy["label"], (gy["NDWI"] > otsu_maps["NDWI"][y_int]).astype(int))
+            entry["ndwi_otsu"] = no_m
+            per_year_rows.append({"year": y_int, "method": "NDWI Otsu", "n_test": int(len(gy)), **no_m})
+        per_year_test[str(y_int)] = entry
 
     cm = confusion_matrix(yte, pred, labels=[0, 1])
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -428,6 +485,8 @@ def train_and_evaluate(labels_csv=LABELS_CSV, out_dir=None, predict_rasters=True
         "holdout_plan": str(holdout_plan) if holdout_plan else None,
         "holdout_info": holdout_info,
         "rf_params": C.RF_PARAMS, "features": FEATURES,
+        "metrics_rf_train": m_train,
+        "generalization_diagnostics": gen_diag,
         "metrics_rf_test": m, "metrics_mndwi0_test": base_mndwi, "metrics_ndwi0_test": base_ndwi,
         "metrics_mndwi_otsu_test": base_mndwi_otsu, "metrics_ndwi_otsu_test": base_ndwi_otsu,
         "metrics_per_year_test": per_year_test,
@@ -445,6 +504,8 @@ def train_and_evaluate(labels_csv=LABELS_CSV, out_dir=None, predict_rasters=True
         comp_rows.append({"method": "NDWI Otsu", **base_ndwi_otsu})
     comp_df = pd.DataFrame(comp_rows)
     comp_df.to_csv(out_dir / f"rf_method_comparison{tag}.csv", index=False)
+    if per_year_rows:
+        pd.DataFrame(per_year_rows).to_csv(out_dir / f"rf_per_year_test_comparison{tag}.csv", index=False)
 
     # Confusion matrix & feature importance PNG
     fig, ax = plt.subplots(figsize=(5, 4.5))
