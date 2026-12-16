@@ -189,12 +189,12 @@
     },
     "human_label_status_consistent": {
       "pass": true,
-      "detail": "Label manusia terisi=5, status=BLOCKED; output eksploratif tetap terpisah dari output final."
+      "detail": "Label manusia terisi=13, status=BLOCKED; output eksploratif tetap terpisah dari output final."
     }
   },
   "problems": [],
   "warnings": [
-    "Label manusia terisi=5; jangan memakai output eksploratif ini sebagai hasil final."
+    "Label manusia terisi=13; jangan memakai output eksploratif ini sebagai hasil final."
   ],
   "n_checks": 47,
   "n_pass": 47

@@ -1,9 +1,9 @@
 # Ringkasan Revisi Asistensi ke-2 PCD B4 & Bank Q&A Sidang Individu
 
 Dokumen ini memetakan **setiap catatan dari `documentation/Notulensi_asis_ke_2_PCD_B4.docx`** ke bukti implementasi aktual di repository, sekaligus menyediakan **bank jawaban singkat** untuk penilaian individu seluruh anggota:
-- **Anggota 1 — Thopan** (Akuisisi & Preprocessing · jatah label `#1–#67`)
-- **Anggota 2 — Alisha** (PCD, Segmentasi, Kontur, Transek & Lintas Sensor · jatah label `#68–#134`)
-- **Anggota 3 — Ridho / Muhammad Ridho** (Verifikasi Manusia, Random Forest & Evaluasi · jatah label `#135–#200`)
+- **Anggota 1 — Thopan Rahman Hakim (`11241084`)** (Akuisisi & Preprocessing · jatah label `#1–#67`)
+- **Anggota 2 — Alisha Zalfa Safitri (`11241010`)** (PCD, Segmentasi, Kontur, Transek & Lintas Sensor · jatah label `#68–#134`)
+- **Anggota 3 — Muhammad Ridho Alfarod (`11241060`)** (Verifikasi Manusia, Random Forest & Evaluasi · jatah label `#135–#200`)
 
 ---
 
@@ -60,4 +60,4 @@ Dokumen ini memetakan **setiap catatan dari `documentation/Notulensi_asis_ke_2_P
 
 ### 10. Apakah kelasnya seimbang? Bagaimana penanganannya agar akurasi tidak menipu?
 - **Jawaban:** **Tidak seimbang** — sekitar ~80% AOI adalah perairan dan hanya ~20% daratan. Jika tidak ditangani, model bisa condong menebak "Perairan" terus dan tetap mendapat `accuracy ~80%` padahal gagal mengenali daratan.
-- **Penanganan kami:** (1) Mengaktifkan **`class_weight="balanced"`** pada `RandomForestClassifier` agar kesalahan pada kelas minoritas (`Daratan`) diberi penalti lebih besar saat training; (2) Menilai kinerja memakai **`F1-Daratan`**, **`F1-Perairan`**, **`F1-macro`**, *Precision*, *Recall*, dan *Confusion Matrix*, bukan hanya `accuracy`.
+- **Penanganan kami:** (1) Mengaktifkan **`class_weight="balanced"`** pada `RandomForestClassifier` agar kesalahan pada kelas minoritas (`Daratan`) diberi penalti lebih besar saat training; (2) Menilai kinerja memakai **`IoU` (`iou_daratan`, `iou_perairan`, `iou_macro`), `F1-Daratan`, `F1-Perairan`, `F1-macro`**, *Precision*, *Recall*, dan *Confusion Matrix*, bukan hanya `accuracy`.
