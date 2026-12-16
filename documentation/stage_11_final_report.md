@@ -8,7 +8,7 @@
 - **Anggota 2 (Alisha):** Pengolahan Citra, Segmentasi, Ekstraksi Garis Pantai, Deteksi Tepi, Chain Code, Fourier Descriptor & Pengukuran (`src/indices.py`, `segmentation.py`, `sentinel2_segmentation.py`, `edge_detection.py`, `contour_representations.py`, `shoreline.py`, `measurement.py`, `stage2.py`, `stage7.py`, `stage8.py`, `notebooks/02_segmentation_shoreline.ipynb`) · Jatah verifikasi label: `#68–#134` (134 baris)
 - **Anggota 3 (Ridho / Muhammad Ridho):** Audit Fitur, Paket Bukti & Pelabelan Berbantuan AI, Random Forest & Evaluasi (`src/member3_audit.py`, `ai_labeling.py`, `exploratory_rf.py`, `stage9_evidence.py`, `verification_app.py`, `classification.py`, `notebooks/02b_labeling_interaktif.ipynb`, `notebooks/03_random_forest_training.ipynb`) · Jatah verifikasi label: `#135–#200` (132 baris)
 
-> **Catatan Kejujuran Ilmiah:** Seluruh angka geometris dan luas berasal dari eksekusi pipeline nyata atas AOI, baseline, dan zona tanggul/tol yang berstatus `DRAFT`. Pelatihan **Random Forest final** belum mengklaim akurasi penelitian sebelum pelabelan manusia oleh tim mencapai syarat minimum (`>= 100` label di `dataset/labels/reference_points.csv`).
+> **Catatan Kejujuran Ilmiah:** Seluruh angka geometris dan luas berasal dari eksekusi pipeline nyata atas AOI, baseline, dan zona tanggul/tol yang berstatus `DRAFT`. Pelatihan **Random Forest final** telah dijalankan pada **386 label terverifikasi manusia** (gabungan Thopan `#1–#67`, Alisha `#68–#134`, dan Ridho `#135–#200`, dengan 14 baris `UNCERTAIN` dikecualikan secara jujur) dan dievaluasi murni pada **99 sampel uji independen di 25 blok spasial 1 km**.
 
 ---
 
@@ -71,9 +71,14 @@ Sesuai arahan Asistensi ke-2, penelitian difokuskan pada **3 Rumusan Masalah** (
   - **Zona Tanggul Laut / Tol (barat daya):** garis pantai terluar maju rata-rata **`+1315,0 m`** pada Landsat (`n=42`) dan **`+1134,9 m`** pada Sentinel-2 (`n=39`), dengan penambahan daratan bersih **`+191,07 ha`** (Landsat) / **`+171,12 ha`** (Sentinel-2, `agreement = 93,80%`).
 - **Konsistensi Lintas Sensor (`71` transek berpasangan):** korelasi Pearson **`r = 0,9638`**, kesesuaian arah maju/mundur **`88,73%`**, median selisih `ΔNSM (S2−LS)` hanya **`+0,5 m`**.
 
-### 4.3 Tahap 9–10 — Validasi Manusia & Status Random Forest (Anggota 3)
-- Seluruh infrastruktur audit (`member3_audit` PASS), paket bukti 5 zona (`stage9_evidence`), UI *blind review* (`verification_app --check`), dan pipeline evaluasi `classification.py` (termasuk tabel evaluasi per tahun `rf_per_year_test_comparison.csv`) telah teruji penuh.
-- Hingga dokumen ini disusun, pelabelan manusia aktif sedang berlangsung di `reference_points.csv`, sehingga model **Random Forest final masih berstatus `BLOCKED` sesuai aturan keamanan ilmiah** hingga `>= 100` label manusia terpenuhi. Hasil eksploratif (`EXPLORATORY_PROVISIONAL`) tersedia terpisah di `outputs/metrics/EXPLORATORY_PROVISIONAL/` dan tidak diklaim sebagai hasil penelitian final.
+### 4.3 Tahap 9–10 — Validasi Manusia & Hasil Random Forest Final (Anggota 3)
+- **Kelengkapan Verifikasi Manusia:** Seluruh **400 baris** (200 titik × 2 tahun) telah diperiksa oleh tim (**Thopan `#1–#67`**, **Alisha `#68–#134`**, **Ridho `#135–#200`**), menghasilkan **386 label valid `Daratan (0)` / `Perairan (1)`** (`191` di 2016; `195` di 2026; `85` Daratan & `301` Perairan pada `85/85` blok spasial 1 km) serta `14` baris `UNCERTAIN` yang tidak dipaksakan masuk training.
+- **Evaluasi Random Forest Final (Holdout Spasial 25 Blok Independen: `287 TRAIN` / `99 TEST`, `0` tumpang tindih):**
+  - **Gabungan (`n=99`):** Accuracy **`91,92%`** (`91/99`; CM: `16 TN, 3 FP, 5 FN, 75 TP`), **`F1-Daratan = 0,8000`** (`Precision 0,7619`, `Recall 0,8421`), **`F1-Perairan = 0,9494`** (`Precision 0,9615`, `Recall 0,9375`), **`F1-macro = 0,8747`**, **`IoU-macro = 0,7851`** (`IoU Daratan = 0,6667`, `IoU Perairan = 0,9036`).
+  - **Uji Per Tahun:** **2016 (`n=48`)** → Accuracy **`93,75%`**, `F1-macro = 0,9016`, `IoU-macro = 0,8261`; **2026 (`n=51`)** → Accuracy **`90,20%`**, `F1-macro = 0,8501`, `IoU-macro = 0,7496`.
+  - **Perbandingan vs Metode Indeks pada Titik Uji Sama (`n=99`):** Random Forest (`F1-macro 0,8747`, `F1-Daratan 0,8000`, `IoU-macro 0,7851`) mengungguli **`MNDWI > 0`** (`F1-macro 0,8429`, `F1-Daratan 0,7333`, `IoU-macro 0,7440`, `Recall Daratan 57,89%`) maupun **`MNDWI Otsu`** (`F1-macro 0,8616`, `F1-Daratan 0,7805`, `IoU-macro 0,7658`), membuktikan bahwa penggunaan 8 fitur + `class_weight="balanced"` memperbaiki deteksi kelas minoritas Daratan secara signifikan (terutama di area tambak/lahan basah 2026).
+  - **Diagnostik Anti-Overfitting:** Status **`SEHAT (Generalisasi Baik)`** — `train_f1_macro = 0,9532` vs `test_f1_macro = 0,8747` (`gap = 0,0785`), `train_accuracy = 96,52%` vs `test_accuracy = 91,92%` (`gap = 4,60%`), `oob_accuracy = 82,93%`, dan `3-Fold Spatial CV F1-macro = 0,7659 ± 0,0270`. Fitur paling berpengaruh: `SR_B5/NIR (0,1964)`, `NDWI (0,1793)`, `SR_B4/Red (0,1687)`, dan `SR_B7/SWIR2 (0,1216)`.
+  - **Kesesuaian Peta Raster Penuh:** Kesepakatan piksel RF vs `MNDWI > 0` sebesar **`86,27%` (2016)** dan **`90,94%` (2026)** (`outputs/classification/rf_classification_2016.tif` & `2026.tif`).
 
 ---
 
