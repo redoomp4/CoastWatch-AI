@@ -26,7 +26,7 @@ import rasterio
 from shapely.geometry import Point
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (ConfusionMatrixDisplay, accuracy_score, classification_report, confusion_matrix,
-                             f1_score, precision_score, recall_score)
+                             f1_score, jaccard_score, precision_score, recall_score)
 from sklearn.model_selection import GroupShuffleSplit, StratifiedGroupKFold
 
 from . import config as C
@@ -231,6 +231,9 @@ def metrics_dict(y_true, y_pred) -> dict:
         "f1_daratan": f1_score(y_true, y_pred, pos_label=0, zero_division=0),
         "f1_macro": f1_score(y_true, y_pred, average="macro", zero_division=0),
         "f1_weighted": f1_score(y_true, y_pred, average="weighted", zero_division=0),
+        "iou_perairan": jaccard_score(y_true, y_pred, pos_label=1, zero_division=0),
+        "iou_daratan": jaccard_score(y_true, y_pred, pos_label=0, zero_division=0),
+        "iou_macro": jaccard_score(y_true, y_pred, average="macro", zero_division=0),
     }
 
 
