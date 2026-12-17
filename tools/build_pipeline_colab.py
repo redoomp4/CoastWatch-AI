@@ -375,9 +375,8 @@ display(comp_df[["method", "accuracy", "precision_daratan", "recall_daratan", "f
 print("\\n=== EVALUASI TERPISAH PER TAHUN (2016 & 2026) ===")
 display(per_year_df[["year", "method", "n_test", "accuracy", "f1_daratan", "f1_perairan", "f1_macro", "iou_macro"]].round(4))
 
+show_fig("outputs/figures/11_rf_dashboard_ringkasan.png", width=940)
 show_fig("outputs/figures/stage9/01_human_validation_evidence_pack.png", width=880)
-show_fig("outputs/metrics/rf_confusion_matrix.png", width=480)
-show_fig("outputs/metrics/rf_feature_importance.png", width=680)
 show_fig("outputs/figures/10_rf_prediction_comparison.png", width=920)
 """))
 

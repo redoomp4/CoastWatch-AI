@@ -4,22 +4,23 @@
 
 Tugas Besar Pengolahan Citra Digital, Kelompok 4, Informatika ITK, Gasal 2026/2027. Acuan: `PRD_CoastWatch_AI_v2.md`, `AGENTS_v2.md`.
 
-> **Peringatan — hasil belum final**
-> - `aoi/timbulsloko.geojson`, `aoi/baseline_offshore_DRAFT.geojson`, dan `aoi/zona_tanggul_tol_DRAFT.geojson` masih **DRAFT**. Ketiganya dibuat dari perkiraan atau interpretasi visual agent dan belum disetujui kelompok/dosen.
-> - Semua angka jarak transek dan luas perubahan (mis. 195,66 ha daratan→perairan, 369,72 ha perairan→daratan) **belum divalidasi**: belum ada label referensi manusia, data pasang surut, maupun pemeriksaan lapangan. Angka ini juga akan berubah jika AOI, baseline, atau zona dikoreksi. Jangan dikutip sebagai hasil final.
-> - Random Forest **final** belum dilatih karena label manusia belum ada. Eksperimen RF eksploratif dengan label AI provisional sudah dijalankan, tetapi hasilnya **bukan** metrik penelitian dan tidak boleh dikutip sebagai hasil final. Lihat `documentation/member_3_random_forest_report.md`.
+> **Status Proyek — SELESAI (Seluruh Tahap 1–12 & Random Forest Final Terverifikasi di `main`)**
+> - Seluruh label manusia dari ketiga anggota (**Thopan `#1–#67`**, **Alisha `#68–#134`**, **Ridho `#135–#200`**) sudah digabungkan ke branch `main` (`386` label valid `Daratan/Perairan` + `14` `UNCERTAIN` pada `85/85` blok spasial 1 km).
+> - Model **Random Forest Final** sudah dilatih & dievaluasi pada 25 blok uji independen (`n = 99`, `0` *leakage*), status generalisasi **`SEHAT (Generalisasi Baik)`**.
+> - **Akses Hasil Terkurasi (1 Pintu, Rapi):** buka folder **[`outputs/FINAL_SUMMARY/`](outputs/FINAL_SUMMARY/README.md)** · **PPT 12 Slide:** [`CoastWatch_AI_Presentasi_Kelompok_B4.pptx`](CoastWatch_AI_Presentasi_Kelompok_B4.pptx) · **Notebook Master 1-Klik Colab:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/redoomp4/CoastWatch-AI/blob/main/notebooks/CoastWatch_AI_Pipeline_Lengkap_Colab.ipynb)
+> - *(Catatan ilmiah: AOI/baseline/zona dibuat dari interpretasi visual tanpa survei GNSS lapangan; penelitian 2 titik waktu hanya melaporkan perubahan bersih kumulatif 2016→2026 tanpa klaim laju tahunan.)*
 
-## Status singkat (2026-12-05)
-| Tahap | Status |
-|---|---|
-| Tahap 1–4: AOI, Landsat 8, preprocessing, NDWI/MNDWI, garis pantai, transek | DONE (AOI/baseline/zona masih DRAFT) |
-| Tahap 5–6: Dataset & preprocessing Sentinel-2 L2A (2016 & 2026) | DONE (`66/66 PASS`, selisih 3–4 hari dari Landsat) |
-| Tahap 7: Segmentasi final S2, Deteksi Tepi, Kontur S2, Chain Code, Fourier | DONE (`46/46 PASS`, `tests/stage7_test.py` LULUS) |
-| Tahap 8: Pengukuran transek Sentinel-2, perubahan luas & evaluasi lintas sensor | **DONE** (`46/46 PASS`, `r=0,9638` LS vs S2, `tests/stage8_test.py` LULUS) |
-| Tahap 9: Paket bukti validasi manusia (`src.stage9_evidence`) & UI verifikasi (`src.verification_app`) | **READY / SEDANG BERJALAN** (pelabelan aktif via browser/Colab) |
-| Tahap 10: Random Forest final (Anggota 3) | **READY (`BLOCKED`)**: menunggu minimal 100–246 label manusia; QA eksploratif `47/47 PASS` |
-| Tahap 11: Laporan akhir & dek presentasi (`stage_11_final_report.md`, `stage_11_presentation_outline.md`) | **DONE (draf lengkap)** (diperbarui angka RF final pasca Tahap 10) |
-| Tahap 12: Integrasi Google Colab (`01`, `02`, `02b`, `03`, `04_ringkasan_akhir_tahap1_12.ipynb`) | **DONE** — dieksekusi penuh (`colab_setup.py` + kompatibilitas `scikit-image`) |
+## Ringkasan Hasil Final (PCD & Random Forest)
+
+![Dashboard Ringkasan Hasil Final Random Forest](outputs/FINAL_SUMMARY/02_hasil_random_forest/rf_dashboard_ringkasan.png)
+
+| Tahap | Status | Ringkasan Hasil Aktual |
+|---|---|---|
+| **Tahap 1–4 (Landsat 8)** | **DONE** | Jam akuisisi `09:48:19` vs `09:47:56 WIB` (selisih `23 detik`), AOI valid `99,95%` & `97,36%`, diagnosis tumpukan `NDWI=1,0` (`NIR<0`), segmentasi `MNDWI > 0` |
+| **Tahap 5–8 (Sentinel-2 & Lintas Sensor)** | **DONE** | Korelasi NSM **`r = 0,9638`** (`88,73%` searah). Pesisir alami mundur **`−315,6 m`** (LS) / **`−689,8 m`** (S2), rugi **`−36,45` s/d `−83,87 ha`**; Zona tol maju **`+1.315 m`** (LS) / **`+1.135 m`** (S2) |
+| **Tahap 9 (Verifikasi Manusia)** | **DONE** | **400/400 baris** diverifikasi (`Thopan #1–67`, `Alisha #68–134`, `Ridho #135–200`) → **`386` label valid** (`85` Daratan, `301` Perairan) + `14` `UNCERTAIN` |
+| **Tahap 10 (Random Forest Final)** | **DONE** | Uji independen 25 blok (`n=99`): **Accuracy `91,92%`**, **`F1-macro = 0,8747`**, **`IoU-macro = 0,7851`**, **`F1-Daratan = 0,8000`** (Recall Daratan melonjak `57,9% → 84,2%` vs `MNDWI > 0`), Uji 2016 **`93,75%`** & 2026 **`90,20%`**, diagnosis **`SEHAT`** |
+| **Tahap 11–12 (Laporan, PPT & Colab)** | **DONE** | Laporan final, Lampiran A, bank Q&A sidang, PPT 12 slide, folder `outputs/FINAL_SUMMARY/`, & Notebook Master Colab berbasis 8 tahap pipeline |
 
 Rincian lengkap ada di `documentation/execution_log.md`. Metode dan hasil ada di `documentation/methodology.md`.
 
