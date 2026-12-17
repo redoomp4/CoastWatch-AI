@@ -98,7 +98,7 @@ def run(years=C.YEARS):
     pd.DataFrame(area).T.rename_axis("mask").to_csv(C.METRICS_DIR / f"area_change_{y0}_{y1}.csv")
 
     summary = {"primary": f"{PRIMARY_INDEX} {PRIMARY_METHOD}", "years": [y0, y1],
-               "baseline_length_m": round(baseline.length, 1), "baseline": "aoi/baseline_offshore_DRAFT.geojson",
+               "baseline_length_m": round(baseline.length, 1), "baseline": "aoi/baseline_offshore.geojson",
                "transects": tsum, "area_change_ha": area,
                "shoreline_segments": {str(y): int(len(g)) for y, g in shores.items()},
                "shoreline_total_length_m": {str(y): round(float(g.length_m.sum()), 1) for y, g in shores.items()}}

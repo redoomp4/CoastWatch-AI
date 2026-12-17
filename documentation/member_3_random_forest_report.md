@@ -1,5 +1,12 @@
 # Laporan Anggota 3 — Pelabelan Berbantuan AI, Random Forest Eksploratif, dan Integrasi Garis Pantai
 
+> [!IMPORTANT]
+> **STATUS TERKINI — SUDAH FINAL DI BRANCH `main`:**  
+> Dokumen di bawah ini adalah **arsip historis eksperimen tahap eksploratif tanggal 2026-12-03** (*sebelum* verifikasi manusia diselesaikan). Status `BLOCKED` dan angka `0/200` di bawah sudah **tidak berlaku lagi**:
+> - **Verifikasi Manusia:** **SELESAI `400 / 400`** baris (Thopan `#1–#67`, Alisha `#68–#134`, Ridho `#135–#200`) → **`386` label valid `Daratan/Perairan` + `14` `UNCERTAIN`**.
+> - **Random Forest FINAL:** **SELESAI (`DONE`)** pada holdout spasial independen 25 blok 1 km (`n = 99`) dengan **Accuracy `91,92%`, `F1-macro = 0,8747`, `IoU-macro = 0,7851`, `Recall Daratan = 84,21%`** (status generalisasi **`SEHAT`**).
+> - Rujukan hasil final resmi: [`outputs/FINAL_SUMMARY/README.md`](../outputs/FINAL_SUMMARY/README.md) dan [`documentation/stage_11_final_report.md`](stage_11_final_report.md).
+
 **Proyek:** CoastWatch AI — Analisis Perubahan Garis Pantai Akibat Abrasi di Pesisir Demak 2016–2026
 **Penanggung jawab:** Anggota 3 (Random Forest & Evaluasi)
 **Tanggal eksekusi:** 2026-12-03

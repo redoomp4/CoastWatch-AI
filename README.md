@@ -7,7 +7,7 @@ Tugas Besar Pengolahan Citra Digital, Kelompok 4, Informatika ITK, Gasal 2026/20
 > **Status Proyek — SELESAI (Seluruh Tahap 1–12 & Random Forest Final Terverifikasi di `main`)**
 > - Seluruh label manusia dari ketiga anggota (**Thopan `#1–#67`**, **Alisha `#68–#134`**, **Ridho `#135–#200`**) sudah digabungkan ke branch `main` (`386` label valid `Daratan/Perairan` + `14` `UNCERTAIN` pada `85/85` blok spasial 1 km).
 > - Model **Random Forest Final** sudah dilatih & dievaluasi pada 25 blok uji independen (`n = 99`, `0` *leakage*), status generalisasi **`SEHAT (Generalisasi Baik)`**.
-> - **Akses Hasil Terkurasi (1 Pintu, Rapi):** buka folder **[`outputs/FINAL_SUMMARY/`](outputs/FINAL_SUMMARY/README.md)** · **PPT 12 Slide:** [`CoastWatch_AI_Presentasi_Kelompok_B4.pptx`](CoastWatch_AI_Presentasi_Kelompok_B4.pptx) · **Notebook Master 1-Klik Colab:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/redoomp4/CoastWatch-AI/blob/main/notebooks/CoastWatch_AI_Pipeline_Lengkap_Colab.ipynb)
+> - **Akses Hasil Terkurasi (1 Pintu, Rapi):** buka folder **[`outputs/FINAL_SUMMARY/`](outputs/FINAL_SUMMARY/README.md)** · **PPT 13 Slide:** [`CoastWatch_AI_Presentasi_Kelompok_B4.pptx`](CoastWatch_AI_Presentasi_Kelompok_B4.pptx) · **Notebook Master 1-Klik Colab:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/redoomp4/CoastWatch-AI/blob/main/notebooks/CoastWatch_AI_Pipeline_Lengkap_Colab.ipynb)
 > - *(Catatan ilmiah: AOI/baseline/zona dibuat dari interpretasi visual tanpa survei GNSS lapangan; penelitian 2 titik waktu hanya melaporkan perubahan bersih kumulatif 2016→2026 tanpa klaim laju tahunan.)*
 
 ## Ringkasan Hasil Final (PCD & Random Forest)
@@ -20,7 +20,7 @@ Tugas Besar Pengolahan Citra Digital, Kelompok 4, Informatika ITK, Gasal 2026/20
 | **Tahap 5–8 (Sentinel-2 & Lintas Sensor)** | **DONE** | Korelasi NSM **`r = 0,9638`** (`88,73%` searah). Pesisir alami mundur **`−315,6 m`** (LS) / **`−689,8 m`** (S2), rugi **`−36,45` s/d `−83,87 ha`**; Zona tol maju **`+1.315 m`** (LS) / **`+1.135 m`** (S2) |
 | **Tahap 9 (Verifikasi Manusia)** | **DONE** | **400/400 baris** diverifikasi (`Thopan #1–67`, `Alisha #68–134`, `Ridho #135–200`) → **`386` label valid** (`85` Daratan, `301` Perairan) + `14` `UNCERTAIN` |
 | **Tahap 10 (Random Forest Final)** | **DONE** | Uji independen 25 blok (`n=99`): **Accuracy `91,92%`**, **`F1-macro = 0,8747`**, **`IoU-macro = 0,7851`**, **`F1-Daratan = 0,8000`** (Recall Daratan melonjak `57,9% → 84,2%` vs `MNDWI > 0`), Uji 2016 **`93,75%`** & 2026 **`90,20%`**, diagnosis **`SEHAT`** |
-| **Tahap 11–12 (Laporan, PPT & Colab)** | **DONE** | Laporan final, Lampiran A, bank Q&A sidang, PPT 12 slide, folder `outputs/FINAL_SUMMARY/`, & Notebook Master Colab berbasis 8 tahap pipeline |
+| **Tahap 11–12 (Laporan, PPT & Colab)** | **DONE** | Laporan final, Lampiran A, bank Q&A sidang, PPT 13 slide, folder `outputs/FINAL_SUMMARY/`, & Notebook Master Colab berbasis 8 tahap pipeline |
 
 Rincian lengkap ada di `documentation/execution_log.md`. Metode dan hasil ada di `documentation/methodology.md`.
 
@@ -69,20 +69,21 @@ python -m src.verification_app --check  # cek kesehatan data/aplikasi
 Aplikasi menampilkan crop Landsat asli, marker titik, zoom, false color, dan nilai spektral.
 Rekomendasi AI baru muncul setelah keputusan pertama disimpan (blind review); keputusan
 manusia tersimpan di `dataset/labels/human_verification.sqlite` dan diekspor ke
-`dataset/labels/human_verification.csv`. Target minimum **246 baris** (106 uji independen +
-140 latih minimum); disarankan seluruh **400 baris**. Panduan lengkap:
+`dataset/labels/human_verification.csv`. **Seluruh 400/400 baris telah selesai diverifikasi manusia
+(386 label valid `LAND/WATER` + 14 `UNCERTAIN`).** Panduan lengkap:
 `documentation/verification_guide.md`; audit dan alasan sampel: `documentation/verification_audit.md`.
 
 ## Struktur
 ```
-aoi/                 timbulsloko.geojson (DRAFT), baseline_offshore_DRAFT.geojson, zona_tanggul_tol_DRAFT.geojson
+aoi/                 timbulsloko.geojson, baseline_offshore.geojson, zona_tanggul_tol.geojson
 dataset/landsat_*/   raster mentah (DN asli SR_B2–B7 + QA_PIXEL)
 dataset/labels/      rencana verifikasi, template label, lembar bantu labeling, rekomendasi AI
 src/                 config, stac_acquisition, gee_acquisition, preprocessing, indices, segmentation,
                      shoreline, measurement, stage2, classification, figures,
                      ai_labeling, member3_audit, exploratory_rf, verification_plan, verification_app
 src/verification_ui/ UI browser verifikasi manusia (HTML/CSS/JS)
-notebooks/           01_acquisition_preprocessing, 02_segmentation_shoreline, 02b_labeling_interaktif,
+notebooks/           CoastWatch_AI_Pipeline_Lengkap_Colab.ipynb (master 8 tahap),
+                     01_acquisition_preprocessing, 02_segmentation_shoreline, 02b_labeling_interaktif,
                      03_random_forest_training, 04_ringkasan_akhir_tahap1_12
 outputs/             preprocessed/, indices/, masks/, shoreline/, classification/, metrics/, figures/, model/
                      (hasil RF eksploratif di subfolder EXPLORATORY_PROVISIONAL/)

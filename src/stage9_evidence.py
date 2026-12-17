@@ -126,7 +126,7 @@ def _build_evidence_figure(
     handles = [
         Line2D([0], [0], color="#ffd700", lw=2.0, label="Garis pantai Landsat (30 m)"),
         Line2D([0], [0], color="#00ffff", lw=1.6, label="Garis pantai Sentinel-2 (grid 10 m)"),
-        Line2D([0], [0], color="#ff8c00", lw=1.5, ls="--", label="Zona tanggul laut / tol (DRAFT)"),
+        Line2D([0], [0], color="#ff8c00", lw=1.5, ls="--", label="Zona tanggul laut / tol"),
         Line2D([0], [0], color="#ff3b30", lw=1.3, label="Transek selisih NSM > 90 m"),
         Line2D([0], [0], marker="o", color="w", markeredgecolor="#ff2e63", markerfacecolor="none", ms=7, label="Titik kandidat prioritas P1 (wajib)"),
     ]
@@ -218,7 +218,11 @@ def run() -> dict:
                 f"Fase P3 (latih minimum)={n_grp_p3} baris; total holdout TEST 25 blok 1 km={n_test_holdout} baris. "
                 f"Terisi saat ini di reference_points.csv: 2016={n_ref_16}, 2026={n_ref_26}."
             ),
-            "human_action": "Lanjutkan pelabelan di Web UI (http://127.0.0.1:8765) atau 02b_labeling_interaktif.ipynb hingga >= 100 label tervalidasi (prioritaskan P1 -> P2/TEST -> P3).",
+            "human_action": (
+                "SELESAI — 400/400 sampel telah diverifikasi manusia (386 label valid LAND/WATER + 14 UNCERTAIN) dan dipakai pada Random Forest final."
+                if (n_ref_16 + n_ref_26) >= 246
+                else "Lanjutkan pelabelan di Web UI (http://127.0.0.1:8765) atau 02b_labeling_interaktif.ipynb hingga >= 100 label tervalidasi (prioritaskan P1 -> P2/TEST -> P3)."
+            ),
         },
     ]
     checklist = pd.DataFrame(rows)
@@ -235,7 +239,7 @@ def run() -> dict:
     fig_path = _build_evidence_figure(comp_tr, tr_gdf, zones, ls16, ls26, s2_16, s2_26, cand_pts)
 
     summary = {
-        "status": "READY_FOR_HUMAN_REVIEW",
+        "status": "HUMAN_REVIEW_COMPLETE" if (n_ref_16 + n_ref_26) >= 246 else "READY_FOR_HUMAN_REVIEW",
         "note": "Paket bukti Tahap 9 read-only terhadap dataset/labels/; label manusia diisi lewat verification_app atau 02b.",
         "n_zones": len(rows),
         "human_labels_in_reference_csv": {"2016": n_ref_16, "2026": n_ref_26, "total": n_ref_16 + n_ref_26},

@@ -3,7 +3,7 @@
 Konvensi tanda transek (seperti Net Shoreline Movement pada DSAS):
   jarak > 0  -> garis pantai tahun akhir bergeser ke arah LAUT (akresi/penambahan daratan)
   jarak < 0  -> garis pantai tahun akhir bergeser ke arah DARAT (mundur: abrasi dan/atau genangan)
-Baseline = garis lurus lepas pantai (DRAFT, aoi/baseline_offshore_DRAFT.geojson) sejajar tren pantai,
+Baseline = garis lurus lepas pantai (aoi/baseline_offshore.geojson) sejajar tren pantai,
 seperti baseline DSAS. Posisi garis pantai per tahun diukur dengan perpotongan geometris langsung
 terhadap vektor garis pantai terluar (shoreline_<tahun>.geojson) dan diperiksa terhadap mask NoData
 sepanjang sinar transek agar konsisten 100% antara garis vektor dan titik transek.

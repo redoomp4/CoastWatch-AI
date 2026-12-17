@@ -1457,11 +1457,12 @@ def run(
     needs_human_urgent = int(df["verification_status"].isin(["NEEDS_REVIEW", "UNCERTAIN", "DATA_UNAVAILABLE"]).sum())
     not_yet_human_verified = int((df["verification_status"] != "HUMAN_VERIFIED").sum())
 
+    all_human_reviewed = int(df["human_status"].isin(["HUMAN_VERIFIED", "UNCERTAIN"]).sum()) == len(df)
     summary = {
         "pipeline_version": PIPELINE_VERSION,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "status": "READY_FOR_HUMAN_VALIDATION",
-        "human_validation_completed": False,
+        "status": "HUMAN_VALIDATION_COMPLETED" if all_human_reviewed else "READY_FOR_HUMAN_VALIDATION",
+        "human_validation_completed": bool(all_human_reviewed),
         "scientific_disclaimer": (
             "Hasil AI-Assisted Verification BUKAN ground truth dan TIDAK menuntaskan Tahap 9. "
             "Label HUMAN_VERIFIED hanya berasal dari keputusan manusia yang sudah ada dan tetap dipertahankan utuh."

@@ -9,6 +9,7 @@ Folder ini merangkum **seluruh hasil final yang bersih dan siap pakai** (dipisah
 - **Pesisir Alami (utara–tengah, 2016 → 2026):** mundur rata-rata **`−315,6 m`** (Landsat) / **`−689,8 m`** (Sentinel-2); kehilangan daratan bersih **`−36,45 ha`** (Landsat) hingga **`−83,87 ha`** (Sentinel-2 valid-bersama).
 - **Zona Tanggul Laut / Tol Semarang–Demak (barat daya):** maju rata-rata **`+1.315,0 m`** (Landsat) / **`+1.134,9 m`** (Sentinel-2); tambah daratan **`+191,07` s/d `+210,51 ha`**.
 - **Konsistensi Lintas Sensor (Landsat vs Sentinel-2):** korelasi Pearson **`r = 0,9638`**, kesesuaian arah **`88,73%`**, median selisih kontur **`~15,0 m`**.
+- **Evaluasi Segmentasi Terhadap Seluruh 386 Titik Referensi Manusia:** tersimpan lengkap di [`01_hasil_pcd/segmentation_evaluation_386_human_points.csv`](01_hasil_pcd/segmentation_evaluation_386_human_points.csv) (Landsat 8 & Sentinel-2, gabungan dan per tahun).
 
 ---
 

@@ -347,6 +347,12 @@ display(transect_summary)
 print("\\n=== ESTIMASI PERUBAHAN LUAS DARATAN & PERAIRAN (HEKTARE, AREA VALID-BERSAMA) ===")
 display(area_df)
 
+seg386_df = pd.read_csv(C.METRICS_DIR / "segmentation_evaluation_386_human_points.csv")
+print("\\n=== EVALUASI SEGMENTASI PCD TERHADAP SELURUH 386 TITIK REFERENSI MANUSIA (GABUNGAN 2016+2026) ===")
+display(seg386_df.loc[seg386_df["scope"] == "Gabungan 2016+2026", ["sensor", "method", "n_valid", "accuracy", "precision_daratan", "recall_daratan", "f1_macro", "iou_macro"]])
+print("\\n=== EVALUASI SEGMENTASI PCD PER TAHUN (2016 & 2026, 386 TITIK MANUSIA) ===")
+display(seg386_df.loc[seg386_df["scope"] != "Gabungan 2016+2026", ["scope", "sensor", "method", "n_valid", "accuracy", "f1_macro", "iou_macro"]])
+
 show_fig("outputs/figures/05_shoreline_2016_2026.png", width=780)
 show_fig("outputs/figures/07_transect_distance_2016_2026.png", width=880)
 show_fig("outputs/figures/stage8/03_landsat_vs_sentinel2_transects.png", width=880)

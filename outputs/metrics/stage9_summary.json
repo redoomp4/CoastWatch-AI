@@ -1,11 +1,11 @@
 {
-  "status": "READY_FOR_HUMAN_REVIEW",
+  "status": "HUMAN_REVIEW_COMPLETE",
   "note": "Paket bukti Tahap 9 read-only terhadap dataset/labels/; label manusia diisi lewat verification_app atau 02b.",
   "n_zones": 5,
   "human_labels_in_reference_csv": {
-    "2016": 2,
-    "2026": 0,
-    "total": 2
+    "2016": 191,
+    "2026": 195,
+    "total": 386
   },
   "priority_counts": {
     "P1": 7,

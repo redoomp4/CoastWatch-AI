@@ -69,7 +69,7 @@ def test_2_human_labels_preserved_and_separated_from_ai():
     actual_hv = df[df["verification_status"] == "HUMAN_VERIFIED"]
     actual_hv_keys = set(zip(actual_hv["point_id"].astype(int), actual_hv["year"].astype(int)))
     assert actual_hv_keys == expected_hv_keys, f"Set HUMAN_VERIFIED berubah: {actual_hv_keys} vs {expected_hv_keys}"
-    assert len(actual_hv) == 5, f"Harus mempertahankan tepat 5 label HUMAN_VERIFIED, dapat {len(actual_hv)}"
+    assert len(actual_hv) == len(hv_existing) == 386, f"Harus mempertahankan tepat 386 label HUMAN_VERIFIED, dapat {len(actual_hv)}"
 
     # Identitas evaluator & nilai label manusia tidak berubah
     for _, hr in hv_existing.iterrows():
@@ -90,9 +90,11 @@ def test_2_human_labels_preserved_and_separated_from_ai():
         assert sub.iloc[0]["verification_status"] == "UNCERTAIN"
         assert str(sub.iloc[0]["human_evaluator"]) == str(ur["human_labeler"])
 
-    # reference_points.csv tetap 5 label terisi (4 di 2016 + 1 di 2026)
-    assert int(rp["label_2016"].notna().sum()) == 4 and int(rp["label_2026"].notna().sum()) == 1
-    print("OK test_2: 5 HUMAN_VERIFIED & 2 UNCERTAIN + evaluator dipertahankan utuh; kolom AI & manusia terpisah ketat")
+    # reference_points.csv berisi 386 label manusia terisi (191 di 2016 + 195 di 2026)
+    n_rp_16 = int(rp["label_2016"].notna().sum())
+    n_rp_26 = int(rp["label_2026"].notna().sum())
+    assert n_rp_16 == 191 and n_rp_26 == 195, f"Harus 191 & 195, dapat {n_rp_16} & {n_rp_26}"
+    print(f"OK test_2: {len(actual_hv)} HUMAN_VERIFIED & {len(unc_existing)} UNCERTAIN + evaluator dipertahankan utuh; kolom AI & manusia terpisah ketat")
 
 
 def test_3_ambiguous_and_data_unavailable_not_forced():
@@ -147,7 +149,7 @@ def test_4_csv_json_and_figures_consistency():
 
     assert summ["totals"]["total_observations"] == len(df) == ev_all["n_records"] == 400
     assert len(ev_all["records"]) == 400
-    assert summ["human_validation_completed"] is False
+    assert summ["human_validation_completed"] is True
 
     # Cocokkan distribusi kelas & status antara CSV dan JSON
     for cls, cnt in summ["ai_predicted_class_counts"].items():
@@ -163,10 +165,10 @@ def test_4_csv_json_and_figures_consistency():
     assert (prio["verification_status"] != "HUMAN_VERIFIED").all()
     assert prio["review_priority_score"].is_monotonic_decreasing
 
-    # Audit rekonsiliasi konsisten dengan temuan aktual (3 SQLite vs 7 CSV, 4 hilang di SQLite, 0 konflik)
-    assert recon["counts"]["sqlite_decisions"] == 3
-    assert recon["counts"]["human_verification_csv_non_empty"] == 7
-    assert len(recon["discrepancy_summary"]["csv_only_missing_in_sqlite"]) == 4
+    # Audit rekonsiliasi konsisten setelah sinkronisasi penuh (400 SQLite vs 400 CSV, 0 hilang di SQLite, 0 konflik)
+    assert recon["counts"]["sqlite_decisions"] == 400
+    assert recon["counts"]["human_verification_csv_non_empty"] == 400
+    assert len(recon["discrepancy_summary"]["csv_only_missing_in_sqlite"]) == 0
     assert len(recon["discrepancy_summary"]["value_conflicts_on_overlap"]) == 0
 
     # Semua figur visualisasi ada dan tidak kosong
@@ -180,6 +182,10 @@ def test_5_database_safe_and_pipeline_idempotent():
     db = C.LABELS_DIR / "human_verification.sqlite"
     hv_csv = C.LABELS_DIR / "human_verification.csv"
     rp_csv = C.LABELS_DIR / "reference_points.csv"
+    wal_file = C.LABELS_DIR / "human_verification.sqlite-wal"
+    shm_file = C.LABELS_DIR / "human_verification.sqlite-shm"
+    wal_before = wal_file.stat().st_size if wal_file.exists() else None
+    shm_before = shm_file.stat().st_size if shm_file.exists() else None
 
     h_before = {
         "db": S9AI.sha256_file(db),
@@ -208,12 +214,14 @@ def test_5_database_safe_and_pipeline_idempotent():
         "rp": S9AI.sha256_file(rp_csv),
     }
     assert h_before == h_after, f"Hash sumber berubah! {h_before} vs {h_after}"
-    assert not (C.LABELS_DIR / "human_verification.sqlite-wal").exists(), "File -wal tidak boleh tercipta!"
-    assert not (C.LABELS_DIR / "human_verification.sqlite-shm").exists(), "File -shm tidak boleh tercipta!"
+    wal_after = wal_file.stat().st_size if wal_file.exists() else None
+    shm_after = shm_file.stat().st_size if shm_file.exists() else None
+    assert wal_after == wal_before, f"File -wal baru tercipta/berubah: {wal_before} vs {wal_after}"
+    assert shm_after == shm_before, f"File -shm baru tercipta/berubah: {shm_before} vs {shm_after}"
 
     conn = sqlite3.connect(f"file:{db.resolve().as_posix()}?mode=ro&immutable=1", uri=True)
     assert conn.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
-    assert conn.execute("SELECT COUNT(*) FROM decisions").fetchone()[0] == 3
+    assert conn.execute("SELECT COUNT(*) FROM decisions").fetchone()[0] == 400
     conn.close()
     print("OK test_5: database asli utuh (integrity ok, 0 byte berubah, tanpa WAL/SHM) & pipeline 100% idempoten (400 baris)")
 

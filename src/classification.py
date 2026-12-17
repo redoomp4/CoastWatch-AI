@@ -549,7 +549,7 @@ def predict_and_compare(rf, out_dir: Path | None = None, tag: str = "", fig_dir:
     fig_dir.mkdir(parents=True, exist_ok=True)
 
     out = []
-    fig, axs = plt.subplots(len(C.YEARS), 4, figsize=(16, 4.3 * len(C.YEARS)))
+    fig, axs = plt.subplots(len(C.YEARS), 4, figsize=(16, 4.85 * len(C.YEARS)))
     if len(C.YEARS) == 1:
         axs = np.atleast_2d(axs)
     cmap_cls = ListedColormap(["#c9a96e", "#2b7bba"])
@@ -602,8 +602,12 @@ def predict_and_compare(rf, out_dir: Path | None = None, tag: str = "", fig_dir:
         for c_i, (arr, cm, vmax, ttl) in enumerate(panels):
             cm_use = cm.copy(); cm_use.set_bad("0.88")
             axs[r_i, c_i].imshow(arr, cmap=cm_use, vmin=0, vmax=vmax, extent=ext, interpolation="nearest")
-            axs[r_i, c_i].set_title(ttl, fontsize=9)
-            axs[r_i, c_i].set_xlabel("Easting (m)", fontsize=7); axs[r_i, c_i].set_ylabel("Northing (m)", fontsize=7)
+            axs[r_i, c_i].set_title(ttl, fontsize=9.5, fontweight="bold", pad=7)
+            axs[r_i, c_i].set_xlabel("Easting (m)", fontsize=7.5)
+            if c_i == 0:
+                axs[r_i, c_i].set_ylabel("Northing (m)", fontsize=7.5)
+            else:
+                axs[r_i, c_i].set_ylabel("")
             axs[r_i, c_i].ticklabel_format(style="plain"); axs[r_i, c_i].tick_params(labelsize=6.5)
 
     pd.DataFrame(out).to_csv(out_dir / f"rf_raster_comparison{tag}.csv", index=False)
@@ -614,10 +618,10 @@ def predict_and_compare(rf, out_dir: Path | None = None, tag: str = "", fig_dir:
         Patch(color="#22c55e", label="RF Darat / MNDWI Air"),
         Patch(color="0.88", label="NoData (255)"),
     ]
-    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.045), ncol=5, fontsize=8, frameon=True)
-    fig.suptitle(f"Perbandingan Peta Klasifikasi Random Forest vs MNDWI > 0 & MNDWI Otsu{tag}", fontsize=11, fontweight="bold", y=0.98)
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.038), ncol=5, fontsize=8.5, frameon=True)
+    fig.suptitle(f"Perbandingan Peta Klasifikasi Random Forest vs MNDWI > 0 & MNDWI Otsu{tag}", fontsize=11.5, fontweight="bold", y=0.97)
     fig.text(0.01, 0.008, f"Sumber: Landsat 8 OLI C2 L2 (USGS). {C.ATTRIBUTION}. CRS {C.TARGET_CRS}, piksel 30 m.", fontsize=7, color="0.35")
-    fig.tight_layout(rect=(0, 0.09, 1, 0.94))
+    fig.subplots_adjust(left=0.055, right=0.985, top=0.90, bottom=0.115, hspace=0.36, wspace=0.22)
     fig.savefig(fig_dir / f"10_rf_prediction_comparison{tag}.png", dpi=150, bbox_inches="tight")
     plt.close(fig)
     return out

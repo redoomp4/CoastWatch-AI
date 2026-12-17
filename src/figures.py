@@ -122,8 +122,8 @@ def fig_shorelines(years=C.YEARS, transects=True):
         for yy, col in [(y0, "yellow"), (y1, "red")]:
             d = ok[f"dist_baseline_{yy}_m"]
             ax.scatter(ok.base_x + ok.lx * d, ok.base_y + ok.ly * d, s=6, color=col, edgecolor="k", lw=0.2, zorder=5)
-        gpd.read_file(C.BASELINE_PATH).plot(ax=ax, color="cyan", lw=1.5, label="Baseline lepas pantai (DRAFT)")
-        gpd.read_file(C.ZONES_PATH).boundary.plot(ax=ax, color="orange", lw=1, ls="--", label="Zona tanggul/tol (DRAFT)")
+        gpd.read_file(C.BASELINE_PATH).plot(ax=ax, color="cyan", lw=1.5, label="Baseline lepas pantai")
+        gpd.read_file(C.ZONES_PATH).boundary.plot(ax=ax, color="orange", lw=1, ls="--", label="Zona tanggul laut / tol")
     ax.set_xlim(_extent(prof)[:2]); ax.set_ylim(_extent(prof)[2:])
     ax.legend(loc="lower left", fontsize=8); _km_axes(ax)
     ax.set_title(f"Garis pantai {y0} (kuning) vs {y1} (merah) di atas RGB {y1}\n"
@@ -242,7 +242,7 @@ def fig_change_summary_chart(years=C.YEARS):
     # Panel tengah: perbandingan perubahan daratan vs perairan Global vs Per Zona
     if "water_pesisir_alami" in area_df.index and "water_tanggul_laut_tol" in area_df.index:
         grp_keys = ["water", "water_pesisir_alami", "water_tanggul_laut_tol"]
-        grp_labels = ["Global\n(seluruh AOI)", "Pesisir alami\n(luar zona tol)", "Zona tanggul\nlaut / tol (DRAFT)"]
+        grp_labels = ["Global\n(seluruh AOI)", "Pesisir alami\n(luar zona tol)", "Zona tanggul\nlaut / tol"]
         l2w = [area_df.loc[k, "land_to_water_ha"] for k in grp_keys]
         w2l = [area_df.loc[k, "water_to_land_ha"] for k in grp_keys]
         x_pos = np.arange(len(grp_keys))
@@ -280,8 +280,8 @@ def fig_change_summary_chart(years=C.YEARS):
 
 
 def fig_zone_baseline_validation(years=C.YEARS):
-    """Peta validasi geospasial: baseline, seluruh 103 transek berlabel ID & zona, zona DRAFT,
-    serta konteks pulau lepas pantai 2016 untuk tinjauan persetujuan manusia."""
+    """Peta validasi geospasial: baseline, seluruh 103 transek berlabel ID & zona, batas zona tol,
+    serta konteks pulau lepas pantai 2016."""
     from shapely.geometry import Polygon
     y0, y1 = years[0], years[-1]
     img, prof = rgb(y1)
@@ -303,10 +303,10 @@ def fig_zone_baseline_validation(years=C.YEARS):
 
     tr[tr.zone == "tanggul_laut_tol"].plot(ax=ax, color="#ff9900", lw=0.65, alpha=0.65, label="Transek zona tanggul/tol")
     tr[tr.zone == "pesisir_alami"].plot(ax=ax, color="#66d9ff", lw=0.55, alpha=0.45, label="Transek pesisir alami")
-    base.plot(ax=ax, color="cyan", lw=2.0, label="Baseline lepas pantai (DRAFT)")
-    zones.boundary.plot(ax=ax, color="orange", lw=1.6, ls="--", label="Batas zona tanggul/tol (DRAFT saat ini)")
+    base.plot(ax=ax, color="cyan", lw=2.0, label="Baseline lepas pantai")
+    zones.boundary.plot(ax=ax, color="orange", lw=1.6, ls="--", label="Batas zona tanggul laut / tol")
     gpd.GeoSeries([rec_poly], crs=prof["crs"]).boundary.plot(
-        ax=ax, color="lime", lw=1.8, ls="-.", label="Rekomendasi revisi batas koridor tol (untuk persetujuan)")
+        ax=ax, color="lime", lw=1.8, ls="-.", label="Koridor detail konstruksi tol (referensi visual)")
 
     # Tandai titik hit 2016 yang terpisah perairan >= 1 km & label ID transek tanpa tumpang tindih
     key_ids = set(range(0, len(tr), 10)) | {29, 38, 44, 48, 55, 92, 102}
@@ -324,7 +324,7 @@ def fig_zone_baseline_validation(years=C.YEARS):
     ax.scatter([], [], s=24, color="magenta", edgecolor="k", label="Hit 2016 terpisah perairan >= 1 km (pulau/tambak)")
     ax.set_xlim(_extent(prof)[:2]); ax.set_ylim(_extent(prof)[2:])
     ax.legend(loc="lower left", fontsize=7.5, framealpha=0.88); _km_axes(ax)
-    ax.set_title("Validasi Geospasial: Baseline, 103 Transek, Zona DRAFT vs Rekomendasi Koridor Tol", fontsize=10.5)
+    ax.set_title("Validasi Geospasial: Baseline Lepas Pantai, 103 Transek, & Batas Zona Tanggul/Tol", fontsize=10.5)
     return _finish(fig, "09_zone_baseline_validation.png")
 
 

@@ -35,7 +35,7 @@ Pipeline menulis seluruh artefak hanya ke folder baru `outputs/stage9_ai_verific
 |---|---|
 | `outputs/stage9_ai_verification/ai_verification_results.csv` | Tabel lengkap 400 baris `(point_id, year)` dengan kolom AI & kolom manusia terpisah, bukti spektral/indeks Landsat + Sentinel-2, perbandingan metode ekstraksi, flag kualitas, dan alasan tekstual. |
 | `outputs/stage9_ai_verification/ai_verification_summary.json` | Ringkasan kuantitatif konsisten 100% dengan CSV, audit rekonsiliasi SQLite vs CSV, dan verifikasi SHA-256 file sumber. |
-| `outputs/stage9_ai_verification/priority_review_queue.csv` | Antrean prioritas 395 observasi yang belum `HUMAN_VERIFIED`, diurutkan dari skor prioritas tertinggi (`100 → 0`). |
+| `outputs/stage9_ai_verification/priority_review_queue.csv` | Antrean observasi non-`HUMAN_VERIFIED` diurutkan dari prioritas tertinggi (setelah 400/400 titik diperiksa manusia, menyisakan 14 titik `UNCERTAIN` untuk dokumentasi batas meragukan). |
 | `outputs/stage9_ai_verification/point_evidence_details.json` | Paket bukti JSON per titik (400 entri) berisi rincian band, indeks, tetangga 3×3/5×5, QA/SCL, skor tiap indikator, dan catatan manusia. |
 | `outputs/stage9_ai_verification/reconciliation_audit.json` | Laporan audit read-only atas ketidaksinkronan `human_verification.sqlite` vs `human_verification.csv`/`reference_points.csv`. |
 | `outputs/stage9_ai_verification/figures/01_class_and_status_distribution.png` | Grafik 4-panel distribusi kelas AI, pemisahan 5 status, sebaran MNDWI Landsat vs Sentinel-2, dan frekuensi flag kualitas. |

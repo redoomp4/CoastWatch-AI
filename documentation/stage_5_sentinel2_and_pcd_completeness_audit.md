@@ -1,5 +1,12 @@
 # Tahap 5 — Audit Kebutuhan Sentinel-2 dan Kelengkapan Fitur PCD — CoastWatch AI
 
+> [!IMPORTANT]
+> **STATUS TERKINI — SUDAH SELESAI 100% DI BRANCH `main`:**  
+> Dokumen di bawah ini adalah **arsip audit historis tanggal 2026-12-04** (dibuat *sebelum* Tahap 6–11 dikerjakan). Seluruh item yang pada tanggal tersebut tertulis *"Belum dikerjakan"* **SUDAH SELESAI 100% dan SUDAH TER-MERGE ke `origin/main`**:
+> 1. **Tahap 5–6 (Dataset & Pengolahan Sentinel-2 2016 & 2026):** **SELESAI** — 83 file output di `outputs/sentinel2/` (termasuk 7 gambar `s2_01..s2_07`), metadata di [`documentation/sentinel2_metadata.csv`](sentinel2_metadata.csv), dan laporan di [`documentation/stage_6_sentinel2_dataset_validation_report.md`](stage_6_sentinel2_dataset_validation_report.md).
+> 2. **Tahap 7 (Deteksi Tepi Sobel/Canny/Morfologi, Kontur, Freeman Chain Code, & Fourier Descriptor):** **SELESAI** — 7 gambar di `outputs/figures/stage7/`, 6 CSV metrik (`edge_detection_evaluation.csv`, `chain_code_summary.csv`, `fourier_descriptors_summary.csv`, dll.), dan laporan di [`documentation/stage_7_edge_contour_chain_fourier_report.md`](stage_7_edge_contour_chain_fourier_report.md).
+> 3. **Tahap 8–11 (Pengukuran 103 Transek, Validasi Manusia 400/400, & Random Forest Final):** **SELESAI** — dirangkum satu pintu di [`outputs/FINAL_SUMMARY/README.md`](../outputs/FINAL_SUMMARY/README.md) dan notebook Colab [`notebooks/CoastWatch_AI_Pipeline_Lengkap_Colab.ipynb`](../notebooks/CoastWatch_AI_Pipeline_Lengkap_Colab.ipynb).
+
 > **Tanggal audit:** 2026-12-04  
 > **Lingkup:** Audit **READ-ONLY** terhadap seluruh repository `CoastWatch-AI` (`main` @ `6b21d09` + perubahan kerja lokal tahap sebelumnya), pemeriksaan metadata katalog daring Sentinel-2 tanpa mengunduh aset, dan evaluasi kelengkapan 8 ketentuan materi Pengolahan Citra Digital (PCD) untuk penelitian perubahan garis pantai Desa Timbulsloko, Sayung, Demak (2016–2026).  
 > **Aturan kepatuhan:** Tidak ada kode, raster, AOI, baseline, zona, label, atau hasil Landsat yang diubah, dihapus, atau ditimpa; tidak ada unduhan dataset; tidak ada proses berat atau commit/push.

@@ -67,8 +67,8 @@ MIN_OBJECT_PIXELS = 10    # objek < 10 piksel (0.9 ha) dibuang
 # Transek.
 TRANSECT_SPACING_M = 100
 TRANSECT_LENGTH_M = 7000   # panjang transek dari baseline ke arah darat
-BASELINE_PATH = ROOT / "aoi" / "baseline_offshore_DRAFT.geojson"
-ZONES_PATH = ROOT / "aoi" / "zona_tanggul_tol_DRAFT.geojson"
+BASELINE_PATH = ROOT / "aoi" / "baseline_offshore.geojson"
+ZONES_PATH = ROOT / "aoi" / "zona_tanggul_tol.geojson"
 
 # Random Forest (teregularisasi untuk mencegah overfitting & mengaktifkan validasi OOB).
 RANDOM_STATE = 42

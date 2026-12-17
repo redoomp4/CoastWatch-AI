@@ -19,6 +19,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sklearn.metrics import accuracy_score, f1_score, jaccard_score, precision_score, recall_score
 
 ROOT = Path(__file__).resolve().parents[1]
 FINAL_DIR = ROOT / "outputs" / "FINAL_SUMMARY"
@@ -142,7 +143,56 @@ def build_rf_dashboard() -> Path:
     return out_rf
 
 
-def copy_curated_files() -> None:
+def build_pcd_386_eval() -> pd.DataFrame:
+    """Evaluasi metode segmentasi PCD (Landsat 8 & Sentinel-2) terhadap 386 titik referensi manusia."""
+    src_csv = ROOT / "outputs" / "stage9_ai_verification" / "ai_verification_results.csv"
+    df = pd.read_csv(src_csv)
+    hv = df[df["human_status"] == "HUMAN_VERIFIED"].copy()
+
+    methods = [
+        ("Landsat 8 (30 m)", "MNDWI > 0 (Utama)", "ext_ls_mndwi_zero_water"),
+        ("Landsat 8 (30 m)", "MNDWI Otsu", "ext_ls_mndwi_otsu_water"),
+        ("Landsat 8 (30 m)", "NDWI > 0", "ext_ls_ndwi_zero_water"),
+        ("Sentinel-2 (10/20 m)", "MNDWI > 0 (Utama)", "ext_s2_mndwi_zero_clean"),
+        ("Sentinel-2 (10/20 m)", "MNDWI Otsu", "ext_s2_mndwi_otsu_clean"),
+        ("Sentinel-2 (10/20 m)", "NDWI > 0", "ext_s2_ndwi_zero_clean"),
+    ]
+    scopes = [
+        ("Gabungan 2016+2026", hv),
+        ("2016", hv[hv["year"] == 2016]),
+        ("2026", hv[hv["year"] == 2026]),
+    ]
+    rows = []
+    for scope_name, sub_df in scopes:
+        for sensor, method_label, col in methods:
+            valid = sub_df[sub_df[col].isin([0, 1, 0.0, 1.0]) & sub_df["human_label_code"].isin([0, 1, 0.0, 1.0])]
+            y_true = valid["human_label_code"].astype(int).to_numpy()
+            y_pred = valid[col].astype(int).to_numpy()
+            rows.append({
+                "scope": scope_name,
+                "sensor": sensor,
+                "method": method_label,
+                "n_valid": int(len(valid)),
+                "n_daratan_ref": int((y_true == 0).sum()),
+                "n_perairan_ref": int((y_true == 1).sum()),
+                "accuracy": round(float(accuracy_score(y_true, y_pred)), 4),
+                "precision_daratan": round(float(precision_score(y_true, y_pred, pos_label=0, zero_division=0)), 4),
+                "recall_daratan": round(float(recall_score(y_true, y_pred, pos_label=0, zero_division=0)), 4),
+                "f1_daratan": round(float(f1_score(y_true, y_pred, pos_label=0, zero_division=0)), 4),
+                "f1_perairan": round(float(f1_score(y_true, y_pred, pos_label=1, zero_division=0)), 4),
+                "f1_macro": round(float(f1_score(y_true, y_pred, average="macro", zero_division=0)), 4),
+                "iou_daratan": round(float(jaccard_score(y_true, y_pred, pos_label=0, zero_division=0)), 4),
+                "iou_perairan": round(float(jaccard_score(y_true, y_pred, pos_label=1, zero_division=0)), 4),
+                "iou_macro": round(float(jaccard_score(y_true, y_pred, average="macro", zero_division=0)), 4),
+            })
+
+    eval_df = pd.DataFrame(rows)
+    out_csv = ROOT / "outputs" / "metrics" / "segmentation_evaluation_386_human_points.csv"
+    eval_df.to_csv(out_csv, index=False)
+    return eval_df
+
+
+def copy_curated_files(seg_eval_df: pd.DataFrame | None = None) -> None:
     PCD_DIR.mkdir(parents=True, exist_ok=True)
     RF_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -157,6 +207,7 @@ def copy_curated_files() -> None:
         ROOT / "outputs" / "figures" / "stage8" / "04_landsat_vs_sentinel2_area_change.png",
         ROOT / "outputs" / "metrics" / "area_change_2016_2026.csv",
         ROOT / "outputs" / "metrics" / "transect_distances_2016_2026.csv",
+        ROOT / "outputs" / "metrics" / "segmentation_evaluation_386_human_points.csv",
     ]
     for src in pcd_files:
         if src.exists():
@@ -185,6 +236,7 @@ Folder ini merangkum **seluruh hasil final yang bersih dan siap pakai** (dipisah
 - **Pesisir Alami (utara–tengah, 2016 → 2026):** mundur rata-rata **`−315,6 m`** (Landsat) / **`−689,8 m`** (Sentinel-2); kehilangan daratan bersih **`−36,45 ha`** (Landsat) hingga **`−83,87 ha`** (Sentinel-2 valid-bersama).
 - **Zona Tanggul Laut / Tol Semarang–Demak (barat daya):** maju rata-rata **`+1.315,0 m`** (Landsat) / **`+1.134,9 m`** (Sentinel-2); tambah daratan **`+191,07` s/d `+210,51 ha`**.
 - **Konsistensi Lintas Sensor (Landsat vs Sentinel-2):** korelasi Pearson **`r = 0,9638`**, kesesuaian arah **`88,73%`**, median selisih kontur **`~15,0 m`**.
+- **Evaluasi Segmentasi Terhadap Seluruh 386 Titik Referensi Manusia:** tersimpan lengkap di [`01_hasil_pcd/segmentation_evaluation_386_human_points.csv`](01_hasil_pcd/segmentation_evaluation_386_human_points.csv) (Landsat 8 & Sentinel-2, gabungan dan per tahun).
 
 ---
 
@@ -213,5 +265,6 @@ Folder ini merangkum **seluruh hasil final yang bersih dan siap pakai** (dipisah
 
 if __name__ == "__main__":
     p = build_rf_dashboard()
-    copy_curated_files()
-    print(f"FINAL_SUMMARY_READY: {FINAL_DIR} | dashboard={p}")
+    seg_eval = build_pcd_386_eval()
+    copy_curated_files(seg_eval)
+    print(f"FINAL_SUMMARY_READY: {FINAL_DIR} | dashboard={p} | pcd_386_rows={len(seg_eval)}")

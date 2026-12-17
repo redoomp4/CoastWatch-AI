@@ -14,7 +14,7 @@
   },
   "split": "Holdout rencana: 287 TRAIN / 99 TEST (60 vs 25 blok 1000 m, tanpa tumpang tindih)",
   "split_seed": null,
-  "holdout_plan": "dataset\\labels\\verification_plan.csv",
+  "holdout_plan": "D:\\Kuliah ITK\\Semester 5\\PCD\\CoastWatch AI\\dataset\\labels\\verification_plan.csv",
   "holdout_info": {
     "n_labeled_used": 386,
     "n_labeled_outside_plan": 0,

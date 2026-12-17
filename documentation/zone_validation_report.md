@@ -1,5 +1,9 @@
 # Laporan Validasi Zona Pesisir, Baseline, dan Transek — CoastWatch AI
 
+> [!IMPORTANT]
+> **STATUS TERKINI — SUDAH FINAL DI BRANCH `main`:**  
+> Dokumen di bawah ini adalah arsip catatan validasi zona tanggal **2026-12-03**. Baseline lepas pantai dan batas zona tanggul laut/tol telah disetujui tim Kelompok 4 PCD B dan difinalisasi ke [`aoi/baseline_offshore.geojson`](../aoi/baseline_offshore.geojson) serta [`aoi/zona_tanggul_tol.geojson`](../aoi/zona_tanggul_tol.geojson).
+
 **Tanggal:** 2026-12-03  
 **Acuan:** Keputusan Pemilik Proyek (§A.2, §A.3) dan Tahap 3 (§D)  
 **Visualisasi Pendukung:** [05_shoreline_2016_2026.png](file:///D:/Kuliah/SEMESTER%205/PCD/PROJECT/CoastWatch-AI/outputs/figures/05_shoreline_2016_2026.png), [07_transect_distance_2016_2026.png](file:///D:/Kuliah/SEMESTER%205/PCD/PROJECT/CoastWatch-AI/outputs/figures/07_transect_distance_2016_2026.png), [09_zone_baseline_validation.png](file:///D:/Kuliah/SEMESTER%205/PCD/PROJECT/CoastWatch-AI/outputs/figures/09_zone_baseline_validation.png)

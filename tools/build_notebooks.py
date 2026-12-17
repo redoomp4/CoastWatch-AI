@@ -63,7 +63,7 @@ nb1 = nb([
            "Sumber data: Landsat 8 C2 L2 via Planetary Computer STAC (`src/stac_acquisition.py`, opsi GEE di `src/gee_acquisition.py`) "
            "dan Sentinel-2 L2A via Planetary Computer STAC (`src/sentinel2_acquisition.py`)."),
     ("code", SETUP),
-    ("md", "## 1. AOI (DRAFT)\nKotak ~10 × 10 km (< batas brief 20 × 20 km), proyeksi meter `EPSG:32649`."),
+    ("md", "## 1. Area Kajian (AOI Timbulsloko)\nKotak ~10 × 10 km (< batas brief 20 × 20 km), proyeksi meter `EPSG:32649`."),
     ("code", "import geopandas as gpd\n"
              "aoi = gpd.read_file(C.AOI_PATH)\n"
              "print('Status AOI:', aoi.iloc[0]['status'])\n"
@@ -272,10 +272,12 @@ nb3 = nb([
     ("md", "## Bagian 4 — Evaluasi Confusion Matrix, Feature Importance & Perbandingan dengan MNDWI serta Otsu\n"
            "Jika training final berstatus `DONE`, tampilkan seluruh metrik, peta prediksi, dan tabel perbandingan metode."),
     ("code", "if res['status'] == 'DONE':\n"
+             "    display(Image(str(C.FIGURES_DIR / '11_rf_dashboard_ringkasan.png')))\n"
              "    display(Image(str(C.METRICS_DIR / 'rf_confusion_matrix.png')))\n"
              "    display(Image(str(C.METRICS_DIR / 'rf_feature_importance.png')))\n"
              "    display(Image(str(C.FIGURES_DIR / '10_rf_prediction_comparison.png')))\n"
              "    display(pd.read_csv(C.METRICS_DIR / 'rf_method_comparison.csv'))\n"
+             "    display(pd.read_csv(C.METRICS_DIR / 'rf_per_year_test_comparison.csv'))\n"
              "    display(pd.read_csv(C.METRICS_DIR / 'rf_raster_comparison.csv'))\n"
              "    if IN_COLAB and USE_GOOGLE_DRIVE:\n"
              "        from src import colab_setup\n"
@@ -363,6 +365,10 @@ nb4 = nb([
              "    print('RF Final DONE! Metrik Uji:', json.dumps(ev.get('metrics_rf_test', {}), indent=2))\n"
              "    if (C.METRICS_DIR / 'rf_method_comparison.csv').exists():\n"
              "        display(pd.read_csv(C.METRICS_DIR / 'rf_method_comparison.csv'))\n"
+             "    if (C.FIGURES_DIR / '11_rf_dashboard_ringkasan.png').exists():\n"
+             "        display(Image(str(C.FIGURES_DIR / '11_rf_dashboard_ringkasan.png')))\n"
+             "    if (C.FIGURES_DIR / '10_rf_prediction_comparison.png').exists():\n"
+             "        display(Image(str(C.FIGURES_DIR / '10_rf_prediction_comparison.png')))\n"
              "else:\n"
              "    print('RF Final masih BLOCKED — lengkapi label di 02b_labeling_interaktif.ipynb lalu jalankan 03_random_forest_training.ipynb.')\n"
              "    print('Kekurangan label saat ini:', rf_val['blocking_problems'])\n\n"

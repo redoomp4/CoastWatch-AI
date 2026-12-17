@@ -5,7 +5,7 @@
     2026
   ],
   "baseline_length_m": 10282.5,
-  "baseline": "aoi/baseline_offshore_DRAFT.geojson",
+  "baseline": "aoi/baseline_offshore.geojson",
   "transects": {
     "semua": {
       "n_transects": 103,

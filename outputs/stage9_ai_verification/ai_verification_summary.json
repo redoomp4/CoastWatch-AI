@@ -1,8 +1,8 @@
 {
   "pipeline_version": "stage9-ai-verification-v1.0-multisensor",
-  "generated_utc": "2026-12-09T17:26:00.500855+00:00",
-  "status": "READY_FOR_HUMAN_VALIDATION",
-  "human_validation_completed": false,
+  "generated_utc": "2026-12-17T20:14:40.496616+00:00",
+  "status": "HUMAN_VALIDATION_COMPLETED",
+  "human_validation_completed": true,
   "scientific_disclaimer": "Hasil AI-Assisted Verification BUKAN ground truth dan TIDAK menuntaskan Tahap 9. Label HUMAN_VERIFIED hanya berasal dari keputusan manusia yang sudah ada dan tetap dipertahankan utuh.",
   "totals": {
     "unique_points": 200,
@@ -30,23 +30,21 @@
     "UNCERTAIN": 10
   },
   "verification_status_counts": {
-    "AI_PREDICTED": 273,
+    "AI_PREDICTED": 0,
     "DATA_UNAVAILABLE": 0,
-    "HUMAN_VERIFIED": 5,
-    "NEEDS_REVIEW": 114,
-    "UNCERTAIN": 8
+    "HUMAN_VERIFIED": 386,
+    "NEEDS_REVIEW": 0,
+    "UNCERTAIN": 14
   },
   "review_workload": {
-    "human_verified_preserved": 5,
-    "urgent_human_review_needed_NEEDS_REVIEW_plus_UNCERTAIN_plus_UNAVAIL": 122,
-    "ai_predicted_high_confidence_still_awaiting_human_approval": 273,
-    "total_remaining_unverified_by_human": 395,
+    "human_verified_preserved": 386,
+    "urgent_human_review_needed_NEEDS_REVIEW_plus_UNCERTAIN_plus_UNAVAIL": 14,
+    "ai_predicted_high_confidence_still_awaiting_human_approval": 0,
+    "total_remaining_unverified_by_human": 14,
     "priority_tiers": {
-      "PRIORITAS_4_RENDAH": 265,
-      "PRIORITAS_2_TINGGI": 82,
-      "PRIORITAS_3_SEDANG": 31,
-      "PRIORITAS_1_KRITIS": 17,
-      "SELESAI_MANUSIA": 5
+      "SELESAI_MANUSIA": 386,
+      "PRIORITAS_1_KRITIS": 9,
+      "PRIORITAS_2_TINGGI": 5
     }
   },
   "quality_flag_counts": {
@@ -60,8 +58,8 @@
   "method_comparison": {
     "ai_vs_landsat_mndwi_zero_agreement": 0.9769,
     "ai_vs_sentinel2_mndwi_zero_agreement": 0.9946,
-    "ai_vs_existing_human_verified_agreement": 0.5,
-    "n_existing_human_verified_compared": 2
+    "ai_vs_existing_human_verified_agreement": 0.881,
+    "n_existing_human_verified_compared": 378
   },
   "by_year": {
     "2016": {
@@ -73,11 +71,11 @@
         "DATA_UNAVAILABLE": 0
       },
       "verification_status": {
-        "AI_PREDICTED": 136,
+        "AI_PREDICTED": 0,
         "DATA_UNAVAILABLE": 0,
-        "HUMAN_VERIFIED": 4,
-        "NEEDS_REVIEW": 56,
-        "UNCERTAIN": 4
+        "HUMAN_VERIFIED": 191,
+        "NEEDS_REVIEW": 0,
+        "UNCERTAIN": 9
       },
       "landsat_valid": 200,
       "sentinel2_valid": 181,
@@ -92,11 +90,11 @@
         "DATA_UNAVAILABLE": 0
       },
       "verification_status": {
-        "AI_PREDICTED": 137,
+        "AI_PREDICTED": 0,
         "DATA_UNAVAILABLE": 0,
-        "HUMAN_VERIFIED": 1,
-        "NEEDS_REVIEW": 58,
-        "UNCERTAIN": 4
+        "HUMAN_VERIFIED": 195,
+        "NEEDS_REVIEW": 0,
+        "UNCERTAIN": 5
       },
       "landsat_valid": 200,
       "sentinel2_valid": 198,
@@ -115,24 +113,24 @@
     "TRANSISI_PERAIRAN_KE_AMBIGU": 1
   },
   "reconciliation_audit": {
-    "sqlite_decisions": 3,
-    "human_verification_csv_non_empty": 7,
-    "reference_points_filled": 5,
-    "csv_only_missing_in_sqlite_count": 4,
+    "sqlite_decisions": 400,
+    "human_verification_csv_non_empty": 400,
+    "reference_points_filled": 386,
+    "csv_only_missing_in_sqlite_count": 0,
     "value_conflicts_on_overlap": 0,
-    "warning": "Ditemukan 4 keputusan manusia pada human_verification.csv/reference_points.csv yang belum tersimpan di human_verification.sqlite (0 konflik pada baris beririsan). JANGAN mengekspor ulang dari verification_app sebelum rekonsiliasi SQLite dilakukan."
+    "warning": "SQLite dan CSV sinkron."
   },
   "data_protection_verified": {
     "source_files_unchanged": true,
     "sha256_before": {
-      "human_verification.sqlite": "ddb2c8c7c9cfda1c2443634d608da075acb3b7c0cde42b9a12c7dcff80582665",
-      "reference_points.csv": "96fd0a5ed821241a753f2daaa038c96285d1ba9b69f29c1c80626cb203b4de86",
-      "human_verification.csv": "3d19027565638338257fb4cbbfa611b7fa0e907844829e7ff0b5f6cea207d317"
+      "human_verification.sqlite": "eb5531a2d4b3de03a10443f1be89cbe197df18b8a2d3c04df6361fa7c569fbff",
+      "reference_points.csv": "ff0601d9f65a1ab74c9401522714012b2aff05084e35e28ab6a7f7068682daec",
+      "human_verification.csv": "6a3630df3c475ab0f588e91ee5b624e6ae26144b7146a4ed1d478198c4138f4d"
     },
     "sha256_after": {
-      "human_verification.sqlite": "ddb2c8c7c9cfda1c2443634d608da075acb3b7c0cde42b9a12c7dcff80582665",
-      "reference_points.csv": "96fd0a5ed821241a753f2daaa038c96285d1ba9b69f29c1c80626cb203b4de86",
-      "human_verification.csv": "3d19027565638338257fb4cbbfa611b7fa0e907844829e7ff0b5f6cea207d317"
+      "human_verification.sqlite": "eb5531a2d4b3de03a10443f1be89cbe197df18b8a2d3c04df6361fa7c569fbff",
+      "reference_points.csv": "ff0601d9f65a1ab74c9401522714012b2aff05084e35e28ab6a7f7068682daec",
+      "human_verification.csv": "6a3630df3c475ab0f588e91ee5b624e6ae26144b7146a4ed1d478198c4138f4d"
     }
   },
   "outputs": {
