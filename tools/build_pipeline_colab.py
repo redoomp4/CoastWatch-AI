@@ -60,6 +60,15 @@ def build_notebook() -> Path:
 
 ---
 
+### Ringkasan Eksekutif (Baca Cepat — Anti-Ambigu)
+
+| Komponen Sistem | Apa yang Dikerjakan? | Hasil Utama Final (2016 vs 2026) |
+| :--- | :--- | :--- |
+| **1. Pipeline PCD (Tahap 1–7)** | **Mengukur perubahan garis pantai & luas daratan** (`MNDWI > 0` + morfologi `3×3` + kontur + `103` transek NSM) | Pesisir alami mundur **`−315,6 m`** (Landsat 30 m) / **`−689,8 m`** (Sentinel-2 10 m); rugi daratan **`−36,45` s/d `−83,87 ha`**. Zona tanggul tol maju **`+1.315 m`** (LS) / **`+1.135 m`** (S2). Korelasi lintas sensor **`r = 0,9638`**. |
+| **2. Machine Learning — Random Forest (Tahap 8)** | **Klasifikasi biner piksel Daratan vs Perairan** (8 fitur spektral) sebagai **pembanding metode segmentasi** (*bukan* untuk menghitung meter abrasi) | Uji blok spasial independen (`n = 99`, 25 blok 1 km): **Accuracy `91,92%`**, **`F1-macro = 0,8747`**, **`IoU-macro = 0,7851`**, **`Recall Daratan = 84,21%`** (naik dari `57,89%` pada `MNDWI > 0`). Status **`SEHAT`** (tidak overfitting/underfitting). |
+
+---
+
 ### Daftar Isi Pipeline (Sesuai Urutan Proposal & Rubrik PCD)
 0. **Setup Environment 1-Klik (Google Colab / Lokal)**
 1. **Tahap 1 — Akuisisi Data** (AOI `98,93 km²`, 4 Scene Landsat 8 & Sentinel-2, Pasang Surut IOC/BIG)
@@ -305,6 +314,11 @@ show_fig("outputs/figures/stage7/07_fourier_spectra_and_rmse.png", width=860)
   - **Pesisir Alami:** mundur rata-rata **`−315,6 m`** (Landsat) / **`−689,8 m`** (Sentinel-2); rugi daratan bersih **`−36,45 ha`** (Landsat) hingga **`−83,87 ha`** (Sentinel-2 valid-bersama).
   - **Zona Tanggul / Tol:** maju rata-rata **`+1.315,0 m`** (Landsat) / **`+1.134,9 m`** (Sentinel-2); tambah daratan **`+191,07` s/d `+210,51 ha`**.
 - **Konsistensi Lintas Sensor (`71` transek berpasangan, grid seragam `10 m`):** Korelasi Pearson **`r = 0,9638`**, kesesuaian arah maju/mundur **`88,73%`**, median selisih `ΔNSM (S2−LS)` hanya **`+0,5 m`**.
+
+> **Cara Membaca Hasil Analisis (Anti-Ambigu):**
+> 1. **Kenapa Pesisir Alami dipisah dari Zona Tanggul/Tol?** Jika digabung, majunya daratan buatan di tol (`+1.315 m`) menutupi mundurnya pesisir alami Timbulsloko (`−315,6 m`).
+> 2. **Kenapa besar meter Landsat (`−315,6 m`) dan Sentinel-2 (`−689,8 m`) berbeda walau korelasi `r = 0,9638`?** Keduanya sepakat **arah perubahannya** (`88,73%` searah); perbedaan besar terjadi karena resolusi piksel `10 m` Sentinel-2 lebih tajam menangkap pematang tambak dan daratan sempit dibanding piksel `30 m` Landsat.
+> 3. **Kenapa disebut perubahan bersih kumulatif (bukan laju per tahun)?** Karena penelitian memakai 2 titik waktu (`2016` dan `2026`), sehingga tidak mengklaim laju abrasi tahunan maupun penyebab tunggal abrasi.
 """))
 
     cells.append(code_cell("""
@@ -350,6 +364,10 @@ show_fig("outputs/figures/stage8/04_landsat_vs_sentinel2_area_change.png", width
   2. **Latih Gabungan 2016+2026 → Uji Per Tahun (`2016` & `2026`):** Satu model belajar variasi lintas tahun lalu diuji konsistensinya pada masing-masing tahun.
   3. **Anti-Class Imbalance (~80% Perairan):** `class_weight="balanced"` + evaluasi menggunakan **`IoU`, `F1-Daratan`, `F1-Perairan`, `F1-macro`, Precision, Recall, & Accuracy**.
   4. **Anti-Overfitting & Underfitting:** Regularisasi `max_depth=12, min_samples_leaf=2, max_features="sqrt", oob_score=True`, 3-Fold Spatial CV, dan deteksi otomatis *train–test F1 gap*.
+
+> **Catatan Anti-Ambigu Membaca Hasil Random Forest:**
+> - **Peran Random Forest:** Mengklasifikasikan piksel menjadi **Daratan (`0`)** atau **Perairan (`1`)** untuk dibandingkan dengan metode ambang PCD — *bukan* menghitung meter abrasi dan *bukan* regresi.
+> - **Mengapa `NDWI` terlihat tinggi di tabel titik uji tetapi TIDAK dipilih sebagai baseline?** Karena 80% sampel uji berupa perairan (`80` Perairan vs `19` Daratan), dan di laut gelap nilai `NDWI` menumpuk di `1,0` akibat `NIR < 0` (koreksi atmosfer LaSRC). Pada peta penuh, `NDWI` tidak stabil sehingga **baseline resmi PCD adalah `MNDWI > 0` dan `MNDWI Otsu`** — dan terhadap keduanya, **Random Forest menang jelas** (terutama `Recall Daratan`: `57,89% → 84,21%`).
 """))
 
     cells.append(code_cell("""
@@ -366,10 +384,23 @@ else:
 comp_df = pd.read_csv(C.METRICS_DIR / "rf_method_comparison.csv")
 per_year_df = pd.read_csv(C.METRICS_DIR / "rf_per_year_test_comparison.csv")
 
+m_rf = rf_eval["metrics_rf_test"]
+diag = rf_eval["generalization_diagnostics"]
+mndwi0_row = comp_df.loc[comp_df["method"] == "MNDWI > 0"].iloc[0]
+rf_2016 = per_year_df.loc[(per_year_df["year"] == 2016) & (per_year_df["method"].str.startswith("Random Forest"))].iloc[0]
+rf_2026 = per_year_df.loc[(per_year_df["year"] == 2026) & (per_year_df["method"].str.startswith("Random Forest"))].iloc[0]
+
+print("\\n=== RINGKASAN EKSEKUTIF RANDOM FOREST FINAL (UJI INDEPENDEN 25 BLOK 1 KM, n = 99) ===")
+print(f"  Accuracy          : {m_rf['accuracy']*100:.2f}%  |  F1-macro : {m_rf['f1_macro']:.4f}  |  IoU-macro : {m_rf['iou_macro']:.4f}")
+print(f"  Kelas Daratan     : Recall {m_rf['recall_daratan']*100:.2f}% (naik dari {mndwi0_row['recall_daratan']*100:.2f}% pada MNDWI > 0) | F1-Daratan : {m_rf['f1_daratan']:.4f}")
+print(f"  Uji Per Tahun     : 2016 Acc {rf_2016['accuracy']*100:.2f}% (F1 {rf_2016['f1_macro']:.4f})  |  2026 Acc {rf_2026['accuracy']*100:.2f}% (F1 {rf_2026['f1_macro']:.4f})")
+print(f"  Diagnosis Model   : {diag['fit_diagnosis']} (Train Acc {diag['train_accuracy']*100:.2f}% vs Test Acc {diag['test_accuracy']*100:.2f}%, F1 gap {diag['train_test_f1_macro_gap']:.4f})")
+
 print("\\n=== DIAGNOSTIK ANTI-OVERFITTING / GENERALISASI ===")
-display(pd.DataFrame([rf_eval["generalization_diagnostics"]]))
+display(pd.DataFrame([diag]))
 
 print("\\n=== PERBANDINGAN METODE PADA DATA UJI INDEPENDEN (n = 99, 25 BLOK 1 KM) ===")
+print("Catatan: Baseline resmi PCD adalah MNDWI > 0 & MNDWI Otsu (NDWI ditolak pada peta penuh karena NIR < 0 -> spike 1,0).")
 display(comp_df[["method", "accuracy", "precision_daratan", "recall_daratan", "f1_daratan", "f1_perairan", "f1_macro", "iou_macro"]].round(4))
 
 print("\\n=== EVALUASI TERPISAH PER TAHUN (2016 & 2026) ===")
