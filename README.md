@@ -53,7 +53,10 @@ py -3.11 -m venv .venv
 .venv\Scripts\python tests\stage8_test.py             # test Tahap 8 (transek S2, luas, lintas sensor)
 ```
 ### Menjalankan di Google Colab
-Seluruh 5 notebook (`notebooks/01_acquisition_preprocessing.ipynb`, `02_segmentation_shoreline.ipynb`, `02b_labeling_interaktif.ipynb`, `03_random_forest_training.ipynb`, `04_ringkasan_akhir_tahap1_12.ipynb`) sudah dilengkapi bootstrap otomatis di sel pertama (`src/colab_setup.py`, `USE_GOOGLE_DRIVE = True`) yang memasang paket geospasial yang belum ada, meng-clone atau memperbarui kode `src/` dari branch `main` ke Google Drive, dan menyetel `COASTWATCH_ROOT`.
+- **Notebook Master Berbasis Urutan 8 Tahap Pipeline (Disarankan untuk Presentasi & Baca Utuh):**  
+  [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/redoomp4/CoastWatch-AI/blob/main/notebooks/CoastWatch_AI_Pipeline_Lengkap_Colab.ipynb)  
+  `notebooks/CoastWatch_AI_Pipeline_Lengkap_Colab.ipynb` — menyusun seluruh proyek secara runtut mengikuti **8 Tahap Pipeline Proposal B4** (1. Akuisisi → 2. Eksplorasi → 3. Prapemrosesan → 4. Segmentasi → 5. Ekstraksi Fitur → 6. Representasi → 7. Analisis & Diskusi → 8. Validasi Manusia & Random Forest Final).
+- **Notebook Modular Per Tahap:** `notebooks/01_acquisition_preprocessing.ipynb`, `02_segmentation_shoreline.ipynb`, `02b_labeling_interaktif.ipynb`, `03_random_forest_training.ipynb`, dan `04_ringkasan_akhir_tahap1_12.ipynb` tetap tersedia dengan bootstrap otomatis (`src/colab_setup.py`).
 - Untuk **pelabelan Anggota 3 di Google Colab**, buka `notebooks/02b_labeling_interaktif.ipynb`, set `LAUNCH_WEB_UI = True` (otomatis memakai `proxyPort` / iframe Colab), lalu lanjutkan ke `notebooks/03_random_forest_training.ipynb` setelah label manusia mencukupi.
 - Untuk jalur GEE, lihat `documentation/gee_auth.md`.
 
